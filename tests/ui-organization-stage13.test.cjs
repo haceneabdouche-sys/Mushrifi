@@ -144,6 +144,7 @@ const navButtons = ['home', 'students', 'attendance', 'documents', 'more'].map(p
 });
 const listeners = {};
 const documentStub = {
+  addEventListener(name, callback) { listeners['document:' + name] = callback; },
   getElementById: id => pageMap[id] || (id === 'attendanceView' ? attendanceView : id === 'violations' ? violationsView : null),
   querySelector(selector) {
     if (selector === '.page:not(.hidden)') return pages.find(page => !page.classList.contains('hidden')) || null;
