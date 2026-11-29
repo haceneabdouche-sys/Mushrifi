@@ -6,7 +6,7 @@ const navStart=html.indexOf('<nav class="no-print" id="nav"');
 const navEnd=html.indexOf('</nav>',navStart);
 assert.ok(navStart>=0&&navEnd>navStart,'primary navigation remains present');
 const nav=[...html.slice(navStart,navEnd).matchAll(/data-page="([^"]+)"/g)].map(x=>x[1]);
-assert.deepEqual(nav,['home','students','attendance','documents','more'],'the five primary navigation destinations are unchanged');
+assert.deepEqual(nav,['home','students','attendance','attendance','documents','more'],'six navigation controls expose five destinations including a direct records shortcut');
 
 const pages=['home','more','agenda','supervisionLog','guardianReceptions','audit','students','attendance','documents','reports','settings'];
 for(const page of pages){
@@ -93,4 +93,4 @@ assert.match(html,/\.home-quick-actions \.home-quick-tiles\{[^}]*grid-template-c
  'quick actions use four columns on wide screens');
 assert.match(html,/@media\(max-width:520px\)\{\.home-quick-actions \.home-quick-tiles\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/,
  'quick actions collapse to two columns on mobile screens');
-console.log('PASS: simplified Home, progressive disclosure, five stable routes, all secondary tools, and unchanged data/lifecycle/recovery/license foundations.');
+console.log('PASS: simplified Home, progressive disclosure, five stable destinations and six direct navigation controls, all secondary tools, and unchanged data/lifecycle/recovery/license foundations.');
