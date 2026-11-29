@@ -11,7 +11,7 @@ assert.ok(navStart >= 0 && navEnd > navStart, 'primary navigation exists');
 const navMarkup = html.slice(navStart, navEnd);
 const navPages = [...navMarkup.matchAll(/data-page="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual(navPages, ['home', 'students', 'attendance', 'records', 'documents', 'more'],
-  'the mobile primary navigation exposes six controls across five sections, including direct records access');
+  'the mobile primary navigation exposes six controls across six destinations, including a dedicated records hub');
 assert.match(navMarkup, /data-page="records"[^>]*aria-label="السجلات"/);
 assert.match(navMarkup, /data-page="students"[^>]*aria-label="قائمة التلاميذ"/);
 

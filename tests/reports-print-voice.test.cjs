@@ -148,7 +148,7 @@ if (!navBlock) {
   const expectedPages = ['home', 'students', 'attendance', 'records', 'documents', 'more'];
   const hasDirectRecords = /data-page="records"[^>]*aria-label="السجلات"/.test(navBlock);
   const ok = navPages.join(',') === expectedPages.join(',') && hasDirectRecords;
-  process.stdout.write((ok ? 'PASS ' : 'FAIL ') + 'bottom navigation exposes six controls for five destinations, including direct records access\n');
+  process.stdout.write((ok ? 'PASS ' : 'FAIL ') + 'bottom navigation exposes six controls for six destinations, including the records hub\n');
   if (!ok) failed++;
 }
 const preservedHomeIds = ['sStudents','todayAbs','todayLate','todaySummons','sAbs','sLate','sViol','sDocs','sSummons','sAbsNotices','sRecords','todayViol','upcomingSummons','voiceAssistant','startVoiceBtn','voiceStatus','voiceTranscript','voiceConfirm','smartMonthPeriod','smartMonthAbsences','smartMonthLateness','smartMonthViolations','priorityFollowupCount','priorityFollowupList','recentCount','recent'];

@@ -6,9 +6,9 @@ const navStart=html.indexOf('<nav class="no-print" id="nav"');
 const navEnd=html.indexOf('</nav>',navStart);
 assert.ok(navStart>=0&&navEnd>navStart,'primary navigation remains present');
 const nav=[...html.slice(navStart,navEnd).matchAll(/data-page="([^"]+)"/g)].map(x=>x[1]);
-assert.deepEqual(nav,['home','students','attendance','attendance','documents','more'],'six navigation controls expose five destinations including a direct records shortcut');
+assert.deepEqual(nav,['home','students','attendance','records','documents','more'],'six navigation controls expose five destinations including a direct records shortcut');
 
-const pages=['home','more','agenda','supervisionLog','guardianReceptions','audit','students','attendance','documents','reports','settings'];
+const pages=['home','more','records','agenda','supervisionLog','guardianReceptions','audit','students','attendance','documents','reports','settings'];
 for(const page of pages){
  assert.equal((html.match(new RegExp('<section id="'+page+'" class="page(?: hidden)?"','g'))||[]).length,1,
   'existing page remains present exactly once: '+page);
@@ -52,10 +52,16 @@ assert.ok(home.includes('<details class="panel attendance-log home-stat-details"
 assert.ok(home.includes('<details class="panel attendance-log recent-log"'),
  'recent operation history remains available without occupying the initial view');
 
-const moreEnd=html.indexOf('<section id="agenda" class="page hidden">',moreStart);
+const recordsStart=html.indexOf('<section id="records" class="page hidden"',moreStart);
+const moreEnd=recordsStart;
 const more=html.slice(moreStart,moreEnd);
-for(const group of ['دفاتر العمل','المواعيد والتقارير','إدارة التطبيق وحماية البيانات'])assert.ok(more.includes(group),'More section remains grouped: '+group);
-for(const route of ['supervisionLog','guardianReceptions','agenda','reports','settings','audit'])assert.ok(more.includes('data-go="'+route+'"'),'secondary route remains reachable: '+route);
+assert.ok(recordsStart>moreStart,'the records hub is a separate primary destination');
+const recordsEnd=html.indexOf('<section id="agenda" class="page hidden"',recordsStart);
+const records=html.slice(recordsStart,recordsEnd);
+assert.ok(recordsEnd>recordsStart&&records.includes('السجلات ودفاتر العمل'),'the records hub has a complete, clearly named page');
+for(const group of ['المواعيد والتقارير','إدارة التطبيق وحماية البيانات'])assert.ok(more.includes(group),'More section remains grouped: '+group);
+for(const route of ['agenda','reports','settings','audit'])assert.ok(more.includes('data-go="'+route+'"'),'secondary route remains reachable: '+route);
+for(const route of ['attendance','violations','supervisionLog','guardianReceptions','documents','audit'])assert.ok(records.includes('data-go="'+route+'"'),'register is reachable from the records hub: '+route);
 assert.ok(!more.includes('data-go="students"')&&!more.includes('data-go="attendance"')&&!more.includes('data-go="documents"'),
  'More remains reserved for secondary tools and does not duplicate primary navigation');
 
@@ -93,4 +99,4 @@ assert.match(html,/\.home-quick-actions \.home-quick-tiles\{[^}]*grid-template-c
  'quick actions use four columns on wide screens');
 assert.match(html,/@media\(max-width:520px\)\{\.home-quick-actions \.home-quick-tiles\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/,
  'quick actions collapse to two columns on mobile screens');
-console.log('PASS: simplified Home, progressive disclosure, five stable destinations and six direct navigation controls, all secondary tools, and unchanged data/lifecycle/recovery/license foundations.');
+console.log('PASS: simplified Home, progressive disclosure, six stable destinations, centralized records hub, all secondary tools, and unchanged data/lifecycle/recovery/license foundations.');
