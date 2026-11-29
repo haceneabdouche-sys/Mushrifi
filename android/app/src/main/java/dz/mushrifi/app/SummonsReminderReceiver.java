@@ -35,7 +35,14 @@ public class SummonsReminderReceiver extends BroadcastReceiver {
         String student = intent.getStringExtra("student");
         if (student == null) student = "التلميذ";
         String id = intent.getStringExtra("id");
-        postNotification(context, id == null ? "summons" : id, student);
+        boolean posted = postNotification(context, id == null ? "summons" : id, student);
+        if (posted && id != null) {
+            boolean removed = context.getSharedPreferences("summons_reminders", Context.MODE_PRIVATE)
+                .edit().remove(id).commit();
+            if (!removed) {
+                android.util.Log.w("MushrifiNotifications", "Reminder posted but pending state could not be cleared: " + id);
+            }
+        }
     }
 
     public static boolean postAbsenceStageNotification(Context context, String id, String student, int stage) {

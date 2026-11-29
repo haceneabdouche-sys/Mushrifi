@@ -34,9 +34,14 @@ assert.ok(receiver.includes('if (!canPostNotifications(context)) return false;')
 assert.ok(receiver.includes('catch (SecurityException blocked)'), 'Android notification denial does not falsely report a successful post');
 
 assert.ok(java.includes('putString(id, studentName + "|" + reminderMillis + "|" + appointmentMillis)'), 'scheduled summons reminders are persisted for recovery');
-assert.ok(java.includes('rescheduleStoredReminders();'), 'stored reminders are restored when the app resumes');
+assert.ok(java.includes('rescheduleStoredReminders(this);'), 'stored reminders are restored when the app resumes');
+assert.ok(java.includes('static void rescheduleStoredReminders(Context context)'), 'summons reminders can be restored without an Activity instance');
+assert.ok(java.includes('appointment <= now'), 'expired appointments are removed without sending stale reminders');
+assert.ok(java.includes('SummonsReminderReceiver.postNotification(context, id, parts[0])'), 'missed summons notifications are retried when the app returns and Android allows posting');
+assert.ok(java.includes('else if (reminder <= now)'), 'due reminders are retained while the notification channel is blocked');
+assert.ok(receiver.includes('if (posted && id != null)'), 'a scheduled reminder is removed only after a successful notification post');
 assert.ok(boot.includes('Intent.ACTION_BOOT_COMPLETED'), 'reminders are restored after device reboot');
-assert.ok(boot.includes('MainActivity.scheduleReminder(context, id, parts[0], reminder)'), 'boot receiver re-schedules future summons reminders');
+assert.ok(boot.includes('MainActivity.rescheduleStoredReminders(context)'), 'boot receiver uses the shared catch-up and scheduling path');
 assert.ok(manifest.includes('android.permission.RECEIVE_BOOT_COMPLETED'), 'boot receiver has the required permission');
 assert.ok(manifest.includes('android.permission.POST_NOTIFICATIONS'), 'manifest declares notification permission');
 

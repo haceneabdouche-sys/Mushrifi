@@ -1042,27 +1042,52 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void rescheduleStoredReminders() {
-        android.content.SharedPreferences prefs = getSharedPreferences("summons_reminders", MODE_PRIVATE);
+    /**
+     * Rebuild persistent summons alarms and safely retry a reminder missed while
+     * Android notifications were disabled. A pending reminder is retained until
+     * Android allows posting or the actual appointment has passed.
+     */
+    static void rescheduleStoredReminders(Context context) {
+        if (context == null) return;
+        android.content.SharedPreferences prefs = context.getSharedPreferences("summons_reminders", Context.MODE_PRIVATE);
+        long now = System.currentTimeMillis();
         for (String id : new java.util.HashSet<>(prefs.getAll().keySet())) {
             String value = prefs.getString(id, "");
-            String[] parts = value.split("\\|", 3);
-            if (parts.length != 2 && parts.length != 3) { prefs.edit().remove(id).apply(); continue; }
+            String[] parts = value == null ? new String[0] : value.split("\\|", 3);
+            if (parts.length != 2 && parts.length != 3) {
+                cancelReminder(context, id);
+                prefs.edit().remove(id).apply();
+                continue;
+            }
             try {
-                long reminder = parts.length == 2 ? Long.parseLong(parts[1]) - 24L * 60L * 60L * 1000L : Long.parseLong(parts[1]);
-                if (reminder <= System.currentTimeMillis()) {
-                    cancelReminder(this, id);
+                long appointment = Long.parseLong(parts.length == 3 ? parts[2] : parts[1]);
+                long reminder = parts.length == 2
+                    ? appointment - 24L * 60L * 60L * 1000L
+                    : Long.parseLong(parts[1]);
+                if (appointment <= now) {
+                    cancelReminder(context, id);
                     prefs.edit().remove(id).apply();
+                } else if (reminder <= now) {
+                    // If the channel is disabled, postNotification returns false and
+                    // the saved reminder remains for a later onResume/boot retry.
+                    if (SummonsReminderReceiver.postNotification(context, id, parts[0])) {
+                        if (!prefs.edit().remove(id).commit()) {
+                            android.util.Log.w("MushrifiNotifications", "Delivered summons reminder could not be removed from pending storage: " + id);
+                        }
+                    }
                 } else {
-                    scheduleReminder(this, id, parts[0], reminder);
+                    scheduleReminder(context, id, parts[0], reminder);
                 }
-            } catch (NumberFormatException ignored) { prefs.edit().remove(id).apply(); }
+            } catch (NumberFormatException invalid) {
+                cancelReminder(context, id);
+                prefs.edit().remove(id).apply();
+            }
         }
     }
 
     @Override protected void onResume() {
         super.onResume();
-        rescheduleStoredReminders();
+        rescheduleStoredReminders(this);
         AgendaReminderScheduler.rescheduleAll(this);
         StudentFollowupReminderScheduler.rescheduleAll(this);
         notifyExactAlarmPermissionState();
