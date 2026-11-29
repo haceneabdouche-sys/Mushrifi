@@ -19,7 +19,7 @@ assert.ok(html.includes('id="voiceStatus" class="muted voice-status hidden"'),'v
 assert.ok(html.includes('id="voiceTranscript" class="voice-transcript panel hidden"'),'transcript starts hidden');
 assert.ok(html.includes('id="voiceConfirm" class="voice-confirm panel hidden"'),'suggested actions start hidden');
 assert.ok(html.includes('#home .home-advanced-panel{display:none!important}')&&!html.includes('#home .daily-tasks-panel,#home .agenda-home-panel'),'only secondary shortcuts stay hidden; Stage 7 restores a collapsible task center and compact agenda preview');
-assert.ok(html.includes('<section id="agenda" class="page hidden">'),'the original agenda page remains in the app');
+assert.ok(html.includes('<section id="agenda" class="page hidden" data-workspace-root="agenda">'),'the original agenda page remains in the app');
 
 const start=html.indexOf('function showVoiceSuggestedActions(st){');
 const end=html.indexOf('\nfunction handleVoiceOpenStudent(raw){',start);

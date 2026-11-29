@@ -15,7 +15,7 @@ assert.deepEqual(navPages, ['home', 'students', 'attendance', 'documents', 'more
 
 // More is for secondary tools only; the main workflows must not be duplicated there.
 const moreStart = html.indexOf('<section id="more" class="page hidden">');
-const moreEnd = html.indexOf('<section id="agenda" class="page hidden">', moreStart);
+const moreEnd = html.indexOf('<section id="agenda" class="page hidden', moreStart);
 assert.ok(moreStart >= 0 && moreEnd > moreStart, 'More page exists');
 const more = html.slice(moreStart, moreEnd);
 for (const duplicate of ['students', 'attendance', 'documents', 'violations']) {
@@ -28,8 +28,8 @@ for (const destination of ['agenda', 'reports', 'settings', 'audit']) {
 }
 
 // Violations is a real subview inside Follow-up, not a sixth navigation page.
-const attendanceStart = html.indexOf('<section id="attendance" class="page hidden">');
-const documentsStart = html.indexOf('<section id="documents" class="page hidden">');
+const attendanceStart = html.indexOf('<section id="attendance" class="page hidden');
+const documentsStart = html.indexOf('<section id="documents" class="page hidden');
 const violationsStart = html.indexOf('<div id="violations" class="followup-view hidden"');
 assert.ok(attendanceStart >= 0 && documentsStart > attendanceStart, 'Follow-up precedes documents');
 assert.ok(violationsStart > attendanceStart && violationsStart < documentsStart,
@@ -84,7 +84,7 @@ assert.equal(html.slice(html.indexOf('>', micStart) + 1, micEnd), '🎙️', 'th
 assert.ok(!html.includes('id="quickVoiceAccess"'), 'a duplicate second microphone shortcut is not retained');
 const shortcutsStart = html.indexOf('<summary><strong>اختصارات ومواعيد إضافية</strong>');
 assert.ok(shortcutsStart > 0, 'existing secondary shortcut markup is preserved without filling the home display');
-assert.ok(html.includes('<section id="agenda" class="page hidden">'), 'the dedicated agenda screen is still available');
+assert.ok(html.includes('<section id="agenda" class="page hidden" data-workspace-root="agenda">'), 'the dedicated agenda screen is still available');
 
 // Mobile navigation is pinned at the bottom and respects Android safe-area insets.
 assert.ok(html.includes('#nav{position:fixed;left:0!important;right:0!important;bottom:0;top:auto;width:100%!important;max-width:none!important;transform:none!important;'),
