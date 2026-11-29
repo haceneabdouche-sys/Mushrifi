@@ -145,9 +145,10 @@ if (!navBlock) {
   failed++;
 } else {
   const navPages = [...navBlock.matchAll(/data-page="([^"]+)"/g)].map(match => match[1]);
-  const expectedPages = ['home', 'students', 'attendance', 'documents', 'more'];
-  const ok = navPages.join(',') === expectedPages.join(',');
-  process.stdout.write((ok ? 'PASS ' : 'FAIL ') + 'bottom navigation exposes the five primary app destinations\n');
+  const expectedPages = ['home', 'students', 'attendance', 'attendance', 'documents', 'more'];
+  const hasDirectRecords = /data-workspace-target="history"[^>]*aria-label="السجلات"|aria-label="السجلات"[^>]*data-workspace-target="history"/.test(navBlock);
+  const ok = navPages.join(',') === expectedPages.join(',') && hasDirectRecords;
+  process.stdout.write((ok ? 'PASS ' : 'FAIL ') + 'bottom navigation exposes six controls for five destinations, including direct records access\n');
   if (!ok) failed++;
 }
 const preservedHomeIds = ['sStudents','todayAbs','todayLate','todaySummons','sAbs','sLate','sViol','sDocs','sSummons','sAbsNotices','sRecords','todayViol','upcomingSummons','voiceAssistant','startVoiceBtn','voiceStatus','voiceTranscript','voiceConfirm','smartMonthPeriod','smartMonthAbsences','smartMonthLateness','smartMonthViolations','priorityFollowupCount','priorityFollowupList','recentCount','recent'];
