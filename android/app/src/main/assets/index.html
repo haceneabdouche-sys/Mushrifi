@@ -2495,7 +2495,7 @@ function showMushrifiWorkspace(rootId,viewId){
  root.dataset.activeWorkspace=String(viewId);return true;
 }
 function ensureMushrifiWorkspace(rootId){
- const root=document.getElementById(rootId);if(!root||root.dataset.activeWorkspace)return;
+ const root=document.getElementById(rootId);if(!root||!root.dataset?.workspaceRoot||root.dataset.activeWorkspace)return;
  showMushrifiWorkspace(rootId,MUSHRIFI_WORKSPACE_DEFAULTS[rootId]||'');
 }
 document.querySelectorAll('[data-workspace-root]').forEach(root=>ensureMushrifiWorkspace(root.id));
@@ -2519,7 +2519,7 @@ function go(page,addHistory=true){
   catch(error){console.warn('Mushrifi: browser history unavailable; using in-page navigation',error);}
  }
  document.querySelectorAll('.page').forEach(element=>element.classList.toggle('hidden',element.id!==target));
- if(target==='attendance'){setFollowupView(route==='violations'?'violations':'attendance');if(route==='violations')showMushrifiWorkspace('violations','entry');else ensureMushrifiWorkspace('attendance');}
+ if(target==='attendance'){setFollowupView(route==='violations'?'violations':'attendance');if(route==='violations'){if(document.getElementById('violations')?.dataset?.workspaceRoot)showMushrifiWorkspace('violations','entry');}else ensureMushrifiWorkspace('attendance');}
  if(target!=='attendance'&&document.getElementById(target)?.dataset?.workspaceRoot)ensureMushrifiWorkspace(target);
  const secondary=['reports','settings','audit','agenda','supervisionLog','guardianReceptions'].includes(route);
  document.querySelectorAll('nav button').forEach(button=>{
