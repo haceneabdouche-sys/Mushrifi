@@ -10,19 +10,34 @@ const navEnd = html.indexOf('</nav>', navStart);
 assert.ok(navStart >= 0 && navEnd > navStart, 'primary navigation exists');
 const navMarkup = html.slice(navStart, navEnd);
 const navPages = [...navMarkup.matchAll(/data-page="([^"]+)"/g)].map(match => match[1]);
-assert.deepEqual(navPages, ['home', 'students', 'attendance', 'attendance', 'documents', 'more'],
+assert.deepEqual(navPages, ['home', 'students', 'attendance', 'records', 'documents', 'more'],
   'the mobile primary navigation exposes six controls across five sections, including direct records access');
-assert.match(navMarkup, /data-workspace-target="history"[^>]*aria-label="السجلات"|aria-label="السجلات"[^>]*data-workspace-target="history"/);
+assert.match(navMarkup, /data-page="records"[^>]*aria-label="السجلات"/);
+assert.match(navMarkup, /data-page="students"[^>]*aria-label="قائمة التلاميذ"/);
 
 // More is for secondary tools only; the main workflows must not be duplicated there.
 const moreStart = html.indexOf('<section id="more" class="page hidden">');
-const moreEnd = html.indexOf('<section id="agenda" class="page hidden', moreStart);
+const recordsStart = html.indexOf('<section id="records" class="page hidden"', moreStart);
+const moreEnd = recordsStart;
 assert.ok(moreStart >= 0 && moreEnd > moreStart, 'More page exists');
 const more = html.slice(moreStart, moreEnd);
+assert.ok(recordsStart > moreStart, 'the dedicated records hub follows More');
 for (const duplicate of ['students', 'attendance', 'documents', 'violations']) {
   assert.ok(!more.includes('data-go="' + duplicate + '"'),
     'More must not duplicate the primary Follow-up or other main section: ' + duplicate);
 }
+const recordsEnd = html.indexOf('<section id="agenda" class="page hidden', recordsStart);
+assert.ok(recordsEnd > recordsStart, 'records hub has a complete page boundary');
+const recordsMarkup = html.slice(recordsStart, recordsEnd);
+for (const destination of ['attendance', 'violations', 'supervisionLog', 'guardianReceptions', 'documents', 'audit']) {
+  assert.ok(recordsMarkup.includes('data-go="' + destination + '"'),
+    'records hub exposes the saved register destination: ' + destination);
+}
+assert.match(recordsMarkup, /data-go="attendance"[^>]*data-workspace-target="history"/);
+assert.match(recordsMarkup, /data-go="violations"[^>]*data-workspace-target="history"/);
+assert.match(recordsMarkup, /data-go="supervisionLog"[^>]*data-workspace-target="history"/);
+assert.match(recordsMarkup, /data-go="guardianReceptions"[^>]*data-workspace-target="history"/);
+assert.match(recordsMarkup, /data-go="documents"[^>]*data-workspace-target="saved"/);
 for (const destination of ['agenda', 'reports', 'settings', 'audit']) {
   assert.ok(more.includes('data-go="' + destination + '"'),
     'More must expose the secondary destination: ' + destination);
@@ -123,7 +138,7 @@ function element(id, classes = []) {
   return { id, classList: classList(classes), attributes: {}, dataset: {},
     setAttribute(key, value) { this.attributes[key] = value; } };
 }
-const pageIds = ['home', 'more', 'students', 'attendance', 'documents', 'agenda', 'audit', 'reports', 'settings'];
+const pageIds = ['home', 'more', 'students', 'attendance', 'records', 'documents', 'agenda', 'audit', 'reports', 'settings'];
 const pages = pageIds.map(id => element(id, id === 'home' ? ['page'] : ['page', 'hidden']));
 const pageMap = Object.fromEntries(pages.map(page => [page.id, page]));
 const attendanceView = element('attendanceView');
@@ -138,7 +153,7 @@ const tabs = [
 ];
 tabs[0].dataset.followupView = 'attendance';
 tabs[1].dataset.followupView = 'violations';
-const navButtons = ['home', 'students', 'attendance', 'documents', 'more'].map(page => {
+const navButtons = ['home', 'students', 'attendance', 'records', 'documents', 'more'].map(page => {
   const button = element('nav-' + page);
   button.dataset.page = page;
   return button;
@@ -202,5 +217,10 @@ assert.equal(attendanceView.classList.contains('hidden'), false, 'attendance tab
 assert.equal(violationsView.classList.contains('hidden'), true, 'violations tab is hidden after returning to attendance');
 assert.ok(renderCount >= 4, 'navigation refreshes the displayed page after each transition');
 assert.ok(historyCalls.some(call => call[0] === 'push'), 'logical subpage changes are reflected in browser history');
+context.go('records');
+assert.equal(context.currentAppRoute(), 'records', 'the Records primary destination opens directly');
+assert.equal(pageMap.records.classList.contains('hidden'), false, 'the records hub becomes visible');
+assert.equal(navButtons.find(button => button.dataset.page === 'records').classList.contains('active'), true,
+  'the records navigation control is highlighted on the records hub');
 
 console.log('PASS: Stage 13 information architecture, unique workflow IDs, compact mobile navigation, and logical route/back behavior.');
