@@ -10,8 +10,9 @@ const navEnd = html.indexOf('</nav>', navStart);
 assert.ok(navStart >= 0 && navEnd > navStart, 'primary navigation exists');
 const navMarkup = html.slice(navStart, navEnd);
 const navPages = [...navMarkup.matchAll(/data-page="([^"]+)"/g)].map(match => match[1]);
-assert.deepEqual(navPages, ['home', 'students', 'attendance', 'documents', 'more'],
-  'the mobile primary navigation exposes exactly five sections');
+assert.deepEqual(navPages, ['home', 'students', 'attendance', 'attendance', 'documents', 'more'],
+  'the mobile primary navigation exposes six controls across five sections, including direct records access');
+assert.match(navMarkup, /data-workspace-target="history"[^>]*aria-label="السجلات"|aria-label="السجلات"[^>]*data-workspace-target="history"/);
 
 // More is for secondary tools only; the main workflows must not be duplicated there.
 const moreStart = html.indexOf('<section id="more" class="page hidden">');
@@ -90,8 +91,8 @@ assert.ok(html.includes('<section id="agenda" class="page hidden" data-workspace
 assert.ok(html.includes('#nav{position:fixed;left:0!important;right:0!important;bottom:0;top:auto;width:100%!important;max-width:none!important;transform:none!important;'),
   'mobile navigation overrides the centered desktop frame and fills the phone width');
 
-assert.ok(html.includes('grid-template-columns:repeat(5,minmax(0,1fr))'),
-  'the full-width mobile navigation keeps five equal destinations');
+assert.ok(html.includes('grid-template-columns:repeat(6,minmax(0,1fr))'),
+  'the full-width mobile navigation keeps six equal controls');
 assert.match(html, /env\(safe-area-inset-bottom\)/);
 assert.match(html, /header \.credit-signature-wrap\{width:58px;height:58px/);
 assert.match(html, /header \.credit-signature\{width:58px;height:58px/);
