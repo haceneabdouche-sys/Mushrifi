@@ -31,7 +31,7 @@ const n=html.indexOf('<nav class="no-print" id="nav"');
 const ne=html.indexOf('</nav>',n);
 assert.ok(n>=0&&ne>n,'primary navigation remains present');
 const pages=[...html.slice(n,ne).matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]);
-assert.deepEqual(pages,['home','students','attendance','documents','more'],'primary navigation order is preserved');
+assert.deepEqual(pages,['home','students','attendance','attendance','documents','more'],'primary navigation order includes a direct records shortcut');
 
 const navStart=html.indexOf('<nav class="no-print" id="nav"');
 const navEnd=html.indexOf('</nav>',navStart);
