@@ -2507,7 +2507,7 @@ document.addEventListener('click',event=>{
  if(showMushrifiWorkspace(root.id,view)&&root.id==='agenda'&&view==='editor'&&typeof showAgendaForm==='function')showAgendaForm('');
 });
 
-function go(page,addHistory=true){function go(page,addHistory=true){
+function go(page,addHistory=true){
  const route=String(page||'home'),target=pageContainerForRoute(route);
  const targetElement=document.getElementById(target);
  if(!targetElement||!targetElement.classList.contains('page'))return;
