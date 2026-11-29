@@ -9,6 +9,22 @@ assert.match(html,/data-go="attendance" data-workspace-target="history"/);
 assert.match(html,/data-go="supervisionLog" data-workspace-target="history"/);
 assert.doesNotMatch(html,/<div id="attendanceView"[^>]*data-workspace-root=/);
 for(const [root,views] of Object.entries(expected)){assert.ok(html.includes('data-workspace-root="'+root+'"'),'root '+root);for(const view of views){assert.ok(html.includes('data-workspace-target="'+view+'"'),'choice '+root+'/'+view);assert.ok(html.includes('data-workspace-panel="'+view+'"'),'panel '+root+'/'+view);}}
+// Regression guard: collection operations must use the all-elements selector ($),
+// not the single-element selector ($), or script initialization can abort before
+// student and records navigation handlers are attached.
+assert.match(html,/const \$=s=>document\.querySelector\(s\),\s*\$\$=s=>\[\.\.\.document\.querySelectorAll\(s\)\]/);
+for(const selector of [
+  /\$\$\('nav button'\)\.forEach/,
+  /\$\$\('\[data-go\]'\)\.forEach/,
+  /\$\$\('\[data-license-was-disabled\]'\)\.forEach/,
+  /\$\$\('#dailyRoster \.daily-student'\)\.forEach/
+])assert.match(html,selector,'multi-element selector must use $');
+for(const selector of [
+  /(^|[^$])\$\('nav button'\)\.forEach/,
+  /(^|[^$])\$\('\[data-go\]'\)\.forEach/,
+  /(^|[^$])\$\('\[data-license-was-disabled\]'\)\.forEach/,
+  /(^|[^$])\$\('#dailyRoster \.daily-student'\)\.forEach/
+])assert.doesNotMatch(html,selector,'single-element selector cannot be iterated');
 assert.match(html,/function showMushrifiWorkspace\(/);
 assert.match(html,/panel\.hidden=!active/);
 assert.match(html,/showMushrifiWorkspace\('attendance','individual'\)/);
