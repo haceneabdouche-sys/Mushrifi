@@ -835,16 +835,21 @@ public class MainActivity extends Activity {
             });
         }
         @JavascriptInterface public boolean hasNotificationPermission() {
-            return Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+            return SummonsReminderReceiver.canPostNotifications(MainActivity.this);
         }
         @JavascriptInterface public void requestNotificationPermission() {
             runOnUiThread(() -> {
-                if (hasNotificationPermission()) {
-                    Toast.makeText(MainActivity.this, "صلاحية الإشعارات مفعلة بالفعل.", Toast.LENGTH_SHORT).show();
-                    notifyNotificationPermissionState(true);
-                } else if (Build.VERSION.SDK_INT >= 33) {
+                if (!hasNotificationRuntimePermission() && Build.VERSION.SDK_INT >= 33) {
                     requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIFICATION_PERMISSION);
+                    return;
                 }
+                if (!SummonsReminderReceiver.canPostNotifications(MainActivity.this)) {
+                    Toast.makeText(MainActivity.this, "صلاحية Android موجودة، لكن إشعارات التطبيق أو قناة تذكيرات الغياب محظورة. افتح الإعدادات وفعّلها.", Toast.LENGTH_LONG).show();
+                    openSummonsNotificationSettings();
+                    return;
+                }
+                Toast.makeText(MainActivity.this, "إشعارات مُشرِفي مفعّلة بالفعل.", Toast.LENGTH_SHORT).show();
+                notifyNotificationPermissionState(true);
             });
         }
         @JavascriptInterface public boolean hasAgendaNotificationChannelEnabled() {
@@ -893,7 +898,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void notifyAbsenceStage(String studentId, String studentName, int stage, String absenceStart) {
             if (studentId == null || studentName == null || absenceStart == null || (stage != 4 && stage != 11 && stage != 17 && stage != 18 && stage != 32)) return;
             runOnUiThread(() -> {
-                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
+                if (!SummonsReminderReceiver.canPostNotifications(MainActivity.this)) return;
                 String key = studentId + "|" + absenceStart + "|" + stage;
                 android.content.SharedPreferences prefs = getSharedPreferences("absence_stage_notifications", MODE_PRIVATE);
                 if (prefs.getBoolean(key, false)) return;
@@ -903,9 +908,14 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public void testSummonsNotification() {
             runOnUiThread(() -> {
-                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                if (!hasNotificationRuntimePermission() && Build.VERSION.SDK_INT >= 33) {
                     requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIFICATION_PERMISSION);
-                    Toast.makeText(MainActivity.this, "اسمح بالإشعارات ثم اضغط اختبار التنبيه مرة أخرى.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(MainActivity.this, "اسمح بإشعارات Android ثم أعد اختبار التنبيه.", Toast.LENGTH_LONG).show();
+                    return;
+                }
+                if (!SummonsReminderReceiver.canPostNotifications(MainActivity.this)) {
+                    Toast.makeText(MainActivity.this, "إشعارات التطبيق أو قناة تذكيرات الغياب محظورة. سيتم فتح إعداداتها.", Toast.LENGTH_LONG).show();
+                    openSummonsNotificationSettings();
                     return;
                 }
                 boolean posted = SummonsReminderReceiver.postNotification(MainActivity.this, "mushrifi-test", "اختبار");
@@ -1056,7 +1066,7 @@ public class MainActivity extends Activity {
         AgendaReminderScheduler.rescheduleAll(this);
         StudentFollowupReminderScheduler.rescheduleAll(this);
         notifyExactAlarmPermissionState();
-        notifyNotificationPermissionState(Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED);
+        notifyNotificationPermissionState(SummonsReminderReceiver.canPostNotifications(this));
         checkLicenseWhenDue();
     }
 
@@ -1093,6 +1103,31 @@ public class MainActivity extends Activity {
         });
     }
 
+    private boolean hasNotificationRuntimePermission() {
+        return Build.VERSION.SDK_INT < 33
+            || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void openSummonsNotificationSettings() {
+        Intent intent;
+        if (Build.VERSION.SDK_INT >= 26) {
+            intent = new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS);
+            intent.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+            intent.putExtra(Settings.EXTRA_CHANNEL_ID, CHANNEL_ID);
+        } else {
+            intent = new Intent("android.settings.APP_NOTIFICATION_SETTINGS");
+            intent.putExtra("app_package", getPackageName());
+            intent.putExtra("app_uid", getApplicationInfo().uid);
+        }
+        try {
+            startActivity(intent);
+        } catch (Exception unavailable) {
+            Intent fallback = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.parse("package:" + getPackageName()));
+            startActivity(fallback);
+        }
+    }
+
     private boolean exactAlarmAccessGranted() {
         if (Build.VERSION.SDK_INT < 31) return true;
         AlarmManager alarms = (AlarmManager) getSystemService(ALARM_SERVICE);
@@ -1113,7 +1148,7 @@ public class MainActivity extends Activity {
     @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == NOTIFICATION_PERMISSION) {
-            boolean granted = Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+            boolean granted = SummonsReminderReceiver.canPostNotifications(this);
             notifyNotificationPermissionState(granted);
             if (granted) {
                 AgendaReminderScheduler.rescheduleAll(this);

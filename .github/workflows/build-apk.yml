@@ -91,6 +91,8 @@ jobs:
           node --check /tmp/mushrifi-inline.js
       - name: Run absence streak regression tests
         run: node tests/absence-streak.test.cjs
+      - name: Run production absence streak and timetable regression tests
+        run: node tests/absence-streak-production.test.cjs
       - name: Run Stage 28 automatic absence notice and warning workflow tests
         run: node tests/absence-stage-automation-stage28.test.cjs
       - name: Run Stage 29 absence workflow lifecycle and settlement tests

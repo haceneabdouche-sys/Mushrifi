@@ -3786,7 +3786,11 @@ function scheduledHoursForGroupDate(group,date){
  if(!group||!date)return null;
  const timetable=timetableForGroup(group);if(!timetable)return null;
  const weekday=dateFromISO(date).getDay(),key=attendanceWeekdays[weekday]?.[0];if(!key)return 0;
- const hours=Number(timetable[key]||0);return Number.isFinite(hours)&&hours>0?hours:0;
+ if(!Object.prototype.hasOwnProperty.call(timetable,key))return null;
+ const raw=timetable[key];
+ if(raw===null||raw===undefined||String(raw).trim()==='')return null;
+ const hours=Number(raw);
+ return Number.isFinite(hours)&&hours>=0&&hours<=12?hours:null;
 }
 function scheduledHoursForStudentDate(st,date){
  if(!st)return null;
@@ -3930,8 +3934,8 @@ function getUnjustifiedStreaks(){
   }
   const ordered=[...events.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
   const lastBreak=ordered.reduce((last,[date,event])=>event.hasBreak&&date>last?date:last,'');
-  // افحص البدايات من الأحدث إلى الأقدم؛ حتى لا تخفي فجوة غير مبررة
-  // سلسلة جديدة بدأت بعد فجوة سابقة لم تسجل كحضور أو تبرير.
+  // افحص البدايات من الأقدم إلى الأحدث؛ أول بداية تثبت اتصال الغياب حتى اليوم
+  // تمثل أطول سلسلة حالية، وتسمح البدايات اللاحقة باكتشاف سلسلة جديدة بعد فجوة.
   const candidates=ordered.filter(([date,event])=>date>lastBreak&&event.fullDayAbsence);
   let active=null;
   for(const [start] of candidates){
