@@ -2317,7 +2317,7 @@ function applyLicenseAccess(state){
   const importInput=$('#importData');if(importInput)setLicenseControlDisabled(importInput,true);
   const saveSettings=$('#saveSettings');if(saveSettings)setLicenseControlDisabled(saveSettings,true);
  }else{
-  $('[data-license-was-disabled]').forEach(el=>setLicenseControlDisabled(el,false));
+  $$('[data-license-was-disabled]').forEach(el=>setLicenseControlDisabled(el,false));
  }
  refreshUndoPanel();
  if(typeof refreshGuardianAddressImportControls==='function')refreshGuardianAddressImportControls();
@@ -2556,8 +2556,8 @@ window.addEventListener('popstate',event=>{
 function setSettingsTab(tab){const allowed=['schedule','followup','rates','alerts','data','license'];if(!allowed.includes(tab))tab='schedule';allowed.forEach(key=>{const pane=$('#settings-pane-'+key),button=$('[data-settings-tab="'+key+'"]');if(pane)pane.classList.toggle('hidden',key!==tab);if(button){button.classList.toggle('active',key===tab);button.setAttribute('aria-selected',key===tab?'true':'false');}});return tab;}
 window.setSettingsTab=setSettingsTab;
 $$('[data-settings-tab]').forEach(button=>button.addEventListener('click',()=>setSettingsTab(button.dataset.settingsTab)));
-$('nav button').forEach(button=>button.addEventListener('click',()=>{go(button.dataset.page);const view=button.dataset.workspaceTarget;if(view)showMushrifiWorkspace(button.dataset.page,view);}));
- $('[data-go]').forEach(button=>button.addEventListener('click',()=>{go(button.dataset.go);const view=button.dataset.workspaceTarget;if(view)showMushrifiWorkspace(button.dataset.go,view);}));
+$$('nav button').forEach(button=>button.addEventListener('click',()=>{go(button.dataset.page);const view=button.dataset.workspaceTarget;if(view)showMushrifiWorkspace(button.dataset.page,view);}));
+ $$('[data-go]').forEach(button=>button.addEventListener('click',()=>{go(button.dataset.go);const view=button.dataset.workspaceTarget;if(view)showMushrifiWorkspace(button.dataset.go,view);}));
  $$('[data-followup-view]').forEach(button=>button.addEventListener('click',()=>{setFollowupView(button.dataset.followupView);updatePageContextBar(currentAppRoute());render();}));
  $('#pageBackButton')?.addEventListener('click',()=>goPreviousPage());
  $('#licenseAdvisoryOpen')?.addEventListener('click',()=>{go('settings');setSettingsTab('license');});
@@ -3813,7 +3813,7 @@ function loadDailyRoster(){
  $('#dailyRosterTools').classList.remove('hidden');$('#dailyRosterSearch').value='';$('#saveDailyAbsences').disabled=false;$('#dailyRosterCount').textContent=students.length+' تلميذاً · '+already.size+' غياب مسجل مسبقاً';
 }
 $('#loadDailyRoster').onclick=loadDailyRoster;
-$('#dailyRosterSearch').addEventListener('input',()=>{const q=$('#dailyRosterSearch').value.trim().toLocaleLowerCase('ar');$('#dailyRoster .daily-student').forEach(card=>card.classList.toggle('is-hidden',!card.textContent.toLocaleLowerCase('ar').includes(q)));});
+$('#dailyRosterSearch').addEventListener('input',()=>{const q=$('#dailyRosterSearch').value.trim().toLocaleLowerCase('ar');$$('#dailyRoster .daily-student').forEach(card=>card.classList.toggle('is-hidden',!card.textContent.toLocaleLowerCase('ar').includes(q)));});
 $('#selectAllAbsent').onclick=()=>{$$('#dailyRoster .daily-absent:not(:disabled)').forEach(c=>c.checked=true);};
 $('#clearAllAbsent').onclick=()=>{$$('#dailyRoster .daily-absent:not(:disabled)').forEach(c=>c.checked=false);};
 $('#dailyClass').addEventListener('change',loadDailyRoster);
