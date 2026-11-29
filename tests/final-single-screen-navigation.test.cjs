@@ -3,6 +3,8 @@ const fs=require('node:fs');
 const html=fs.readFileSync('android/app/src/main/assets/index.html','utf8');
 const gradle=fs.readFileSync('android/app/build.gradle','utf8');
 const expected={students:['directory','editor','addresses','sections'],attendance:['daily','individual','history'],violations:['entry','history'],documents:['tracking','create','saved'],agenda:['calendar','editor','conflicts'],supervisionLog:['entry','history'],guardianReceptions:['entry','history'],reports:['analytics','report']};
+assert.match(html,/<section id="attendance" class="page hidden" data-workspace-root="attendance">/);
+assert.doesNotMatch(html,/<div id="attendanceView"[^>]*data-workspace-root=/);
 for(const [root,views] of Object.entries(expected)){assert.ok(html.includes('data-workspace-root="'+root+'"'),'root '+root);for(const view of views){assert.ok(html.includes('data-workspace-target="'+view+'"'),'choice '+root+'/'+view);assert.ok(html.includes('data-workspace-panel="'+view+'"'),'panel '+root+'/'+view);}}
 assert.match(html,/function showMushrifiWorkspace\(/);
 assert.match(html,/panel\.hidden=!active/);
