@@ -24,14 +24,14 @@ assert.ok(css.includes('@media(max-width:700px){')&&css.includes('.home-kpis{gri
 assert.ok(css.includes('#nav{left:0!important;right:0!important;width:100%!important;max-width:none!important;transform:none!important}'),'mobile navigation remains full width');
 assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'),'reduced motion is respected');
 assert.ok(css.includes('@media print{'),'print styling is considered');
-for(const key of ['nav','home','students','attendance','documents','more','sStudents','dailyClass','dailyDate','dailyRoster','saveDailyAbsences','attForm','attRows','violForm','violRows','studentsRows','studentSearch','docForm','docsRows','voiceAssistant','startVoiceBtn','pageBackButton']){
+for(const key of ['nav','home','students','attendance','records','documents','more','sStudents','dailyClass','dailyDate','dailyRoster','saveDailyAbsences','attForm','attRows','violForm','violRows','studentsRows','studentSearch','docForm','docsRows','voiceAssistant','startVoiceBtn','pageBackButton']){
  assert.equal((html.match(new RegExp('id="'+key+'"','g'))||[]).length,1,'existing workflow ID remains unique: '+key);
 }
 const n=html.indexOf('<nav class="no-print" id="nav"');
 const ne=html.indexOf('</nav>',n);
 assert.ok(n>=0&&ne>n,'primary navigation remains present');
 const pages=[...html.slice(n,ne).matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]);
-assert.deepEqual(pages,['home','students','attendance','attendance','documents','more'],'primary navigation order includes a direct records shortcut');
+assert.deepEqual(pages,['home','students','attendance','records','documents','more'],'primary navigation order exposes the dedicated records hub');
 
 const navStart=html.indexOf('<nav class="no-print" id="nav"');
 const navEnd=html.indexOf('</nav>',navStart);
