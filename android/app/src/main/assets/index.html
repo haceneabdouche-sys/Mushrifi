@@ -2520,7 +2520,7 @@ function go(page,addHistory=true){
  }
  document.querySelectorAll('.page').forEach(element=>element.classList.toggle('hidden',element.id!==target));
  if(target==='attendance'){setFollowupView(route==='violations'?'violations':'attendance');if(route==='violations')showMushrifiWorkspace('violations','entry');else ensureMushrifiWorkspace('attendance');}
- if(target!=='attendance'&&document.getElementById(target)?.hasAttribute('data-workspace-root'))ensureMushrifiWorkspace(target);
+ if(target!=='attendance'&&document.getElementById(target)?.dataset?.workspaceRoot)ensureMushrifiWorkspace(target);
  const secondary=['reports','settings','audit','agenda','supervisionLog','guardianReceptions'].includes(route);
  document.querySelectorAll('nav button').forEach(button=>{
   button.classList.toggle('active',button.dataset.page===target||(button.dataset.page==='more'&&secondary));
