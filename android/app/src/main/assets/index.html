@@ -4550,7 +4550,7 @@ window.studentAction=(source,id)=>{
     // Open it before navigating so the voice-selected action is immediately visible.
     const attendanceDisclosure=typeof form.closest==='function'?form.closest('details'):null;
     if(attendanceDisclosure)attendanceDisclosure.open=true;
-    go('attendance');showMushrifiWorkspace('attendance','individual');
+    go('attendance');if(typeof showMushrifiWorkspace==='function')showMushrifiWorkspace('attendance','individual');
     const focusTarget=action==='late'?form.elements.minutes:form.elements.hours;
     if(focusTarget){
       if(typeof focusTarget.scrollIntoView==='function')focusTarget.scrollIntoView({behavior:'smooth',block:'center'});
@@ -4567,7 +4567,7 @@ window.studentAction=(source,id)=>{
     const form=$('#violForm');
     if(!form||!selectStudent(form))return false;
     form.elements.date.value=today();
-    go('violations');showMushrifiWorkspace('violations','entry');
+    go('violations');if(typeof showMushrifiWorkspace==='function')showMushrifiWorkspace('violations','entry');
     form.elements.description?.focus();
     return true;
   }
@@ -4577,7 +4577,7 @@ window.studentAction=(source,id)=>{
     form.elements.type.value='استدعاء ولي';
     form.elements.type.dispatchEvent(new Event('change',{bubbles:true}));
     form.elements.date.value=today();
-    go('documents');showMushrifiWorkspace('documents','create');
+    go('documents');if(typeof showMushrifiWorkspace==='function')showMushrifiWorkspace('documents','create');
     form.elements.appointment?.focus();
     return true;
   }
@@ -5301,6 +5301,8 @@ window.studentHistory=(id,focusFollowupId)=>{
    const target=document.getElementById(String(button.dataset.profileTarget||''));if(!target)return;
    profilePanels.forEach(panel=>{const active=panel===target;panel.hidden=!active;if(panel.tagName==='DETAILS')panel.open=active;});
    profileNav.querySelectorAll('[data-profile-target]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',active?'true':'false');});
+   if(target.tagName==='DETAILS')target.open=true;
+   target.scrollIntoView?.({behavior:'smooth',block:'start'});
   });
   const profileActions=$('#studentProfileActions');
   profileActions.addEventListener('click',event=>{
