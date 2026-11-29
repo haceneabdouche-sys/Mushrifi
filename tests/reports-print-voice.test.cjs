@@ -23,7 +23,7 @@ const checks = [
   ['daily task navigation reuses existing page navigation without altering student records', /function openDailyDashboardTask[\s\S]*?go\('attendance'\)[\s\S]*?row\.scrollIntoView/],
   ['upcoming summons remain available outside the home dashboard', /id="agenda"[^>]*class="page hidden"/],
   ['the More page exposes only secondary tools and groups them by purpose', /<section id="more" class="page hidden">[\s\S]*?data-go="agenda"[\s\S]*?data-go="reports"[\s\S]*?data-go="settings"[\s\S]*?data-go="audit"/],
-  ['violations are inside the Follow-up workspace rather than a separate More-page destination', /<section id="attendance" class="page hidden">[\s\S]*?data-followup-view="attendance"[\s\S]*?data-followup-view="violations"[\s\S]*?<div id="violations" class="followup-view hidden"/],
+  ['violations are inside the Follow-up workspace rather than a separate More-page destination', /<section id="attendance" class="page hidden" data-workspace-root="attendance">[\s\S]*?data-followup-view="attendance"[\s\S]*?data-followup-view="violations"[\s\S]*?<div id="violations" class="followup-view hidden" data-workspace-root="violations">/],
   ['bottom navigation is fixed and reserves space for mobile safe areas', /#nav\{position:fixed[\s\S]*?env\(safe-area-inset-bottom\)/],
   ['secondary destinations include the agenda, reports, settings, audit and the new supervision register', /const secondary=\['reports','settings','audit','agenda','supervisionLog','guardianReceptions'\]\.includes\(route\)/],
   ['More selection follows the secondary-route flag', /button\.dataset\.page==='more'&&secondary/],
