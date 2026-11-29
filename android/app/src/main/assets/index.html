@@ -4362,7 +4362,7 @@ function renderAbsenceStageDashboard(){
  const monthly=getMonthlyUnjustifiedOccurrences(dateISO().slice(0,7));
  const continuousCards=streaks.map(streak=>{
   const status=absenceStageCurrentStatus(streak);
-  return '<div class="followup-card"><h3>'+esc((streak.student.last||'')+' '+(streak.student.first||''))+' — '+esc(attendanceGroupLabel(streak.student))+'</h3><p>بداية الانقطاع: '+esc(streak.start)+' · مدة الغياب المتواصل: <b>'+Number(streak.days)+' يوماً تقويمياً</b></p><p class="muted">هذه المدة تخص مسار المادة 21 فقط، وتشمل الجمعة والسبت والعطل المدرسية المسجلة.</p><p><b>'+esc(status.label)+'</b> — '+esc(status.message)+'</p>'+(status.doc?'<button type="button" class="btn small primary" onclick="openAbsenceStageDocument(\\''+esc(status.doc.id)+'\\')">'+(status.stage===32?'عرض مذكرة المراجعة':'مراجعة وطباعة المسودة')+'</button>':'')+'</div>';
+  return '<div class="followup-card"><h3>'+esc((streak.student.last||'')+' '+(streak.student.first||''))+' — '+esc(attendanceGroupLabel(streak.student))+'</h3><p>بداية الانقطاع: '+esc(streak.start)+' · مدة الغياب المتواصل: <b>'+Number(streak.days)+' يوماً تقويمياً</b></p><p class="muted">هذه المدة تخص مسار المادة 21 فقط، وتشمل الجمعة والسبت والعطل المدرسية المسجلة.</p><p><b>'+esc(status.label)+'</b> — '+esc(status.message)+'</p>'+(status.doc?'<button type="button" class="btn small primary" onclick="openAbsenceStageDocument(\''+esc(status.doc.id)+'\')">'+(status.stage===32?'عرض مذكرة المراجعة':'مراجعة وطباعة المسودة')+'</button>':'')+'</div>';
  }).join('');
  const monthlyCards=monthly.map(item=>{
   const doc=db.documents.find(d=>String(d.student)===String(item.student.id)&&Number(d.absenceStage)===17&&String(d.absenceMonth||'')===item.month);
@@ -4382,7 +4382,7 @@ function renderAbsenceFollowup(){
  const items=getUnjustifiedStreaks();
  const cards=items.map(streak=>{
   const status=absenceStageCurrentStatus(streak);
-  return '<div class="followup-card"><h3>'+esc((streak.student.last||'')+' '+(streak.student.first||''))+' — '+esc(attendanceGroupLabel(streak.student))+'</h3><p>بداية الانقطاع: '+esc(streak.start)+' · مدة الغياب المتواصل: <b>'+Number(streak.days)+' يوماً تقويمياً</b></p><p class="muted">المادة 21: الجمعة والسبت والعطل المدرسية المسجلة تدخل في المدة التقويمية. الحضور أو ثبوت التبرير يقطع سلسلة الغياب.</p><p><b>'+esc(status.label)+'</b> — '+esc(status.message)+'</p>'+(status.doc?'<button type="button" class="btn small primary" onclick="openAbsenceStageDocument(\\''+esc(status.doc.id)+'\\')">'+(status.stage===32?'مراجعة المذكرة':'مراجعة وطباعة المسودة')+'</button>':'')+'</div>';
+  return '<div class="followup-card"><h3>'+esc((streak.student.last||'')+' '+(streak.student.first||''))+' — '+esc(attendanceGroupLabel(streak.student))+'</h3><p>بداية الانقطاع: '+esc(streak.start)+' · مدة الغياب المتواصل: <b>'+Number(streak.days)+' يوماً تقويمياً</b></p><p class="muted">المادة 21: الجمعة والسبت والعطل المدرسية المسجلة تدخل في المدة التقويمية. الحضور أو ثبوت التبرير يقطع سلسلة الغياب.</p><p><b>'+esc(status.label)+'</b> — '+esc(status.message)+'</p>'+(status.doc?'<button type="button" class="btn small primary" onclick="openAbsenceStageDocument(\''+esc(status.doc.id)+'\')">'+(status.stage===32?'مراجعة المذكرة':'مراجعة وطباعة المسودة')+'</button>':'')+'</div>';
  }).join('');
  const monthly=getMonthlyUnjustifiedOccurrences(dateISO().slice(0,7));
  const monthlyCards=monthly.map(item=>{
