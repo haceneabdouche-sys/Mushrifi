@@ -42,7 +42,8 @@ assert.equal(hoursFor('2026-11-29'), null, 'an empty timetable is unknown');
 
 // Execute the exact production streak implementation with deterministic local data.
 const streakStart = html.indexOf('function getUnjustifiedStreaks(){');
-const streakEnd = html.indexOf('\\nfunction absenceWorkflowGroupKey', streakStart);
+const workflowMarker = html.indexOf('function absenceWorkflowGroupKey', streakStart);
+const streakEnd = workflowMarker < 0 ? -1 : html.lastIndexOf('\n', workflowMarker);
 assert.ok(streakStart >= 0 && streakEnd > streakStart, 'production consecutive-absence function exists');
 const streakSource = html.slice(streakStart, streakEnd);
 
