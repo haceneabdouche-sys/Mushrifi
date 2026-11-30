@@ -9,7 +9,7 @@ assert.ok(scriptStart >= 0 && scriptOpenEnd > scriptStart && scriptEnd > scriptO
 const js = html.slice(scriptOpenEnd + 1, scriptEnd);
 
 assert.ok(html.includes('header .credit-wrap{animation:none!important'), 'phone header 3D animation is disabled');
-assert.ok(html.includes('header .credit-name-glint,header .credit-signature-glint{display:none!important}'), 'decorative SVG glints are omitted on phones while the signature artwork remains');
+assert.ok(html.includes('header .credit-name-glint,header .credit-signature-glint{\n  display:block!important;visibility:visible!important;filter:none!important;opacity:1!important'), 'static decorative SVG glints remain visible on phones without expensive filters');
 assert.ok(html.includes('header .credit-signature-glint .signature-glint-point{filter:none!important}'), 'sparkle points avoid expensive filter passes');
 assert.ok(!html.includes('<animateMotion'), 'the header and signature no longer run continuous SVG path animations');
 assert.ok(!html.includes('mushrifi-credit-spin 10s linear infinite'), 'the header has no permanent 3D spin animation');
