@@ -28,7 +28,7 @@ for(const label of ['البحث عن تلميذ','تسجيل الغياب','إش
 assert.match(html,/<details class="home-secondary-disclosure home-today-stats" id="homeTodayStats">/,'daily counts are collapsed by default');
 assert.match(html,/<details class="home-pulse-details">\s*<summary>تفاصيل المتابعة<\/summary>/,'leadership metrics are behind a clear disclosure');
 assert.match(html,/<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails">/,'upcoming agenda is collapsed by default');
-const mobileBrandOverride=html.slice(html.lastIndexOf('/* Final Android performance overrides:'));
+const mobileBrandOverride=html.slice(html.lastIndexOf('/* Final Android motion settings:'));
 assert.match(mobileBrandOverride,/header \.credit-name-glint,header \.credit-signature-glint\{\s*display:block!important;visibility:visible!important/,'name and signature star overlays remain visible on phones');
 assert.match(mobileBrandOverride,/header \.glint-point,header \.signature-glint-point\{\s*display:inline!important;visibility:visible!important/,'individual star glints remain visible on phones');
 assert.doesNotMatch(mobileBrandOverride,/header \.credit-name-glint,header \.credit-signature-glint\{display:none!important/,'mobile performance rules do not hide the stars');
