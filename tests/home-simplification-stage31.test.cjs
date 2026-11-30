@@ -18,7 +18,7 @@ assert.match(more,/data-go="records"/,'the records hub remains available from Mo
 assert.match(html,/const secondary=\['records','reports','settings','audit','agenda','supervisionLog','guardianReceptions'\]\.includes\(route\)/,'the More navigation item stays active while viewing records');
 
 const quickStart=html.indexOf('<div class="panel quick-panel home-quick-actions"');
-const quickEnd=html.indexOf('</div>\n</div>',quickStart);
+const quickEnd=html.indexOf('<details class="home-secondary-disclosure home-today-stats"',quickStart);
 assert.ok(quickStart>=0&&quickEnd>quickStart,'quick actions are present');
 const quick=html.slice(quickStart,quickEnd);
 for(const label of ['البحث عن تلميذ','تسجيل الغياب','إشعار أو استدعاء','موعد أو استقبال']){
