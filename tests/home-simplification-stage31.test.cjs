@@ -28,6 +28,11 @@ for(const label of ['البحث عن تلميذ','تسجيل الغياب','إش
 assert.match(html,/<details class="home-secondary-disclosure home-today-stats" id="homeTodayStats">/,'daily counts are collapsed by default');
 assert.match(html,/<details class="home-pulse-details">\s*<summary>تفاصيل المتابعة<\/summary>/,'leadership metrics are behind a clear disclosure');
 assert.match(html,/<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails">/,'upcoming agenda is collapsed by default');
+const mobileBrandOverride=html.slice(html.lastIndexOf('/* Final Android performance overrides:'));
+assert.match(mobileBrandOverride,/header \.credit-name-glint,header \.credit-signature-glint\{\s*display:block!important;visibility:visible!important/,'name and signature star overlays remain visible on phones');
+assert.match(mobileBrandOverride,/header \.glint-point,header \.signature-glint-point\{\s*display:inline!important;visibility:visible!important/,'individual star glints remain visible on phones');
+assert.doesNotMatch(mobileBrandOverride,/header \.credit-name-glint,header \.credit-signature-glint\{display:none!important/,'mobile performance rules do not hide the stars');
+assert.equal((html.match(/class="glint-point signature-glint-point" data-glint="/g)||[]).length,10,'all ten signature stars remain in the overlay');
 for(const id of ['sStudents','todayAbs','todayLate','todaySummons','homePulseTaskCount','homePulseUrgentCount','homePulseAppointmentCount','homePulseNext','upcomingAgenda']){
  assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,'existing dashboard binding remains unique: '+id);
 }
