@@ -31,7 +31,7 @@ const n=html.indexOf('<nav class="no-print" id="nav"');
 const ne=html.indexOf('</nav>',n);
 assert.ok(n>=0&&ne>n,'primary navigation remains present');
 const pages=[...html.slice(n,ne).matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]);
-assert.deepEqual(pages,['home','students','attendance','records','documents','more'],'primary navigation order exposes the dedicated records hub');
+assert.deepEqual(pages,['home','students','attendance','documents','more'],'primary navigation keeps only the five main destinations');
 
 const navStart=html.indexOf('<nav class="no-print" id="nav"');
 const navEnd=html.indexOf('</nav>',navStart);
