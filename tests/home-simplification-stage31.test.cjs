@@ -33,6 +33,10 @@ assert.match(mobileBrandOverride,/header \.credit-name-glint,header \.credit-sig
 assert.match(mobileBrandOverride,/header \.glint-point,header \.signature-glint-point\{\s*display:inline!important;visibility:visible!important/,'individual star glints remain visible on phones');
 assert.doesNotMatch(mobileBrandOverride,/header \.credit-name-glint,header \.credit-signature-glint\{display:none!important/,'mobile performance rules do not hide the stars');
 assert.equal((html.match(/class="glint-point signature-glint-point" data-glint="/g)||[]).length,10,'all ten signature stars remain in the overlay');
+assert.equal((html.match(/<animateMotion\b/g)||[]).length,11,'the original name star and ten signature stars animate along their paths');
+assert.match(mobileBrandOverride,/animation:mushrifi-credit-spin 10s linear infinite!important/,'the signature plaque completes its original ten-second rotation on phones');
+assert.match(html,/mushrifi-signature-upper/,'signature star paths remain in the SVG');
+assert.match(html,/prefers-reduced-motion:reduce\)\{\s*header \.credit-wrap\{animation:none!important\}/,'reduced-motion preference is respected');
 for(const id of ['sStudents','todayAbs','todayLate','todaySummons','homePulseTaskCount','homePulseUrgentCount','homePulseAppointmentCount','homePulseNext','upcomingAgenda']){
  assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,'existing dashboard binding remains unique: '+id);
 }
