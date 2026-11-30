@@ -6,7 +6,7 @@ const navStart=html.indexOf('<nav class="no-print" id="nav"');
 const navEnd=html.indexOf('</nav>',navStart);
 assert.ok(navStart>=0&&navEnd>navStart,'primary navigation remains present');
 const nav=[...html.slice(navStart,navEnd).matchAll(/data-page="([^"]+)"/g)].map(x=>x[1]);
-assert.deepEqual(nav,['home','students','attendance','records','documents','more'],'six navigation controls expose five destinations including a direct records shortcut');
+assert.deepEqual(nav,['home','students','attendance','documents','more'],'five navigation controls expose the essential destinations without crowding the main bar');
 
 const pages=['home','more','records','agenda','supervisionLog','guardianReceptions','audit','students','attendance','documents','reports','settings'];
 for(const page of pages){
@@ -30,10 +30,10 @@ const moreStart=html.indexOf('<section id="more" class="page hidden">');
 assert.ok(homeStart>=0&&moreStart>homeStart,'home precedes More in the page document');
 const home=html.slice(homeStart,moreStart);
 const quickStart=home.indexOf('<div class="panel quick-panel home-quick-actions"');
-const quickEnd=home.indexOf('</div>\n</div>',quickStart);
+const quickEnd=home.indexOf('<details class="home-secondary-disclosure home-today-stats"',quickStart);
 assert.ok(quickStart>0&&quickEnd>quickStart,'four common actions are visible in the Home workspace');
 const quick=home.slice(quickStart,quickEnd);
-for(const [label,route] of [['ملف تلميذ','students'],['تسجيل الغياب','attendance'],['وثيقة جديدة','documents'],['إضافة موعد','agenda']]){
+for(const [label,route] of [['البحث عن تلميذ','students'],['تسجيل الغياب','attendance'],['إشعار أو استدعاء','documents'],['موعد أو استقبال','agenda']]){
  assert.ok(quick.includes(label)&&quick.includes('data-go="'+route+'"'),'quick action is preserved and routed: '+label);
 }
 assert.ok(home.indexOf('home-quick-actions')<home.indexOf('home-leadership-pulse'),'quick actions appear before secondary analysis panels');
@@ -43,8 +43,8 @@ assert.ok(home.indexOf('id="homeMonthlyDetails"')>0&&home.indexOf('class="panel 
  'monthly analytics remain available inside a collapsed disclosure');
 assert.ok(home.includes('<details class="panel daily-tasks-panel" id="dailyTasksDetails"'),
  'daily task analytics remain available as an expandable section');
-assert.ok(home.includes('<section class="panel agenda-home-panel"'),
- 'upcoming appointments remain visible as a concise home preview');
+assert.ok(home.includes('<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails">')&&home.includes('<section class="panel agenda-home-panel"'),
+ 'upcoming appointments remain available behind a collapsed disclosure');
 assert.ok(home.includes('<details class="panel attendance-log home-advanced-panel"'),
  'secondary home shortcuts are retained behind the existing expandable section');
 assert.ok(home.includes('<details class="panel attendance-log home-stat-details"'),
@@ -55,11 +55,11 @@ assert.ok(home.includes('<details class="panel attendance-log recent-log"'),
 const recordsStart=html.indexOf('<section id="records" class="page hidden"',moreStart);
 const moreEnd=recordsStart;
 const more=html.slice(moreStart,moreEnd);
-assert.ok(recordsStart>moreStart,'the records hub is a separate primary destination');
+assert.ok(recordsStart>moreStart&&more.includes('data-go="records"'),'the records hub remains a separate page reachable from More');
 const recordsEnd=html.indexOf('<section id="agenda" class="page hidden"',recordsStart);
 const records=html.slice(recordsStart,recordsEnd);
 assert.ok(recordsEnd>recordsStart&&records.includes('السجلات ودفاتر العمل'),'the records hub has a complete, clearly named page');
-for(const group of ['المواعيد والتقارير','إدارة التطبيق وحماية البيانات'])assert.ok(more.includes(group),'More section remains grouped: '+group);
+for(const group of ['السجلات ودفاتر العمل','المواعيد والتقارير','إدارة التطبيق وحماية البيانات'])assert.ok(more.includes(group),'More section remains grouped: '+group);
 for(const route of ['agenda','reports','settings','audit'])assert.ok(more.includes('data-go="'+route+'"'),'secondary route remains reachable: '+route);
 for(const route of ['attendance','violations','supervisionLog','guardianReceptions','documents','audit'])assert.ok(records.includes('data-go="'+route+'"'),'register is reachable from the records hub: '+route);
 assert.ok(!more.includes('data-go="students"')&&!more.includes('data-go="attendance"')&&!more.includes('data-go="documents"'),
@@ -99,4 +99,4 @@ assert.match(html,/\.home-quick-actions \.home-quick-tiles\{[^}]*grid-template-c
  'quick actions use four columns on wide screens');
 assert.match(html,/@media\(max-width:520px\)\{\.home-quick-actions \.home-quick-tiles\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/,
  'quick actions collapse to two columns on mobile screens');
-console.log('PASS: simplified Home, progressive disclosure, six stable destinations, centralized records hub, all secondary tools, and unchanged data/lifecycle/recovery/license foundations.');
+console.log('PASS: simplified Home, progressive disclosure, five main destinations, accessible records hub, all secondary tools, and unchanged data/lifecycle/recovery/license foundations.');
