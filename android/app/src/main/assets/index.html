@@ -1115,9 +1115,14 @@ footer{max-width:760px;margin:14px auto 0;padding:12px 8px 18px;color:var(--mute
 }
 @media(max-width:360px){.student-profile-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.student-profile-hub-head{flex-direction:column}}
 @media print{.student-profile-nav,.student-profile-actions,.student-profile-toolbar{display:none!important}.student-profile-hub,.student-profile-detail{box-shadow:none!important}}
-/* Final Android performance overrides: retain the signature artwork, skip decorative SVG compositing. */
+/* Final Android performance overrides: keep the signature stars visible without costly blur filters. */
 @media(max-width:700px){
- header .credit-name-glint,header .credit-signature-glint{display:none!important}
+ header .credit-name-glint,header .credit-signature-glint{
+  display:block!important;visibility:visible!important;filter:none!important;opacity:1!important
+ }
+ header .glint-point,header .signature-glint-point{
+  display:inline!important;visibility:visible!important;filter:none!important;opacity:1!important
+ }
  header .credit-signature-wrap{width:104px!important;height:104px!important;margin-top:2px!important}
  header .credit-signature{width:104px!important;height:104px!important;filter:none!important;mix-blend-mode:normal!important}
  header .credit-wrap{gap:2px!important;margin-top:9px!important}
