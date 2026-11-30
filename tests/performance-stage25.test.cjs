@@ -6,8 +6,8 @@ const html = fs.readFileSync('android/app/src/main/assets/index.html', 'utf8');
 const java = fs.readFileSync('android/app/src/main/java/dz/mushrifi/app/MainActivity.java', 'utf8');
 
 // 1) No persistent SVG animation/filter/compositor work in the app header.
-assert.ok(!html.includes('<animateMotion'), 'all animated SVG path glints are removed');
-assert.ok(!html.includes('mushrifi-credit-spin 10s linear infinite'), 'no permanent 3D header spin remains');
+assert.equal((html.match(/<animateMotion\\b/g)||[]).length,11,'all eleven original path-following glints are restored');
+assert.ok(html.includes('@keyframes mushrifi-credit-spin')&&html.includes('animation:mushrifi-credit-spin 10s linear infinite!important'), 'the author plaque restores its original ten-second 3D turn');
 assert.ok(html.includes('header .credit-signature{') && html.includes('filter:none;mix-blend-mode:normal;'),
   'the author signature remains but avoids a live filter pass');
 assert.ok(html.includes('backdrop-filter:none;'), 'navigation uses an opaque surface rather than backdrop blur');
