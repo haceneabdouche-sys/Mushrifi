@@ -4,16 +4,16 @@ const vm = require('vm');
 const html = fs.readFileSync('android/app/src/main/assets/index.html', 'utf8');
 const checks = [
   ['top brand bar uses midnight blue', /<meta name="theme-color" content="#102a43">[\s\S]*?header\{[\s\S]*?background:linear-gradient\(128deg,#0b1f33 0%,#102A43 54%,#183B63 100%\)/],
-  ['author name and signature wrapper no longer rotate', /header \.credit-wrap\{[\s\S]*?animation:none!important/],
-  ['author name remains fixed in place', /header p\.credit\{[\s\S]*?transform:none/],
-  ['signature image remains fixed in place', /header \.credit-signature\{[\s\S]*?transform:none/],
+  ['author name and signature wrapper rotate in the original ten-second cycle', /header \.credit-wrap\{[\s\S]*?animation:mushrifi-credit-spin 10s linear infinite!important/],
+  ['author name keeps its 3D depth while the wrapper rotates', /header \.credit-wrap p\.credit\{transform:translateZ\(12px\)!important\}/],
+  ['signature image keeps its 3D depth while the wrapper rotates', /header \.credit-wrap \.credit-signature\{transform:translateZ\(18px\)!important/],
 
 
   ['author name has a dedicated overlay aligned to its lettering', /<span class="credit-name-wrap"><p class="credit" dir="ltr">ABDOUCHE HACENE<\/p><svg class="credit-name-glint"/],
-  ['name glint is now a fixed decorative detail with no animation', /id="mushrifi-name-trace"[\s\S]*?<g class="glint-point" transform="translate\(180 25\)"/],
+  ['name glint travels along its original path', /id="mushrifi-name-trace"[\s\S]*?<g class="glint-point"><animateMotion dur="4\.8s"[\s\S]*?<mpath href="#mushrifi-name-trace"\/>/],
   ['signature image remains fixed in place', /header \.credit-signature\{[\s\S]*?transform:none/],
   ['signature glint overlays the exact square image bounds', /<span class="credit-signature-wrap"><img class="credit-signature"[\s\S]*?<svg class="credit-signature-glint" viewBox="0 0 512 512"/],
-  ['ten static signature sparkles remain positioned over the original signature', /data-glint="1" transform="translate\(100 145\)"[\s\S]*?data-glint="10" transform="translate\(445 310\)"/],
+  ['ten signature sparkles travel along the original four signature paths', /data-glint="1"><animateMotion dur="6\.6s"[\s\S]*?mushrifi-signature-upper[\s\S]*?data-glint="10"><animateMotion dur="7\.4s"[\s\S]*?mushrifi-signature-sweep/],
   ['old free-floating rectangle sparkle animation is removed', /^(?![\s\S]*mushrifi-signature-only-star)(?![\s\S]*signature-light)/],
   ['home keeps the primary student and daily indicators in a compact KPI row', /class="home-kpis grid"[\s\S]*?id="sStudents"[\s\S]*?id="todayAbs"[\s\S]*?id="todayLate"[\s\S]*?id="todaySummons"/],
   ['home keeps all detailed metrics available in the expandable statistics panel', /class="[^"]*home-stat-details"[\s\S]*?id="sAbs"[\s\S]*?id="sLate"[\s\S]*?id="sViol"[\s\S]*?id="sDocs"[\s\S]*?id="sSummons"[\s\S]*?id="sAbsNotices"[\s\S]*?id="sRecords"[\s\S]*?id="todayViol"/],
@@ -38,7 +38,8 @@ const checks = [
   ['voice action buttons pass their action key directly to the shared action handler', /window\.studentAction\(button\.dataset\.action,String\(st\.id\)\)/],
   ['student actions dispatch change events so conditional form fields refresh', /form\.elements\.type\.dispatchEvent\(new Event\('change'/]
 ];
-assert.ok(!html.includes('<animateMotion'), 'decorative SVG glints do not consume continuous animation frames');
+assert.equal((html.match(/<animateMotion\\b/g)||[]).length,11,'one name star and ten signature stars move along their original paths');
+assert.ok(html.includes('@keyframes mushrifi-credit-spin'),'the original 3D rotation keyframes remain present');
 let failed = 0;
 
 const actionStart = html.indexOf('window.studentAction=(source,id)=>{');
