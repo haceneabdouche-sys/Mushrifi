@@ -17,15 +17,15 @@ const checks = [
   ['old free-floating rectangle sparkle animation is removed', /^(?![\s\S]*mushrifi-signature-only-star)(?![\s\S]*signature-light)/],
   ['home keeps the primary student and daily indicators in a compact KPI row', /class="home-kpis grid"[\s\S]*?id="sStudents"[\s\S]*?id="todayAbs"[\s\S]*?id="todayLate"[\s\S]*?id="todaySummons"/],
   ['home keeps all detailed metrics available in the expandable statistics panel', /class="[^"]*home-stat-details"[\s\S]*?id="sAbs"[\s\S]*?id="sLate"[\s\S]*?id="sViol"[\s\S]*?id="sDocs"[\s\S]*?id="sSummons"[\s\S]*?id="sAbsNotices"[\s\S]*?id="sRecords"[\s\S]*?id="todayViol"/],
-  ['the home keeps a compact collapsible task center and a visible seven-day agenda preview', /#home \.home-advanced-panel\{display:none!important\}(?=[\s\S]*?<details class="panel daily-tasks-panel" id="dailyTasksDetails")(?=[\s\S]*?<section class="panel agenda-home-panel")/],
+  ['the home keeps a compact collapsible task center and a collapsible seven-day agenda preview', /#home \.home-advanced-panel\{display:none!important\}(?=[\s\S]*?<details class="panel daily-tasks-panel" id="dailyTasksDetails")(?=[\s\S]*?<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails")/],
   ['daily tasks identify summons in the next 24 hours and route to documents', /const summons=D\.filter[\s\S]*?t<=end[\s\S]*?page:'documents'/],
   ['daily tasks surface attendance entries awaiting justification and route to attendance', /pendingAll=A\.filter[\s\S]*?قيد التبرير[\s\S]*?page:'attendance'/],
   ['daily task navigation reuses existing page navigation without altering student records', /function openDailyDashboardTask[\s\S]*?go\('attendance'\)[\s\S]*?row\.scrollIntoView/],
   ['upcoming summons remain available outside the home dashboard', /id="agenda"[^>]*class="page hidden"/],
-  ['the More page exposes only secondary tools and groups them by purpose', /<section id="more" class="page hidden">[\s\S]*?data-go="agenda"[\s\S]*?data-go="reports"[\s\S]*?data-go="settings"[\s\S]*?data-go="audit"/],
+  ['the More page groups the records hub and secondary tools by purpose', /<section id="more" class="page hidden">[\s\S]*?data-go="records"[\s\S]*?data-go="agenda"[\s\S]*?data-go="reports"[\s\S]*?data-go="settings"[\s\S]*?data-go="audit"/],
   ['violations are inside the Follow-up workspace rather than a separate More-page destination', /<section id="attendance"[^>]*data-workspace-root="attendance"[^>]*>[\s\S]*?data-followup-view="attendance"[\s\S]*?data-followup-view="violations"[\s\S]*?<div id="violations"[^>]*data-workspace-root="violations"[^>]*>/],
   ['bottom navigation is fixed and reserves space for mobile safe areas', /#nav\{position:fixed[\s\S]*?env\(safe-area-inset-bottom\)/],
-  ['secondary destinations include the agenda, reports, settings, audit and the new supervision register', /const secondary=\['reports','settings','audit','agenda','supervisionLog','guardianReceptions'\]\.includes\(route\)/],
+  ['secondary destinations include the records hub, agenda, reports, settings, audit and supervision register', /const secondary=\['records','reports','settings','audit','agenda','supervisionLog','guardianReceptions'\]\.includes\(route\)/],
   ['More selection follows the secondary-route flag', /button\.dataset\.page==='more'&&secondary/],
   ['top dashboard voice launcher is icon-only and located in the heading', /<div class="home-heading panel">[\s\S]*?<section id="voiceAssistant"[\s\S]*?<button[^>]*id="startVoiceBtn"[^>]*aria-label="التحدث إلى مُشرِفي"[^>]*>🎙️<\/button>/],
   ['duplicate lower voice tile is removed', /^(?![\s\S]*id="quickVoiceAccess")[\s\S]*$/],
@@ -145,10 +145,11 @@ if (!navBlock) {
   failed++;
 } else {
   const navPages = [...navBlock.matchAll(/data-page="([^"]+)"/g)].map(match => match[1]);
-  const expectedPages = ['home', 'students', 'attendance', 'records', 'documents', 'more'];
-  const hasDirectRecords = /data-page="records"[^>]*aria-label="السجلات"/.test(navBlock);
-  const ok = navPages.join(',') === expectedPages.join(',') && hasDirectRecords;
-  process.stdout.write((ok ? 'PASS ' : 'FAIL ') + 'bottom navigation exposes six controls for six destinations, including the records hub\n');
+  const expectedPages = ['home', 'students', 'attendance', 'documents', 'more'];
+  const hasNoCrowdedRecordsTab = !/data-page="records"/.test(navBlock);
+  const moreHasRecords = /data-go="records"/.test(html.slice(html.indexOf('<section id="more"'),html.indexOf('<section id="records"')));
+  const ok = navPages.join(',') === expectedPages.join(',') && hasNoCrowdedRecordsTab && moreHasRecords;
+  process.stdout.write((ok ? 'PASS ' : 'FAIL ') + 'bottom navigation exposes five clear destinations and the records hub remains in More\\n');
   if (!ok) failed++;
 }
 const preservedHomeIds = ['sStudents','todayAbs','todayLate','todaySummons','sAbs','sLate','sViol','sDocs','sSummons','sAbsNotices','sRecords','todayViol','upcomingSummons','voiceAssistant','startVoiceBtn','voiceStatus','voiceTranscript','voiceConfirm','smartMonthPeriod','smartMonthAbsences','smartMonthLateness','smartMonthViolations','priorityFollowupCount','priorityFollowupList','recentCount','recent'];
