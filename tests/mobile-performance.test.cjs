@@ -24,7 +24,7 @@ assert.ok(js.includes('renderSmartDashboard(overview.date,overview.monthly);')&&
 assert.ok(js.includes('const overview=getHomeOverviewSnapshot(dateISO());'), 'the home view reuses its cached summary when navigating back to the dashboard');
 assert.ok(js.includes('renderAgendaHome(leadership.date);')&&js.includes('homeAgendaSnapshotCache'), 'the compact seven-day agenda preview reuses a cached derived snapshot');
 assert.ok(js.includes('const keepRecent=')&&js.includes('if(position<6){recent.splice'), 'recent activity keeps a bounded six-item list instead of sorting every record');
-assert.ok(html.includes('header .credit-signature,header p.credit{filter:none!important;transform:none!important}'), 'phone header avoids expensive filters and transforms');
+assert.ok(html.includes('header .credit-wrap p.credit{transform:translateZ(12px)!important}')&&html.includes('header .credit-wrap .credit-signature{transform:translateZ(18px)!important;backface-visibility:visible!important}')&&html.includes('header .credit-signature{width:104px!important;height:104px!important;filter:none!important;mix-blend-mode:normal!important}'), 'phone header keeps only the lightweight 3D depth transforms and disables costly filters');
 assert.ok(html.includes('class="credit-signature"'), 'static signature image remains in the interface');
 
 assert.ok(js.includes("const activePage=document.querySelector('.page:not(.hidden)')?.id||'home';"), 'rendering detects the active page');
