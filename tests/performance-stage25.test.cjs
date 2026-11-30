@@ -11,7 +11,7 @@ assert.ok(!html.includes('mushrifi-credit-spin 10s linear infinite'), 'no perman
 assert.ok(html.includes('header .credit-signature{') && html.includes('filter:none;mix-blend-mode:normal;'),
   'the author signature remains but avoids a live filter pass');
 assert.ok(html.includes('backdrop-filter:none;'), 'navigation uses an opaque surface rather than backdrop blur');
-assert.ok(html.includes('header .credit-name-glint,header .credit-signature-glint{display:none!important}'), 'Android hides static decorative SVG glints while keeping the signature image');
+assert.ok(html.includes('header .credit-name-glint,header .credit-signature-glint{\n  display:block!important;visibility:visible!important;filter:none!important;opacity:1!important'), 'Android keeps static decorative SVG stars visible without expensive filter passes');
 assert.ok(html.includes('header .credit-signature{width:104px!important;height:104px!important;filter:none!important;mix-blend-mode:normal!important}'), 'the signature image avoids expensive mobile filter compositing');
 assert.ok(html.includes('header .credit-signature-wrap{width:104px!important;height:104px!important'), 'the mobile header signature uses a smaller fixed layout');
 assert.ok(html.includes('const STUDENT_DIRECTORY_COLLATOR=new Intl.Collator'), 'the directory reuses one Arabic sorting collator instead of constructing it repeatedly');
