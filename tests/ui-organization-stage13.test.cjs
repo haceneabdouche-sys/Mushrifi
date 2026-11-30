@@ -10,9 +10,9 @@ const navEnd = html.indexOf('</nav>', navStart);
 assert.ok(navStart >= 0 && navEnd > navStart, 'primary navigation exists');
 const navMarkup = html.slice(navStart, navEnd);
 const navPages = [...navMarkup.matchAll(/data-page="([^"]+)"/g)].map(match => match[1]);
-assert.deepEqual(navPages, ['home', 'students', 'attendance', 'records', 'documents', 'more'],
-  'the mobile primary navigation exposes six controls across six destinations, including a dedicated records hub');
-assert.match(navMarkup, /data-page="records"[^>]*aria-label="السجلات"/);
+assert.deepEqual(navPages, ['home', 'students', 'attendance', 'documents', 'more'],
+  'the primary navigation exposes five predictable destinations');
+assert.doesNotMatch(navMarkup, /data-page="records"/, 'records are not a sixth crowded primary tab');
 assert.match(navMarkup, /data-page="students"[^>]*aria-label="قائمة التلاميذ"/);
 
 // More is for secondary tools only; the main workflows must not be duplicated there.
@@ -38,6 +38,7 @@ assert.match(recordsMarkup, /data-go="violations"[^>]*data-workspace-target="his
 assert.match(recordsMarkup, /data-go="supervisionLog"[^>]*data-workspace-target="history"/);
 assert.match(recordsMarkup, /data-go="guardianReceptions"[^>]*data-workspace-target="history"/);
 assert.match(recordsMarkup, /data-go="documents"[^>]*data-workspace-target="saved"/);
+assert.ok(more.includes('data-go="records"'), 'More exposes the records hub as a secondary destination');
 for (const destination of ['agenda', 'reports', 'settings', 'audit']) {
   assert.ok(more.includes('data-go="' + destination + '"'),
     'More must expose the secondary destination: ' + destination);
@@ -106,8 +107,8 @@ assert.ok(html.includes('<section id="agenda" class="page hidden" data-workspace
 assert.ok(html.includes('#nav{position:fixed;left:0!important;right:0!important;bottom:0;top:auto;width:100%!important;max-width:none!important;transform:none!important;'),
   'mobile navigation overrides the centered desktop frame and fills the phone width');
 
-assert.ok(html.includes('grid-template-columns:repeat(6,minmax(0,1fr))'),
-  'the full-width mobile navigation keeps six equal controls');
+assert.ok(html.includes('grid-template-columns:repeat(5,minmax(0,1fr))'),
+  'the full-width mobile navigation keeps five clear equal controls');
 assert.match(html, /env\(safe-area-inset-bottom\)/);
 assert.match(html, /header \.credit-signature-wrap\{width:58px;height:58px/);
 assert.match(html, /header \.credit-signature\{width:58px;height:58px/);
@@ -153,7 +154,7 @@ const tabs = [
 ];
 tabs[0].dataset.followupView = 'attendance';
 tabs[1].dataset.followupView = 'violations';
-const navButtons = ['home', 'students', 'attendance', 'records', 'documents', 'more'].map(page => {
+const navButtons = ['home', 'students', 'attendance', 'documents', 'more'].map(page => {
   const button = element('nav-' + page);
   button.dataset.page = page;
   return button;
@@ -218,9 +219,9 @@ assert.equal(violationsView.classList.contains('hidden'), true, 'violations tab 
 assert.ok(renderCount >= 4, 'navigation refreshes the displayed page after each transition');
 assert.ok(historyCalls.some(call => call[0] === 'push'), 'logical subpage changes are reflected in browser history');
 context.go('records');
-assert.equal(context.currentAppRoute(), 'records', 'the Records primary destination opens directly');
+assert.equal(context.currentAppRoute(), 'records', 'the Records secondary destination opens correctly');
 assert.equal(pageMap.records.classList.contains('hidden'), false, 'the records hub becomes visible');
-assert.equal(navButtons.find(button => button.dataset.page === 'records').classList.contains('active'), true,
-  'the records navigation control is highlighted on the records hub');
+assert.equal(navButtons.find(button => button.dataset.page === 'more').classList.contains('active'), true,
+  'More remains highlighted while the records hub is open');
 
 console.log('PASS: Stage 13 information architecture, unique workflow IDs, compact mobile navigation, and logical route/back behavior.');
