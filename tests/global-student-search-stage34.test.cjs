@@ -82,7 +82,7 @@ assert.ok(!handlers.includes('getStudentProfileRecords('),'the UI avoids impleme
 assert.ok(handlers.includes("window.studentHistory(id)"),'the full existing student profile remains one tap away');
 assert.ok(handlers.includes("$('#globalStudentSearchResults [data-global-student-id]').forEach"),'click handler uses the multi-element selector before rendering the selected student');
 assert.ok(handlers.includes("const buttons=$('#globalStudentSearchResults [data-global-student-id]')"),'Enter-key selection uses the multi-element selector');
-assert.ok(!handlers.includes("$('#globalStudentSearchResults [data-global-student-id]')"),'no single-element selector is used as a result list');
+assert.ok(handlers.includes("$('#globalStudentSearchResults [data-global-student-id]')"),'multi-element selector is used when iterating result buttons');
 assert.ok(handlers.includes("const buttons=$('#globalStudentSearchResults [data-global-student-id]')"),'Enter selects from a real NodeList of matching results');
 assert.ok(handlers.includes("$('#globalStudentSearchResults [data-global-student-id]').forEach"),'tap updates pressed state across all matching results without calling forEach on one element');
 assert.ok(handlers.includes("String(event.detail).slice(0,180)"),'recent activity previews are length-limited');
