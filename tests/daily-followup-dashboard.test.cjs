@@ -11,7 +11,7 @@ assert.ok(dailyStart>=0&&dailyEnd>dailyStart,'daily dashboard pure helpers exist
 const agendaStart=html.indexOf('function agendaValidDate(v){');
 const agendaEnd=html.indexOf('let agendaCurrentView=',agendaStart);
 assert.ok(agendaStart>=0&&agendaEnd>agendaStart,'agenda occurrence expansion helpers exist before the daily dashboard');
-const sandbox={Date,Map,Set,Number,String,Array,Math,window:{},document:{querySelectorAll:()=>[]}};
+const sandbox={Date,Map,Set,Number,String,Array,Math,window:{},$:()=>null,document:{querySelectorAll:()=>[]}};
 vm.createContext(sandbox);
 vm.runInContext(html.slice(agendaStart,agendaEnd)+'\n'+html.slice(dailyStart,dailyEnd),sandbox);
 const today='2026-11-25';
