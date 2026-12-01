@@ -86,7 +86,7 @@ const receptionEnd=html.indexOf('</section>',receptionStart);
 assert.ok(receptionStart>=0&&receptionEnd>receptionStart);
 const receptionMarkup=html.slice(receptionStart,receptionEnd);
 for(const field of ['guardianName','guardianPhone','guardianAddress','parentName','parentPhone'])assert.ok(!receptionMarkup.includes('name="'+field+'"'));
-assert.equal((java.match(/guardianReceptions/g)||[]).length,6);
+assert.equal((java.match(/guardianReceptions/g)||[]).length,7,'native restore and protected-backup validation both include guardian reception records');
 const versionLine = gradle.split('\n').find(line => line.trim().startsWith('versionCode '));
 const internalVersionCode = Number((versionLine || '').trim().slice('versionCode '.length));
 assert.ok(internalVersionCode >= 48 && gradle.includes("versionName '2.6'"));
