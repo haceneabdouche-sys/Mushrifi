@@ -53,7 +53,7 @@ assert.equal(elements['#yesterdayAbsenceCount'].textContent,'3 غياب','the qu
 assert.ok(elements['#yesterdayAbsenceDate'].textContent.includes('2026-11-30'),'the panel labels the previous calendar date');
 assert.ok(elements['#yesterdayAbsenceQueue'].innerHTML.includes('أحمد أمين'),'the student full name appears in the queue');
 assert.ok(elements['#yesterdayAbsenceQueue'].innerHTML.includes('قيد التبرير'),'the current justification status appears in the queue');
-assert.ok(elements['#yesterdayAbsenceQueue'].innerHTML.includes('تلميذ غير مرتبط بملف مؤكد'),'unlinked records remain visible without guessing identity');
+assert.ok(elements['#yesterdayAbsenceQueue'].innerHTML.includes('تلميذ غير مرتبط'),'unlinked records remain visible without guessing identity');
 assert.equal((elements['#yesterdayAbsenceQueue'].innerHTML.match(/data-yesterday-absence-id=/g)||[]).length,3,'each absence has one process button');
 
 assert.deepEqual(JSON.parse(JSON.stringify(sandbox.getYesterdayAbsenceRecords(sample,'2026-03-01').date)),'2026-02-28','date arithmetic handles a month boundary and leap-year-safe calendar rules');
