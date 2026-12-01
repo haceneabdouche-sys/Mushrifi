@@ -38,7 +38,7 @@ const sample=[
 const original=JSON.stringify(sample);
 const result=sandbox.getYesterdayAbsenceRecords(sample,'2026-12-01');
 assert.equal(result.date,'2026-11-30','yesterday is calculated from the current local calendar date');
-assert.deepEqual(JSON.parse(JSON.stringify(result.items.map(x=>x.id))),['a1','a2','a7'],'only absences dated yesterday appear, including records that need identity review');
+assert.deepEqual(JSON.parse(JSON.stringify(result.items.map(x=>x.id))),['a7','a1','a2'],'only absences dated yesterday appear, with unclassified identity-review records first');
 assert.equal(JSON.stringify(sample),original,'the daily review queue does not mutate attendance records');
 assert.deepEqual(JSON.parse(JSON.stringify(sandbox.getYesterdayAbsenceRecords(sample,'2026-03-01').date)),'2026-02-28','date arithmetic handles a month boundary and leap-year-safe calendar rules');
 assert.equal(sandbox.getYesterdayAbsenceRecords(sample,'2026-01-01').date,'2025-12-31','date arithmetic handles the year boundary');
