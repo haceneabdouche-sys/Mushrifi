@@ -28,7 +28,7 @@ const searchSandbox={
  normalizeDirectorySearch:normalize,
  studentSearchText:item=>normalize([item.first,item.last,item.class,item.guardian,item.phone].join(' ')),
  prepared:false,
- ensureStudentDirectoryIndexes(){this.prepared=true;},
+ ensureStudentDirectoryIndexes(){},
  studentDirectorySorted:[
   {id:'s2',last:'عيسو',first:'وائل',class:'1',guardian:'أحمد',phone:'0550'},
   {id:'s1',last:'أحمد',first:'أمين',class:'2',guardian:'عيسو',phone:'0551'},
@@ -36,6 +36,7 @@ const searchSandbox={
  ],
  STUDENT_DIRECTORY_COLLATOR:new Intl.Collator('ar',{numeric:true})
 };
+searchSandbox.ensureStudentDirectoryIndexes=()=>{searchSandbox.prepared=true;};
 vm.createContext(searchSandbox);
 vm.runInContext(searchSource,searchSandbox);
 let found=searchSandbox.findGlobalStudentMatches('وائل عيسو',8);
