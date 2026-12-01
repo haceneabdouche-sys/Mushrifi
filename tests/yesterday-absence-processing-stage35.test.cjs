@@ -10,14 +10,18 @@ const helperStart=html.indexOf('function getYesterdayAbsenceRecords(records,toda
 const helperEnd=html.indexOf('function openDailyDashboardTask(button){',helperStart);
 assert.ok(helperStart>=0&&helperEnd>helperStart,'yesterday queue helpers and safe processing route exist before dashboard actions');
 const helperSource=html.slice(html.indexOf('function smartDashboardDateShift('),helperEnd);
+const elements={
+ '#yesterdayAbsenceQueue':{innerHTML:'',addEventListener(){}},
+ '#yesterdayAbsenceDate':{textContent:''},
+ '#yesterdayAbsenceCount':{textContent:''}
+};
 const sandbox={
  Date,Map,Set,Number,String,Array,Math,
- $:()=>null,
  smartDashboardValidDate(v){return /^\d{4}-\d{2}-\d{2}$/.test(String(v||''))&&this.smartDashboardDateShift(v,0)===v;},
- $:()=>null,
+ $:selector=>elements[selector]||null,
  document:{querySelector:()=>null,querySelectorAll:()=>[],getElementById:()=>null},
  db:{attendance:[],students:[]},
- student:id=>null,attendanceGroupLabel:st=>st.class||'',
+ student:id=>sandbox.db.students.find(st=>String(st.id)===String(id))||null,attendanceGroupLabel:st=>st.class||'',
  esc:value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])),
  orderedRecords:()=>[],showMushrifiWorkspace:()=>true,go:()=>{},
  attendanceLogPage:0,ATTENDANCE_LOG_PAGE_SIZE:40,licenseReadOnly:false,
@@ -40,6 +44,18 @@ const result=sandbox.getYesterdayAbsenceRecords(sample,'2026-12-01');
 assert.equal(result.date,'2026-11-30','yesterday is calculated from the current local calendar date');
 assert.deepEqual(JSON.parse(JSON.stringify(result.items.map(x=>x.id))),['a7','a1','a2'],'only absences dated yesterday appear, with unclassified identity-review records first');
 assert.equal(JSON.stringify(sample),original,'the daily review queue does not mutate attendance records');
+
+sandbox.db.attendance=sample;
+sandbox.db.students=[{id:'s1',last:'أحمد',first:'أمين',class:'1'},{id:'s2',last:'سارة',first:'ليلى',class:'1'}];
+const rendered=sandbox.renderYesterdayAbsenceQueue('2026-12-01');
+assert.equal(rendered.length,3,'the home renderer displays every yesterday absence record');
+assert.equal(elements['#yesterdayAbsenceCount'].textContent,'3 غياب','the queue count matches rendered records');
+assert.ok(elements['#yesterdayAbsenceDate'].textContent.includes('2026-11-30'),'the panel labels the previous calendar date');
+assert.ok(elements['#yesterdayAbsenceQueue'].innerHTML.includes('أحمد أمين'),'the student full name appears in the queue');
+assert.ok(elements['#yesterdayAbsenceQueue'].innerHTML.includes('قيد التبرير'),'the current justification status appears in the queue');
+assert.ok(elements['#yesterdayAbsenceQueue'].innerHTML.includes('تلميذ غير مرتبط بملف مؤكد'),'unlinked records remain visible without guessing identity');
+assert.equal((elements['#yesterdayAbsenceQueue'].innerHTML.match(/data-yesterday-absence-id=/g)||[]).length,3,'each absence has one process button');
+
 assert.deepEqual(JSON.parse(JSON.stringify(sandbox.getYesterdayAbsenceRecords(sample,'2026-03-01').date)),'2026-02-28','date arithmetic handles a month boundary and leap-year-safe calendar rules');
 assert.equal(sandbox.getYesterdayAbsenceRecords(sample,'2026-01-01').date,'2025-12-31','date arithmetic handles the year boundary');
 assert.deepEqual(JSON.parse(JSON.stringify(sandbox.getYesterdayAbsenceRecords(sample,'invalid'))),{date:'',items:[]},'invalid current dates yield a safe empty list');
@@ -65,6 +81,24 @@ assert.ok(router.includes("window.editAttendance(id)"),'the original existing in
 assert.ok(router.includes("if(licenseReadOnly)"),'read-only license status is respected before editing');
 assert.ok(!router.includes('db.attendance.push')&&!router.includes('db.attendance.splice'),'the process route never creates or deletes attendance records');
 assert.ok(!router.includes('record.date=dateISO()'),'the original absence date is not overwritten with today');
+
+
+const routeCalls=[];
+const fakeRow={scrollIntoView(){routeCalls.push('scroll');},classList:{add(value){routeCalls.push(value);}}};
+sandbox.db.attendance=sample;
+sandbox.orderedRecords=()=>[sample[0],sample[1],sample[6]];
+sandbox.showMushrifiWorkspace=(root,view)=>{routeCalls.push(['workspace',root,view]);return true;};
+sandbox.go=page=>routeCalls.push(['go',page]);
+sandbox.document.querySelector=()=>fakeRow;
+sandbox.window.editAttendance=id=>routeCalls.push(['edit',id]);
+sandbox.openYesterdayAbsenceForProcessing('a1');
+assert.deepEqual(JSON.parse(JSON.stringify(routeCalls)),[['workspace','attendance','history'],['go','attendance'],'scroll','daily-task-focus',['edit','a1']],'processing opens the original history row and editor');
+assert.equal(sample[0].date,'2026-11-30','processing does not rewrite the original absence date');
+const beforeReadOnly=routeCalls.length;
+sandbox.licenseReadOnly=true;
+sandbox.openYesterdayAbsenceForProcessing('a2');
+assert.equal(routeCalls.slice(beforeReadOnly).some(call=>Array.isArray(call)&&call[0]==='edit'),false,'read-only mode blocks the edit action');
+sandbox.licenseReadOnly=false;
 
 const clickHandler=html.slice(routerEnd,html.indexOf('function openDailyDashboardTask(button){',routerEnd));
 assert.ok(clickHandler.includes('event.target.closest'), 'the list uses delegated click handling on the process buttons');
