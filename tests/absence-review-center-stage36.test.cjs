@@ -110,9 +110,29 @@ for(const id of ['absenceReviewStats','absenceReviewSearch','absenceReviewStateF
  assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,'review center element appears once: '+id);
 }
 assert.ok(html.includes('data-absence-review-save')&&html.includes('data-absence-review-open'));
+assert.ok(html.includes('option value="absenceReviews">متابعة معالجة الغيابات</option>'),'audit filter exposes absence review entries');
+assert.ok(html.includes('obj.absenceReviews!==undefined&&(!Array.isArray(obj.absenceReviews)'),'backup import validates optional absence review records');
+assert.ok(html.includes('absenceReviewsMissingInBackup'),'legacy backup restore retains current detached review records');
+assert.ok(html.includes('absenceReviewRecoveryNote'),'backup preview warns when a legacy backup lacks the review collection');
 assert.ok(html.includes("absenceReviews:['state','notificationDate','notificationMethod']"));
 assert.match(html,/absenceReviews:Array\.isArray\(pendingBackupData\.absenceReviews\)/);
 assert.match(html,/absenceReviews:Array\.isArray\(data\.absenceReviews\)/);
+
+const countsStart=html.indexOf('function backupPayloadCounts(data){');
+const countsEnd=html.indexOf('function backupUtf8ByteLength',countsStart);
+assert.ok(countsStart>=0&&countsEnd>countsStart);
+const countsContext={Array,Object};vm.createContext(countsContext);vm.runInContext(html.slice(countsStart,countsEnd),countsContext);
+assert.equal(countsContext.backupPayloadCounts({students:[],attendance:[],documents:[],violations:[],absenceReviews:[{id:'r1'}]}).absenceReviews,1,'backup manifest records the detached review count when present');
+assert.equal(Object.hasOwn(countsContext.backupPayloadCounts({students:[],attendance:[],documents:[],violations:[]}), 'absenceReviews'),false,'legacy backup manifests without the optional collection remain compatible');
+
+const recoveryStart=html.indexOf('function parseRecoverySnapshot(raw){');
+const recoveryEnd=html.indexOf('function refreshUndoPanel(knownEmpty=false){',recoveryStart);
+assert.ok(recoveryStart>=0&&recoveryEnd>recoveryStart);
+const recoveryContext={JSON,Array,Object};vm.createContext(recoveryContext);vm.runInContext(html.slice(recoveryStart,recoveryEnd),recoveryContext);
+const oldRecovery={version:1,createdAt:'2026-11-30T09:00:00Z',database:{students:[],attendance:[],documents:[],violations:[],settings:{}}};
+assert.ok(recoveryContext.parseRecoverySnapshot(JSON.stringify(oldRecovery)),'legacy undo snapshots without absenceReviews remain readable');
+const malformedRecovery=JSON.parse(JSON.stringify(oldRecovery));malformedRecovery.database.absenceReviews='broken';
+assert.equal(recoveryContext.parseRecoverySnapshot(JSON.stringify(malformedRecovery)),null,'malformed detached review data in an undo snapshot is rejected');
 assert.match(gradle,/versionCode\s+71/);
 assert.ok(gradle.includes("versionName '2.6'"));
 console.log('PASS: Stage 36 detached absence review lifecycle, notification confirmation, date validation, documented closure/reopening, read-only original records, searchable queue, legacy database and backup compatibility, audit registration and identity safety.');
