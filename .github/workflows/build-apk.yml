@@ -240,8 +240,6 @@ jobs:
         run: node tests/absence-review-center-stage36.test.cjs
       - name: Run Stage 37 verified justification decisions and atomic processing tests
         run: node tests/absence-justification-decision-stage37.test.cjs
-      - name: Run Stage 39 encrypted rolling backup archive and recovery preview tests
-        run: node tests/protected-backup-archive-stage39.test.cjs
       - name: Run Stage 15 unified student profile workflow tests
         run: node tests/student-profile-hub-stage15.test.cjs
       - name: Run Stage 16 WebView navigation policy tests

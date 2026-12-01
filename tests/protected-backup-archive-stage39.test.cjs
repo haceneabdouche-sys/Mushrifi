@@ -31,7 +31,7 @@ assert.match(preview,/importBackupText/,'local restore goes through existing ide
 assert.doesNotMatch(preview,/restoreDatabaseSafely/,'local restore never writes directly from an archive selection');
 
 const archiveStart=activity.indexOf('private static class ProtectedBackupStore');
-const archiveEnd=activity.indexOf('private LocalDb localDb;',archiveStart);
+const archiveEnd=activity.lastIndexOf('\n}');
 assert.ok(archiveStart>=0&&archiveEnd>archiveStart,'the independent encrypted archive is available');
 assert.match(activity,/protectedBackupStore = new ProtectedBackupStore\(this\)/,'the archive is initialized with the app');
 assert.ok(html.includes('id="protectedBackupsList"'));

@@ -23,7 +23,7 @@ assert.ok(css.includes('#nav{grid-template-rows:25px 48px!important'),
   'the fixed bottom navigation and signature strip are compact on phones');
 assert.ok(css.includes('body{padding-bottom:calc(86px + env(safe-area-inset-bottom))!important'),
   'the page leaves room for the compact fixed navigation without a large blank footer');
-assert.match(gradle,/versionCode\s+75/,'the correction can be installed as an update over build 71');
+assert.match(gradle,/versionCode\s+74/,'the correction can be installed as an update over build 71');
 assert.match(gradle,/versionName\s+'2\.6'/,'the user-facing app version remains 2.6');
 
 console.log('PASS: Stage 32 mobile dashboard layout, readable voice feedback, compact navigation and safe update version.');

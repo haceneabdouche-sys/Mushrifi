@@ -35,7 +35,7 @@ assert.doesNotMatch(restore, /delete\("recovery_snapshot"/,
   'restore does not erase the encrypted recovery point');
 
 const archiveStart = activity.indexOf('private static class ProtectedBackupStore');
-const archiveEnd = activity.indexOf('private LocalDb localDb;', archiveStart);
+const archiveEnd = activity.lastIndexOf('\n}');
 assert.ok(archiveStart >= 0 && archiveEnd > archiveStart, 'protected snapshots use a separate native store');
 const archive = activity.slice(archiveStart, archiveEnd);
 assert.match(archive, /mushrifi_backup_archive\.db/, 'the protected archive is physically separate from the main database');
