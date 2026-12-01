@@ -1,5 +1,5 @@
 name: Build permanently signed Mushrifi release
-# Signed builds for this branch are triggered by the protected default-branch workflow.
+# Signed builds use the permanent release keystore; source synchronized to Mushrifi 2.6 development head.
 
 on:
   workflow_dispatch:
