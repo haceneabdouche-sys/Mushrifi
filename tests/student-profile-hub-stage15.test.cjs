@@ -3,7 +3,7 @@ const fs=require('node:fs');
 
 const html=fs.readFileSync('android/app/src/main/assets/index.html','utf8');
 const runtimeFixture=fs.readFileSync('test-student-profile.html','utf8');
-assert.ok(runtimeFixture.includes('src="./android/app/src/main/assets/index.html"'),
+assert.ok(runtimeFixture.includes("frame.src='./android/app/src/main/assets/index.html'"),
  'the interactive runtime fixture loads the packaged Android page, not the obsolete root web page');
 assert.ok(!runtimeFixture.includes('src="/index.html"'),
  'the runtime fixture must not silently test the legacy root index');
