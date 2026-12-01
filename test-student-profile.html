@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار فتح ملف التلميذ في نسخة Android</title>
+<style>body{font-family:Tahoma,Arial,sans-serif;padding:16px;line-height:1.8}#result{padding:12px;border:1px solid #ccd8e0;border-radius:10px;white-space:pre-wrap}iframe{width:100%;height:900px;border:1px solid #ccd8e0;margin-top:12px}</style>
+</head>
+<body>
+<h1>اختبار فتح الملف الفردي للتلميذ</h1>
+<div id="result" role="status" aria-live="polite">جارٍ تجهيز الاختبار…</div>
+<iframe id="app" title="نسخة Android الحالية من مُشرِفي"></iframe>
+<script>
+const db={
+ students:[{id:'st-1',last:'عيسو',first:'وائل',class:'القسم 1',schoolYear:'أولى',branch:'جذع مشترك علوم وتكنولوجيا',sectionNumber:'1',attribute:'داخلي',guardian:'ولي وائل',phone:'0550000000'}],
+ attendance:[{id:'a-1',student:'st-1',studentName:'عيسو وائل',class:'القسم 1',date:'2026-11-30',type:'غياب',period:'صباحية',hours:'2',justified:'غير مبرر'}],
+ documents:[{id:'d-1',student:'st-1',studentName:'عيسو وائل',class:'القسم 1',date:'2026-11-29',type:'استدعاء ولي',reason:'متابعة الغياب',appointment:'2026-12-02T09:00'}],
+ violations:[{id:'v-1',student:'st-1',studentName:'عيسو وائل',class:'القسم 1',date:'2026-11-20',type:'عدم الانضباط',description:'اختبار'}],
+ agenda:[],followups:[],supervisionLogs:[],guardianReceptions:[],absenceReviews:[],auditLog:[],
+ settings:{school:'ثانوية الشيخ بوعمامة',location:'بوسكن – ولاية المدية'}
+};
+localStorage.setItem('mushrifi_v1',JSON.stringify(db));
+const frame=document.getElementById('app');
+const errors=[];
+if(frame.contentWindow)frame.contentWindow.addEventListener('error',event=>{
+ errors.push((event.message||'خطأ JavaScript')+' · السطر '+(event.lineno||'غير معروف'));
+});
+frame.addEventListener('load',()=>{
+ const d=frame.contentDocument;
+ try{
+  const nav=d.querySelector('nav button[data-page="students"]');
+  if(!nav)throw new Error('لم يظهر زر قائمة التلاميذ في نسخة Android.');
+  nav.click();
+  const nameButton=d.querySelector('#studentsRows [data-open-student-profile]');
+  if(!nameButton)throw new Error('لم يظهر زر اسم التلميذ في قائمة Android.');
+  nameButton.click();
+  setTimeout(()=>{
+   const result={
+    page:d.querySelector('.page:not(.hidden)')?.id||null,
+    profileOpened:!!d.querySelector('#reportOutput .student-profile-hub'),
+    studentName:d.querySelector('#studentProfileOverview')?.textContent||null,
+    attendanceRecords:d.querySelectorAll('#studentProfileAbsences tbody tr').length,
+    kpisVisible:!!d.querySelector('#studentProfileActions'),
+    javascriptErrors:errors
+   };
+   result.pass=result.page==='reports'&&result.profileOpened&&result.studentName==='عيسو وائل'&&result.kpisVisible&&errors.length===0;
+   document.getElementById('result').textContent=(result.pass?'PASS':'FAIL')+'\n'+JSON.stringify(result,null,2);
+  },700);
+ }catch(error){
+  document.getElementById('result').textContent='FAIL\n'+String(error.stack||error)+'\n'+errors.join('\n');
+ }
+});
+frame.src='./android/app/src/main/assets/index.html';
+</script>
+</body>
+</html>
