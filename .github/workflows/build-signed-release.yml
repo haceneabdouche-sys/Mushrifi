@@ -2,10 +2,10 @@ name: Build permanently signed Mushrifi release
 # Signed builds use the permanent release keystore; source synchronized to Mushrifi 2.6 development head.
 
 on:
+  # Manual only: the permanent Release key is intentionally distinct from
+  # the persistent Build 75 debug key used by existing installed copies.
+  # Do not auto-publish this APK as an in-place update for those installations.
   workflow_dispatch:
-  push:
-    branches:
-      - fix/backup-student-roster-recovery
 
 permissions:
   contents: read
