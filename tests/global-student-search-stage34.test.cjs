@@ -82,7 +82,8 @@ assert.ok(!handlers.includes('getStudentProfileRecords('),'the UI avoids impleme
 assert.ok(handlers.includes("window.studentHistory(id)"),'the full existing student profile remains one tap away');
 assert.ok(handlers.includes("$('#globalStudentSearchResults [data-global-student-id]').forEach"),'tap uses querySelectorAll to update all result states');
 assert.ok(handlers.includes("const buttons=$('#globalStudentSearchResults [data-global-student-id]')"),'Enter-key selection uses querySelectorAll to retrieve matching results');
-assert.ok(!/(?<!\\$)\\$\\('#globalStudentSearchResults \\[data-global-student-id\\]'/m.test(handlers),'no single-element querySelector is used as the result list');
+const handlersWithoutMultiSelectors=handlers.replace(/\\$\\$\\(/g,'');
+assert.ok(!handlersWithoutMultiSelectors.includes("$('#globalStudentSearchResults [data-global-student-id]')"),'no single-element querySelector is used as the result list');
 
 
 
