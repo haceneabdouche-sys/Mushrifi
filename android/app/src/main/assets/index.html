@@ -1765,6 +1765,11 @@ header .credit-wrap .credit-signature{transform:translateZ(18px)!important;backf
     <p class="muted">يظهر التلميذ هنا عند تسجيل غياب أو تأخر غير مبرر في ثلاثة أيام مختلفة على الأقل خلال الشهر الجاري. هذا مؤشر للمراجعة وليس قرارًا إداريًا.</p>
     <div id="priorityFollowupList" class="smart-followup-list" aria-live="polite"><p class="empty">لا توجد حالات تستحق المراجعة هذا الشهر.</p></div>
   </details>
+  <details class="monthly-priority-details" id="attendancePatternDetails">
+   <summary><strong>أنماط غياب وتأخر تستحق الانتباه</strong><span class="pill" id="attendancePatternCount">0 تلميذ</span></summary>
+   <p class="muted">يرصد النظام تكرار الغياب أو التأخر غير المبرر في يوم أسبوعي محدد خلال ثلاثة أسابيع مختلفة، أو ارتفاعه بأكثر من الضعف خلال آخر 14 يومًا. هذه مؤشرات إحصائية للمراجعة فقط وليست أحكامًا على التلميذ.</p>
+   <div id="attendancePatternList" class="smart-followup-list" aria-live="polite"><p class="empty">لا توجد أنماط متكررة تستحق المراجعة حاليًا.</p></div>
+  </details>
 </section>
 </details>
 
@@ -3517,6 +3522,56 @@ function buildSmartDashboardSnapshot(attendance,violations,today,resolveStudent)
  const followups=[...groups.values()].map(group=>({student:group.student,absenceDays:group.absence.size,latenessDays:group.late.size})).filter(item=>item.absenceDays>=3||item.latenessDays>=3).sort((a,b)=>b.absenceDays+b.latenessDays-(a.absenceDays+a.latenessDays)||String(a.student.last||'').localeCompare(String(b.student.last||''),'ar'));
  return {current,previous,followups,windows};
 }
+
+function buildAttendancePatternInsights(records,today,resolveStudent){
+ const empty={items:[],studentCount:0,window:null};
+ if(!smartDashboardValidDate(today))return empty;
+ const windowStart=smartDashboardDateShift(today,-55),recentStart=smartDashboardDateShift(today,-13),previousStart=smartDashboardDateShift(today,-27),previousEnd=smartDashboardDateShift(today,-14);
+ const weekdayNames=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+ const groups=new Map(),rows=Array.isArray(records)?records:[];
+ for(const record of rows){
+  if(!record)continue;
+  const type=String(record.type??'').trim().replace(/\s+/g,'');
+  if(type!=='غياب'&&type!=='تأخر')continue;
+  const date=String(record.date||'');
+  if(!smartDashboardValidDate(date)||date<windowStart||date>today)continue;
+  if(String(record.justified??'').trim()!=='غير مبرر')continue;
+  const recordId=String(record.student??'').trim();
+  if(!recordId)continue;
+  let st=null;
+  try{st=typeof resolveStudent==='function'?resolveStudent(recordId,record):null;}catch(_){st=null;}
+  if(!st||st.id===undefined||st.id===null||String(st.id).trim()!==recordId)continue;
+  if(!groups.has(recordId))groups.set(recordId,{student:st,events:{
+   'غياب':{dates:new Set(),weekdayWeeks:Array.from({length:7},()=>new Set())},
+   'تأخر':{dates:new Set(),weekdayWeeks:Array.from({length:7},()=>new Set())}
+  }});
+  const event=groups.get(recordId).events[type];
+  if(event.dates.has(date))continue;
+  event.dates.add(date);
+  const [year,month,day]=date.split('-').map(Number);
+  const weekday=new Date(year,month-1,day,12).getDay();
+  event.weekdayWeeks[weekday].add(smartDashboardDateShift(date,-weekday));
+ }
+ const items=[];
+ for(const group of groups.values()){
+  const signals=[];let recentTotal=0;
+  for(const type of ['غياب','تأخر']){
+   const event=group.events[type],dates=[...event.dates];
+   const recentDays=dates.filter(date=>date>=recentStart&&date<=today).length;
+   const previousDays=dates.filter(date=>date>=previousStart&&date<=previousEnd).length;
+   recentTotal+=recentDays;
+   for(let weekday=0;weekday<7;weekday++){
+    const weeks=event.weekdayWeeks[weekday].size;
+    if(weeks>=3)signals.push({kind:'weekday',type,weekday,weeks,label:'يتكرر '+(type==='غياب'?'الغياب':'التأخر')+' غير المبرر يوم '+weekdayNames[weekday]+' خلال '+weeks+' أسابيع مختلفة'});
+   }
+   if(recentDays>=3&&recentDays>previousDays*2)signals.push({kind:'trend',type,recentDays,previousDays,label:'زيادة حديثة في '+(type==='غياب'?'الغياب':'التأخر')+': '+recentDays+' أيام خلال آخر 14 يومًا مقابل '+previousDays+' في الـ14 يومًا السابقة'});
+  }
+  if(signals.length)items.push({student:group.student,signals,recentDays:recentTotal});
+ }
+ items.sort((a,b)=>b.signals.length-a.signals.length||b.recentDays-a.recentDays||String(a.student.last||'').localeCompare(String(b.student.last||''),'ar'));
+ return {items,studentCount:items.length,window:{start:windowStart,end:today,recentStart,previousStart,previousEnd}};
+}
+
 function smartDashboardTrend(a,b){const n=Number(a||0)-Number(b||0);return n===0?'مثل الفترة المناظرة من الشهر السابق':(n>0?'زيادة ':'انخفاض ')+Math.abs(n)+' عن الفترة المناظرة من الشهر السابق';}
 function buildDailyFollowupSnapshot(attendance,documents,agenda,violations,today,nowValue,resolveStudent,followups,students){
  const empty={today:{absences:0,lateness:0,unjustified:0,pending:0,violations:0},followupReviews:{overdue:0,dueToday:0,upcoming7Days:0,unlinked:0},summonsNext24h:0,unlinkedSummons:0,agendaToday:0,unlinkedPending:0,sections:[],tasks:[],totalTasks:0};
@@ -3947,7 +4002,20 @@ function renderHomeLeadershipPulse(snapshot,today,nowValue){
 function openHomePulseTasks(){
  const panel=$('#dailyTasksDetails');if(!panel)return;panel.open=true;panel.scrollIntoView?.({behavior:'smooth',block:'start'});
 }
-function renderSmartDashboard(today,snapshot){
+
+function renderAttendancePatternInsights(snapshot){
+ const result=snapshot&&Array.isArray(snapshot.items)?snapshot:{items:[],studentCount:0};
+ const count=$('#attendancePatternCount'),list=$('#attendancePatternList');
+ if(count)count.textContent=Number(result.studentCount||0).toLocaleString('ar-DZ')+' تلميذ';
+ if(!list)return;
+ list.innerHTML=result.items.length?result.items.slice(0,8).map(item=>{
+  const explanation=item.signals.map(signal=>esc(signal.label)).join(' · ');
+  return '<div class="smart-followup-item"><div><strong>'+esc(name(item.student.id))+'</strong><small>'+esc(attendanceGroupLabel(item.student))+'</small><small>'+explanation+'</small></div><button type="button" class="btn small" data-pattern-student-id="'+esc(item.student.id)+'">فتح ملف التلميذ</button></div>';
+ }).join(''):'<p class="empty">لا توجد أنماط غياب أو تأخر متكررة وفق المؤشرات الحالية.</p>';
+ list.querySelectorAll('[data-pattern-student-id]').forEach(button=>button.addEventListener('click',()=>window.studentHistory(button.dataset.patternStudentId)));
+}
+
+function renderSmartDashboard(today,snapshot,patternSnapshot){
  const s=snapshot||buildSmartDashboardSnapshot(db.attendance,db.violations,today,id=>student(id));
  $('#smartMonthAbsences').textContent=s.current.absences.toLocaleString('ar-DZ');$('#smartMonthLateness').textContent=s.current.lateness.toLocaleString('ar-DZ');$('#smartMonthViolations').textContent=s.current.violations.toLocaleString('ar-DZ');
  $('#smartMonthAbsenceTrend').textContent=smartDashboardTrend(s.current.absences,s.previous.absences);$('#smartMonthLatenessTrend').textContent=smartDashboardTrend(s.current.lateness,s.previous.lateness);$('#smartMonthViolationTrend').textContent=smartDashboardTrend(s.current.violations,s.previous.violations);
@@ -3956,6 +4024,7 @@ function renderSmartDashboard(today,snapshot){
  const list=$('#priorityFollowupList');
  list.innerHTML=s.followups.length?s.followups.slice(0,6).map(x=>{const d=[];if(x.absenceDays>=3)d.push('غياب غير مبرر: '+x.absenceDays+' أيام مختلفة');if(x.latenessDays>=3)d.push('تأخر غير مبرر: '+x.latenessDays+' أيام مختلفة');return '<div class="smart-followup-item"><div><strong>'+esc(name(x.student.id))+'</strong><small>'+esc(attendanceGroupLabel(x.student))+'</small><small>'+esc(d.join(' · '))+'</small></div><button type="button" class="btn small" data-smart-student-id="'+esc(x.student.id)+'">فتح ملف التلميذ</button></div>';}).join(''):'<p class="empty">لا توجد حالات تكرار بلغت حد المراجعة خلال الشهر الجاري.</p>';
  list.querySelectorAll('[data-smart-student-id]').forEach(b=>b.addEventListener('click',()=>window.studentHistory(b.dataset.smartStudentId)));
+ renderAttendancePatternInsights(patternSnapshot||buildAttendancePatternInsights(db.attendance,today,id=>student(id)));
 }
 function auditActionText(action){return action==='add'?'إضافة':action==='update'?'تعديل':action==='revert'?'استرجاع تعديل':action==='delete'?'حذف':action==='bulk'?'عملية جماعية':'عملية';}
 function auditEntityText(entity){return ({students:'بطاقة تلميذ',attendance:'سجل غياب أو تأخر',documents:'وثيقة أو استدعاء',violations:'مخالفة',settings:'إعدادات التطبيق'})[entity]||'سجل';}
@@ -4139,7 +4208,8 @@ function buildHomeOverviewSnapshot(today){
   return {date:item.date,t:String(displayName),desc:item.desc,sequence:item.sequence};
  });
  const monthly=buildSmartDashboardSnapshot(db.attendance,db.violations,today,id=>student(id));
- return {date:today,absCount,lateCount,todayAbs,todayLate,todayViol,summonsCount,absenceNoticesCount,todaySummons,recent:recentItems,monthly};
+ const patterns=buildAttendancePatternInsights(db.attendance,today,id=>student(id));
+ return {date:today,absCount,lateCount,todayAbs,todayLate,todayViol,summonsCount,absenceNoticesCount,todaySummons,recent:recentItems,monthly,patterns};
 }
 function getHomeOverviewSnapshot(today){
  const c=homeOverviewCache;
@@ -4166,7 +4236,7 @@ if(activePage==='home'){
  $('#sStudents').textContent=db.students.length;$('#sAbs').textContent=overview.absCount;$('#sLate').textContent=overview.lateCount;$('#sViol').textContent=db.violations.length;$('#sDocs').textContent=db.documents.length;$('#sSummons').textContent=overview.summonsCount;$('#sAbsNotices').textContent=overview.absenceNoticesCount;$('#sRecords').textContent=db.attendance.length+db.documents.length+db.violations.length;
  $('#todayAbs').textContent=overview.todayAbs;$('#todayLate').textContent=overview.todayLate;$('#todayViol').textContent=overview.todayViol;$('#todaySummons').textContent=overview.todaySummons;
  // The immutable-by-commit home snapshot avoids repeated full-history scans while navigating.
- renderSmartDashboard(overview.date,overview.monthly);
+ renderSmartDashboard(overview.date,overview.monthly,overview.patterns);
  const leadership=getHomeLeadershipSnapshot(overview.date,Date.now());
  renderHomeLeadershipPulse(leadership.daily,leadership.date,leadership.now);
  renderDailyFollowupDashboard(leadership.date,leadership.now,leadership.daily);
