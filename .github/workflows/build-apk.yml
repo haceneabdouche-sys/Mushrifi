@@ -283,7 +283,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: mushrifi-compatible-update
-          path: Mushrifi-debug-only.apk
+          path: Mushrifi-2.6-compatible-update.apk
           if-no-files-found: error
           retention-days: 30
 
