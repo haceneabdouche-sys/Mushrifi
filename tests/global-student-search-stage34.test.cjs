@@ -80,9 +80,9 @@ assert.ok(handlers.includes('buildStudentReportData(target,database)'),'the sele
 assert.ok(handlers.includes('studentSearchText(item).includes(query)'),'matching reuses the cached Arabic-aware directory search');
 assert.ok(!handlers.includes('getStudentProfileRecords('),'the UI avoids implementing a second record-linking mechanism');
 assert.ok(handlers.includes("window.studentHistory(id)"),'the full existing student profile remains one tap away');
-assert.ok(handlers.includes("$('#globalStudentSearchResults [data-global-student-id]').forEach"),'tap uses querySelectorAll to update all result states');
-assert.ok(handlers.includes("const buttons=$('#globalStudentSearchResults [data-global-student-id]')"),'Enter-key selection uses querySelectorAll to retrieve matching results');
-const handlersWithoutMultiSelectors=handlers.replace(/\\$\\$\\(/g,'');
+assert.ok(handlers.includes("$$('#globalStudentSearchResults [data-global-student-id]').forEach"),'tap uses querySelectorAll to update all result states');
+assert.ok(handlers.includes("const buttons=$$('#globalStudentSearchResults [data-global-student-id]')"),'Enter-key selection uses querySelectorAll to retrieve matching results');
+const handlersWithoutMultiSelectors=handlers.split("$$(").join("");
 assert.ok(!handlersWithoutMultiSelectors.includes("$('#globalStudentSearchResults [data-global-student-id]')"),'no single-element querySelector is used as the result list');
 
 
