@@ -6981,7 +6981,7 @@ $('#globalStudentSearchInput')?.addEventListener('input',renderGlobalStudentSear
 $('#globalStudentSearchInput')?.addEventListener('keydown',event=>{
  if(event.key==='Escape'){event.currentTarget.value='';renderGlobalStudentSearchResults();return;}
  if(event.key==='Enter'){
-  const buttons=$('#globalStudentSearchResults [data-global-student-id]');
+  const buttons=$$('#globalStudentSearchResults [data-global-student-id]');
   if(buttons.length===1){event.preventDefault();buttons[0].click();}
  }
 });
@@ -6992,7 +6992,7 @@ $('#globalStudentSearchClear')?.addEventListener('click',()=>{
 $('#globalStudentSearchResults')?.addEventListener('click',event=>{
  const button=event.target.closest('[data-global-student-id]');if(!button)return;
  const id=String(button.dataset.globalStudentId||'');
- $('#globalStudentSearchResults [data-global-student-id]').forEach(item=>item.setAttribute('aria-pressed',item===button?'true':'false'));
+ $$('#globalStudentSearchResults [data-global-student-id]').forEach(item=>item.setAttribute('aria-pressed',item===button?'true':'false'));
  renderGlobalStudentSearchDetail(id);
 });
 $('#globalStudentSearchDetail')?.addEventListener('click',event=>{
