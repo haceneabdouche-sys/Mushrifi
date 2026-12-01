@@ -234,6 +234,8 @@ jobs:
         run: node tests/task-assistant-stage33.test.cjs
       - name: Run Stage 34 global student search and profile summary tests
         run: node tests/global-student-search-stage34.test.cjs
+      - name: Run Stage 35 yesterday absence review queue and processing tests
+        run: node tests/yesterday-absence-processing-stage35.test.cjs
       - name: Run Stage 15 unified student profile workflow tests
         run: node tests/student-profile-hub-stage15.test.cjs
       - name: Run Stage 16 WebView navigation policy tests
