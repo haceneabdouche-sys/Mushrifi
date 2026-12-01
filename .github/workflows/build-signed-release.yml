@@ -1,11 +1,11 @@
 name: Build permanently signed Mushrifi release
-# Signed builds for this branch are triggered by the protected default-branch workflow.
+# Signed builds use the permanent release keystore; source synchronized to Mushrifi 2.6 development head.
 
 on:
+  # Manual only: the permanent Release key is intentionally distinct from
+  # the persistent Build 75 debug key used by existing installed copies.
+  # Do not auto-publish this APK as an in-place update for those installations.
   workflow_dispatch:
-  push:
-    branches:
-      - fix/backup-student-roster-recovery
 
 permissions:
   contents: read
@@ -100,6 +100,8 @@ jobs:
           Path("/tmp/mushrifi-inline.js").write_text(source, encoding="utf-8")
           PY
           node --check /tmp/mushrifi-inline.js
+      - name: Guard production and test package identities
+        run: node tests/debug-package-isolation.test.cjs
       - name: Build signed release APK
         run: gradle --no-daemon -p android assembleRelease
       - name: Upload signed APK

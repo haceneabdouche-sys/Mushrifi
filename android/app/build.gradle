@@ -9,6 +9,7 @@ android {
         targetSdk 35
         versionCode 76
         versionName '2.6'
+        manifestPlaceholders = [appLabel: 'مُشرِفي']
     }
 
     // A persistent CI debug key keeps manually installed updates compatible.
