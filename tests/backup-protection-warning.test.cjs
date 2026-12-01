@@ -25,5 +25,8 @@ assert.match(html,/window\.onMushrifiBackupVerified/,
   'the verified native backup timestamp must update the app status');
 assert.match(html,/backupHealthStatus/,
   'the backup screen must show last backup age and encourage a fresh export after seven days');
+assert.match(html,/أرشيف الحماية المحلي المشفّر/,'the backup screen distinguishes the internal protected archive');
+assert.match(html,/آخر 7 نسخ/,'the UI explains the seven-snapshot rolling retention');
+assert.match(html,/لا تعتمد عليها وحدها عند حذف التطبيق/,'the UI warns that device-local snapshots do not replace an external backup');
 
 console.log('PASS: local backup warnings, byte integrity verification, and backup-age status are covered.');

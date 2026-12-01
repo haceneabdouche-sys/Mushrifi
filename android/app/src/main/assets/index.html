@@ -959,7 +959,7 @@ header .glint-core{fill:#fff;filter:url(#mushrifi-glint-glow)}
 @media(max-width:560px){.csv-import-preview .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Independent absence-processing center */
-.absence-review-center{border:1px solid var(--line);background:#fff}
+.protected-backup-panel{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.protected-backup-panel h3{margin:0 0 6px;color:var(--navy);font-size:15px}.protected-backup-list{display:grid;gap:7px;margin-top:10px}.protected-backup-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px}.protected-backup-item strong{display:block;font-size:13px}.protected-backup-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.protected-backup-item .btn{margin:0}.absence-review-center{border:1px solid var(--line);background:#fff}
 .absence-review-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .absence-review-heading h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
 .absence-review-stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:12px 0}
@@ -2152,7 +2152,7 @@ header .credit-wrap .credit-signature{transform:translateZ(18px)!important;backf
 </div>
 <div class="settings-pane hidden" id="settings-pane-data" role="tabpanel">
 <div class="panel"><h2>إعدادات المؤسسة</h2><p class="muted">أدخل معلومات مؤسستك يدوياً، وستظهر في أعلى واجهة التطبيق مباشرة فوق اسمك وإمضائك المتحركين.</p><label for="schoolName">اسم المؤسسة</label><input id="schoolName" type="text" maxlength="120" placeholder="أدخل اسم المؤسسة"><label for="schoolLocation">الموقع (البلدية والولاية)</label><input id="schoolLocation" type="text" maxlength="120" placeholder="أدخل البلدية والولاية"><button class="btn primary" id="saveSettings">حفظ الإعدادات</button></div>
-<div class="panel"><h2>النسخ الاحتياطي</h2><p class="muted">يمكنك قراءة النسخة ومعاينة محتوياتها أولاً. لن تتغير بيانات الهاتف عند اختيار الملف أو قراءته.</p><p class="notice"><b>تنبيه مهم لحماية بياناتك:</b> تُحفظ بيانات التلاميذ وسجلات المتابعة محلياً ومشفّرة على هذا الهاتف، وصلاحية الترخيص ليست نسخة احتياطية. قبل حذف التطبيق أو الانتقال إلى هاتف آخر، صدّر نسخة احتياطية واحفظها في مكان خارجي آمن. بعد إعادة التثبيت اختر «قراءة نسخة احتياطية» لاسترجاعها، ولا تحذف النسخة القديمة إلا بعد التأكد من نجاح الاستعادة.</p><p class="notice"><b>خصوصية بيانات التلاميذ:</b> قد تتضمن النسخة الاحتياطية عنوان الولي وعلامات الخصوصية. ملف النسخة بصيغة JSON غير مشفّر بكلمة مرور؛ احفظه في مكان خاص وآمن، ولا ترسله إلى غير المخوّلين.</p><div id="backupHealthStatus" class="notice" role="status" aria-live="polite">حالة النسخ الاحتياطي: لم يُسجّل بعد تصدير نسخة مؤكدة. أنشئ نسخة واحفظها خارج الهاتف.</div><div id="databaseIntegrityStatus" class="notice" role="status" aria-live="polite" data-health-status="not-checked">سلامة قاعدة بيانات الهاتف: لم يُجرَ الفحص بعد.</div><button class="btn" id="inspectDatabaseHealth" type="button">فحص سلامة قاعدة بيانات الهاتف</button><small class="muted">الفحص تشخيصي للقراءة فقط؛ لا يصلح البيانات ولا يحذفها ولا يستبدلها.</small><button class="btn primary" id="exportData">تصدير نسخة احتياطية</button> <button class="btn" id="importBackupNative" type="button">قراءة نسخة احتياطية</button><input id="importData" type="file" accept=".json,application/json,.txt,text/plain" hidden><div id="backupPreview" class="panel hidden" aria-live="polite"></div></div>
+<div class="panel"><h2>النسخ الاحتياطي</h2><p class="muted">يمكنك قراءة النسخة ومعاينة محتوياتها أولاً. لن تتغير بيانات الهاتف عند اختيار الملف أو قراءته.</p><p class="notice"><b>تنبيه مهم لحماية بياناتك:</b> تُحفظ بيانات التلاميذ وسجلات المتابعة محلياً ومشفّرة على هذا الهاتف، وصلاحية الترخيص ليست نسخة احتياطية. قبل حذف التطبيق أو الانتقال إلى هاتف آخر، صدّر نسخة احتياطية واحفظها في مكان خارجي آمن. بعد إعادة التثبيت اختر «قراءة نسخة احتياطية» لاسترجاعها، ولا تحذف النسخة القديمة إلا بعد التأكد من نجاح الاستعادة.</p><p class="notice"><b>خصوصية بيانات التلاميذ:</b> قد تتضمن النسخة الاحتياطية عنوان الولي وعلامات الخصوصية. ملف النسخة بصيغة JSON غير مشفّر بكلمة مرور؛ احفظه في مكان خاص وآمن، ولا ترسله إلى غير المخوّلين.</p><div id="backupHealthStatus" class="notice" role="status" aria-live="polite">حالة النسخ الاحتياطي: لم يُسجّل بعد تصدير نسخة مؤكدة. أنشئ نسخة واحفظها خارج الهاتف.</div><div class="protected-backup-panel" aria-labelledby="protectedBackupHeading"><h3 id="protectedBackupHeading">أرشيف الحماية المحلي المشفّر</h3><p class="muted">ينشئ التطبيق نسخة تلقائية يومياً، ويحفظ نقطة إضافية قبل الاستيراد أو الحذف. يحتفظ بآخر 7 نسخ في ملف منفصل ومشفّر بمفتاح Android Keystore. اختر نسخة لمعاينتها؛ لن تُستبدل بياناتك قبل مراجعة المعاينة وتأكيد الاستعادة.</p><div id="protectedBackupStatus" class="notice" role="status" aria-live="polite">جارٍ التحقق من أرشيف الحماية المحلي...</div><div class="actions"><button type="button" class="btn primary" id="createProtectedBackupNow">إنشاء نقطة حماية الآن</button><button type="button" class="btn" id="refreshProtectedBackups">تحديث قائمة النسخ</button></div><div id="protectedBackupsList" class="protected-backup-list" aria-live="polite"></div><small class="muted">هذه النسخ داخل مساحة التطبيق وعلى هذا الهاتف؛ لا تعتمد عليها وحدها عند حذف التطبيق أو الانتقال إلى هاتف آخر. احتفظ أيضاً بملف خارجي محفوظ في مكان آمن.</small></div><div id="databaseIntegrityStatus" class="notice" role="status" aria-live="polite" data-health-status="not-checked">سلامة قاعدة بيانات الهاتف: لم يُجرَ الفحص بعد.</div><button class="btn" id="inspectDatabaseHealth" type="button">فحص سلامة قاعدة بيانات الهاتف</button><small class="muted">الفحص تشخيصي للقراءة فقط؛ لا يصلح البيانات ولا يحذفها ولا يستبدلها.</small><button class="btn primary" id="exportData">تصدير نسخة احتياطية</button> <button class="btn" id="importBackupNative" type="button">قراءة نسخة احتياطية</button><input id="importData" type="file" accept=".json,application/json,.txt,text/plain" hidden><div id="backupPreview" class="panel hidden" aria-live="polite"></div></div>
 <div class="panel" id="undoLastDeletePanel"><h2>التراجع عن آخر حذف أو استعادة</h2><p class="muted" id="undoLastDeleteStatus">لا توجد عملية حذف محفوظة للتراجع عنها حالياً.</p><button class="btn" id="undoLastDelete" type="button">التراجع عن آخر عملية</button><p class="muted">تُحفظ نقطة التراجع مشفّرة على الهاتف، وتبقى متاحة إلى أن تحفظ تعديلاً جديداً. عندها تُلغى تلقائياً حتى لا تُستبدل بيانات أحدث.</p></div>
 <div class="panel"><h2>حذف قائمة التلاميذ</h2><p class="muted">يحذف جميع ملفات التلاميذ من القائمة فقط. لا يحذف سجلات الغياب أو التأخر أو المخالفات أو الوثائق. تُنزّل نسخة احتياطية كاملة قبل التنفيذ.</p><button class="btn danger" id="clearStudents" type="button">حذف قائمة التلاميذ كاملة</button><p id="clearStudentsStatus" class="muted">لم يتم حذف القائمة.</p></div>
 <div class="panel"><h2>استيراد قائمة التلاميذ من ملف التفويج CSV</h2><p class="muted">يعتمد على أعمدة ورقة «القائمة الكاملة» في ملف التفويج: الفضاء، رقم المقعد، رقم التعريف، اللقب، الاسم، السنة، الشعبة، القسم. تُستعمل بيانات الفضاء ورقم المقعد للتعرّف على مصدر القائمة ولا تُسجّل كبيانات متابعة. يُنشأ القسم داخل التطبيق بصيغة السنة / الشعبة / رقم القسم حتى لا تختلط الأقسام المتشابهة أرقامها. يقبل الفاصلة أو الفاصلة المنقوطة أو الجدولة.</p><label class="btn">اختيار ملف CSV<input id="csvImport" type="file" accept=".csv,text/csv,*/*" hidden></label><div id="csvImportPreview" class="csv-import-preview hidden" aria-live="polite"></div><p id="csvImportStatus" class="muted">لن تتغير البيانات عند اختيار الملف؛ ستظهر معاينة قبل الاعتماد.</p></div>
@@ -2573,6 +2573,8 @@ function refreshUndoPanel(knownEmpty=false){
 function saveUndoSnapshot(label){
  try{
   if(licenseReadOnly)throw new Error('لا يمكن تعديل البيانات في وضع القراءة فقط.');
+  const protectedResult=createLocalProtectedSnapshot(String(label||'قبل عملية حساسة'),'before-'+Date.now()+'-'+makeProtectedBackupNonce());
+  if(isAndroidApp&&protectedResult&&!protectedResult.ok)throw new Error('تعذر حفظ النسخة المشفّرة المستقلة قبل العملية؛ أُوقفت العملية حفاظاً على البيانات. '+(protectedResult.error||''));
   const payload={version:1,label:String(label||'حذف'),createdAt:new Date().toISOString(),database:JSON.parse(JSON.stringify(db))};
   const raw=JSON.stringify(payload);
   if(!raw||raw.length<2||writeStoredRecoverySnapshot(raw)!==true)throw new Error('لم يؤكد الهاتف حفظ نقطة التراجع.');
@@ -2614,7 +2616,7 @@ function applyLicenseAccess(state){
  licenseReadOnly=!!(!state||!state.hasLicense||!state.activated);
  document.body.classList.toggle('license-readonly',licenseReadOnly);
  const advisory=$('#licenseAdvisory');if(advisory)advisory.classList.toggle('hidden',!licenseReadOnly);
- const allowed=new Set(['exportData','exportAuditLog','makeReport','downloadGuardianAddressTemplate','cancelGuardianAddressImport','validateLicenseBtn','activateLicenseBtn','agendaRequestNotificationPermission','agendaRequestExactAlarmPermission','agendaTestNotification','agendaOpenNotificationSettings','pageBackButton','licenseAdvisoryOpen']);
+ const allowed=new Set(['exportData','exportAuditLog','makeReport','downloadGuardianAddressTemplate','cancelGuardianAddressImport','validateLicenseBtn','activateLicenseBtn','agendaRequestNotificationPermission','agendaRequestExactAlarmPermission','agendaTestNotification','agendaOpenNotificationSettings','pageBackButton','licenseAdvisoryOpen','createProtectedBackupNow','refreshProtectedBackups']);
  if(licenseReadOnly){
   $$('form input,form select,form textarea,form button').forEach(el=>setLicenseControlDisabled(el,true));
   document.querySelectorAll('select').forEach(el=>setLicenseControlDisabled(el,!el.closest('#auditLogFilters')&&el.id!=='agendaTypeFilter'));
@@ -6164,16 +6166,100 @@ $('#makeReport').onclick=()=>{
  $('#reportOutput').innerHTML='<div class="report-heading"><h2>تقرير الحياة المدرسية</h2><p>'+esc(db.settings.school||'ثانوية الشيخ بوعمامة')+' – '+esc(db.settings.location||'بوسكن')+'</p></div><div class="report-print-meta"><span>الفترة: '+esc(from||'من بداية السجلات')+' إلى '+esc(to||'حتى اليوم')+'</span><span>تاريخ الاستخراج: '+esc(new Date().toLocaleDateString('ar-DZ'))+'</span></div><div class="report-summary-grid">'+cards.map(([label,value])=>'<div class="report-summary-item"><small>'+label+'</small><strong>'+esc(value)+'</strong></div>').join('')+'</div><h3 class="report-section-title">الغيابات والتأخرات ('+a.length+')</h3>'+table(a,['التاريخ','التلميذ','الحالة','الفترة','المدة','التبرير','ملاحظات'],x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(name(x.student))+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.period||'—')+'</td><td>'+esc(x.type==='تأخر'?(x.minutes??Math.round(Number(x.hours||0)*60))+' دقيقة':(x.hours??'—')+(x.type==='غياب'?' ساعة':''))+'</td><td>'+esc(x.justified||'—')+'</td><td>'+esc(x.notes||'—')+'</td></tr>')+'<h3 class="report-section-title">المخالفات ('+v.length+')</h3>'+table(v,['التاريخ','التلميذ','النوع','الوصف','الإجراء'],x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(name(x.student))+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.description)+'</td><td>'+esc(x.action||'—')+'</td></tr>')+'<h3 class="report-section-title">الإشعارات والاستدعاءات ('+d.length+')</h3>'+table(d,['التاريخ','التلميذ','الوثيقة','السبب','موعد الحضور'],x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(name(x.student))+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.reason)+'</td><td>'+esc(x.appointment||'—')+'</td></tr>');
 };
 $('#saveSettings').onclick=()=>{const school=$('#schoolName').value.trim(),location=$('#schoolLocation').value.trim();if(!school){alert('أدخل اسم المؤسسة أولاً.');$('#schoolName').focus();return;}const previous={...db.settings};db.settings.school=school;db.settings.location=location;if(!save()){db.settings=previous;render();return;}alert('تم حفظ إعدادات المؤسسة، وظهرت المعلومات أعلى اسمك وإمضائك.')};
+function makeProtectedBackupNonce(){
+ try{if(window.crypto&&typeof crypto.randomUUID==='function')return crypto.randomUUID();}
+ catch(_){}
+ return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+}
+function createLocalProtectedSnapshot(reason,id){
+ if(!isAndroidApp||!window.AndroidBridge||typeof AndroidBridge.createProtectedBackupSnapshot!=='function')return {ok:true,skipped:true};
+ try{
+  const raw=JSON.stringify(db);
+  if(!raw||raw.length<2)return {ok:false,error:'قاعدة البيانات الحالية فارغة أو غير جاهزة.'};
+  const response=AndroidBridge.createProtectedBackupSnapshot(raw,String(reason||'نسخة حماية'),String(id||('manual-'+makeProtectedBackupNonce())));
+  const result=JSON.parse(String(response||'{}'));
+  return result&&typeof result==='object'?result:{ok:false,error:'لم يُرجع الهاتف نتيجة موثوقة.'};
+ }catch(error){return {ok:false,error:error&&error.message?error.message:'تعذر الاتصال بأرشيف الحماية.'};}
+}
+function refreshProtectedBackupSnapshots(){
+ const status=$('#protectedBackupStatus'),list=$('#protectedBackupsList');
+ if(!status||!list)return;
+ if(!isAndroidApp||!window.AndroidBridge||typeof AndroidBridge.listProtectedBackupSnapshots!=='function'){
+  status.textContent='أرشيف الحماية المشفّر متاح داخل تطبيق Android فقط.';
+  list.innerHTML='<p class="muted">صدّر نسخة خارجية يدوياً للاحتفاظ ببياناتك خارج التطبيق.</p>';return;
+ }
+ try{
+  const snapshots=JSON.parse(String(AndroidBridge.listProtectedBackupSnapshots()||'[]'));
+  if(!Array.isArray(snapshots))throw new Error('صيغة قائمة النسخ غير صالحة.');
+  status.textContent='عدد نقاط الحماية المحفوظة: '+snapshots.length+' من 7. '+(snapshots.length?'يمكن معاينة أي نقطة قبل الاستعادة.':'سيُنشئ التطبيق أول نسخة تلقائياً عند وجود بيانات.');
+  list.innerHTML=snapshots.length?snapshots.map(item=>{
+   const when=Number(item.createdAt||0),date=when?new Date(when).toLocaleString('ar-DZ'):'وقت غير محدد';
+   const size=Number(item.payloadBytes||0),sizeLabel=size>=1048576?(size/1048576).toFixed(1)+' ميغابايت':Math.max(1,Math.round(size/1024))+' كيلوبايت';
+   return '<article class="protected-backup-item"><div><strong>'+esc(item.reason||'نسخة حماية')+'</strong><small>'+esc(date)+' · '+esc(sizeLabel)+'</small></div><button type="button" class="btn small" data-protected-backup-preview="'+esc(item.id||'')+'"'+(licenseReadOnly?' disabled':'')+'>معاينة واستعادة</button></article>';
+  }).join(''):'<p class="muted">لا توجد نقاط حماية محلية حتى الآن.</p>';
+ }catch(error){
+  status.textContent='تعذر قراءة قائمة نقاط الحماية. لم تُحذف أي نسخة.';
+  list.innerHTML='<p class="muted">أعد المحاولة بعد فحص قاعدة البيانات.</p>';
+ }
+}
+function previewProtectedBackupSnapshot(id){
+ if(licenseReadOnly){alert('وضع القراءة فقط: يمكنك تصدير نسخة، لكن استعادة البيانات تتطلب ترخيصاً يسمح بالكتابة.');return;}
+ if(!id||!window.AndroidBridge||typeof AndroidBridge.readProtectedBackupSnapshot!=='function'){alert('أرشيف الحماية المحلي غير متاح في هذا الإصدار.');return;}
+ try{
+  const raw=AndroidBridge.readProtectedBackupSnapshot(String(id));
+  if(!raw){alert('تعذر فك تشفير نقطة الحماية أو فشل فحص بصمتها. لم تتغير بيانات الهاتف.');return;}
+  importBackupText(String(raw),new Blob([String(raw)]).size);
+ }catch(error){alert('تعذرت معاينة نقطة الحماية. لم تتغير بيانات الهاتف. '+(error&&error.message?error.message:''));}
+}
 function updateBackupHealth(timestamp,verified){
  const box=$('#backupHealthStatus');if(!box)return;
  const stamp=Number(timestamp||0);
- if(!stamp){box.textContent='حالة النسخ الاحتياطي: لم يُسجّل بعد تصدير نسخة مؤكدة. أنشئ نسخة واحفظها خارج الهاتف.';return;}
+ if(!stamp){box.textContent='حالة النسخ الخارجي: لم يُسجّل بعد تصدير ملف مؤكد. احتفظ بنسخة خارج مساحة التطبيق.';return;}
  const age=Math.max(0,Math.floor((Date.now()-stamp)/86400000));
  const date=new Date(stamp).toLocaleString('ar-DZ');
- box.textContent=(verified?'آخر نسخة حُفظت وتحققنا من محتواها: ':'آخر طلب تنزيل نسخة احتياطية: ')+date+' · منذ '+age+' يوم'+(age>=7?' — يُنصح بإنشاء نسخة حديثة.':'');
+ box.textContent=(verified?'آخر ملف خارجي حُفظ وتحققنا من محتواه: ':'آخر طلب تنزيل ملف خارجي: ')+date+' · منذ '+age+' يوم'+(age>=7?' — يُنصح بإنشاء نسخة حديثة.':'');
 }
 window.onMushrifiBackupVerified=timestamp=>{try{localStorage.setItem('mushrifi_backup_export_requested',String(timestamp));}catch(_){}updateBackupHealth(timestamp,true);};
-(function initBackupHealth(){try{if(window.AndroidBridge&&typeof AndroidBridge.getLastVerifiedBackupTime==='function'){const verified=Number(AndroidBridge.getLastVerifiedBackupTime()||0);if(verified){updateBackupHealth(verified,true);return;}}const requested=Number(localStorage.getItem('mushrifi_backup_export_requested')||0);updateBackupHealth(requested,false);}catch(_){updateBackupHealth(0,false);}})();
+(function initBackupHealth(){
+ try{
+  if(window.AndroidBridge&&typeof AndroidBridge.getLastVerifiedBackupTime==='function'){
+   const verified=Number(AndroidBridge.getLastVerifiedBackupTime()||0);
+   if(verified)updateBackupHealth(verified,true);
+   else updateBackupHealth(Number(localStorage.getItem('mushrifi_backup_export_requested')||0),false);
+  }else updateBackupHealth(Number(localStorage.getItem('mushrifi_backup_export_requested')||0),false);
+ }catch(_){updateBackupHealth(0,false);}
+})();
+$('#createProtectedBackupNow')?.addEventListener('click',()=>{
+ const status=$('#protectedBackupStatus');
+ if(status)status.textContent='جارٍ إنشاء نقطة حماية مشفّرة والتحقق منها...';
+ const result=createLocalProtectedSnapshot('نسخة حماية يدوية','manual-'+makeProtectedBackupNonce());
+ if(!result.ok){if(status)status.textContent='فشل إنشاء نقطة الحماية: '+(result.error||'لم يؤكد الهاتف الحفظ.');return;}
+ if(status)status.textContent=result.alreadyExists?'نقطة الحماية موجودة مسبقاً ولم تُستبدل.':'تم إنشاء نقطة الحماية المشفّرة والتحقق من محتواها.';
+ refreshProtectedBackupSnapshots();
+});
+$('#refreshProtectedBackups')?.addEventListener('click',refreshProtectedBackupSnapshots);
+$('#protectedBackupsList')?.addEventListener('click',event=>{
+ const button=event.target&&event.target.closest?event.target.closest('[data-protected-backup-preview]'):null;
+ if(button)previewProtectedBackupSnapshot(button.dataset.protectedBackupPreview||'');
+});
+function ensureDailyProtectedBackup(){
+ if(!isAndroidApp||!window.AndroidBridge||typeof AndroidBridge.createProtectedBackupSnapshot!=='function')return {ok:true,skipped:true};
+ const arrays=['students','attendance','documents','violations','agenda','followups','supervisionLogs','guardianReceptions','absenceReviews'];
+ const count=arrays.reduce((total,key)=>total+(Array.isArray(db[key])?db[key].length:0),0);
+ if(!count)return {ok:true,skipped:true,empty:true};
+ const key='daily-'+dateISO().replace(/-/g,'');
+ return createLocalProtectedSnapshot('نسخة يومية تلقائية',key);
+}
+(function initProtectedBackupArchive(){
+ try{
+  const result=ensureDailyProtectedBackup();
+  if(!result.ok){const status=$('#protectedBackupStatus');if(status)status.textContent='تنبيه: تعذر حفظ النسخة اليومية المشفّرة. '+(result.error||'');}
+  else if(result.created){const status=$('#protectedBackupStatus');if(status)status.textContent='اكتملت النسخة اليومية المشفّرة وتم التحقق منها.';}
+  refreshProtectedBackupSnapshots();
+ }catch(_){
+  const status=$('#protectedBackupStatus');if(status)status.textContent='تعذر تشغيل النسخ اليومية؛ احتفظ بملف خارجي حديث.';
+ }
+})();
 let pendingDatabaseHealthId='';
 let databaseHealthCheckSequence=0;
 window.onMushrifiDatabaseHealth=(callbackId,result)=>{

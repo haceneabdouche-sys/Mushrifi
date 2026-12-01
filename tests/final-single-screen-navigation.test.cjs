@@ -32,5 +32,5 @@ assert.match(html,/showMushrifiWorkspace\('documents','create'\)/);
 assert.match(html,/showMushrifiWorkspace\('reports','report'\)/);
 assert.match(html,/profilePanels\.forEach\(panel=>\{const active=panel===target;panel\.hidden=!active/);
 for(const id of ['studentEditorDisclosure','guardianAddressImportDisclosure','sectionForm','studentsRows','dailyClass','attForm','attRows','violForm','violRows','absenceWorkflowBoard','docForm','docsRows','agendaForm','supervisionLogForm','supervisionLogEntries','guardianReceptionForm','guardianReceptionEntries','studentAnalyticsPanel','reportOutput'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,'stable ID '+id);
-const code=gradle.split('\n').find(line=>line.trim().startsWith('versionCode '));assert.equal(Number(code.trim().split(/\s+/)[1 ]),74);assert.ok(gradle.includes("versionName '2.6'"));
+const code=gradle.split('\n').find(line=>line.trim().startsWith('versionCode '));assert.equal(Number(code.trim().split(/\s+/)[1 ]),75);assert.ok(gradle.includes("versionName '2.6'"));
 console.log('PASS: focused single-screen workspaces, profile view isolation and stable workflow IDs.');
