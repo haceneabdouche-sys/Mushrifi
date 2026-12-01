@@ -103,7 +103,7 @@ sandbox.licenseReadOnly=false;
 const clickHandler=html.slice(routerEnd,html.indexOf('function openDailyDashboardTask(button){',routerEnd));
 assert.ok(clickHandler.includes('event.target.closest'), 'the list uses delegated click handling on the process buttons');
 assert.equal((html.match(/id="yesterdayAbsenceReview"/g)||[]).length,1,'the home queue ID is unique');
-assert.match(gradle,/versionCode\s+73/,'build 72 is a safe update over build 71');
+assert.match(gradle,/versionCode\s+74/,'build 72 is a safe update over build 71');
 assert.ok(gradle.includes("versionName '2.6'"),'public app version remains 2.6');
 
 console.log('PASS: Stage 35 yesterday-only absence queue, local date boundaries, no-duplicate records, pagination-aware processing, original date preservation and license safety.');

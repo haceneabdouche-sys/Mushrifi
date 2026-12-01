@@ -3958,8 +3958,20 @@ function renderSmartDashboard(today,snapshot){
 function auditActionText(action){return action==='add'?'إضافة':action==='update'?'تعديل':action==='revert'?'استرجاع تعديل':action==='delete'?'حذف':action==='bulk'?'عملية جماعية':'عملية';}
 function auditEntityText(entity){return ({students:'بطاقة تلميذ',attendance:'سجل غياب أو تأخر',documents:'وثيقة أو استدعاء',violations:'مخالفة',settings:'إعدادات التطبيق'})[entity]||'سجل';}
 function auditDateText(value){const date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString('ar-DZ'):'وقت غير محدد';}
+function auditRevertProtectionNotice(entry){
+ if(!entry||!Array.isArray(entry.changes))return '';
+ if(entry.entity==='absenceReviews'&&Array.isArray(entry.restrictedFields)&&entry.restrictedFields.includes('سبب قرار التبرير')){
+  return 'هذا التعديل يتضمن سبب قرار التبرير المحفوظ بخصوصية؛ لا يمكن استرجاع جزء من القرار وترك سببه كما هو. صحّح القرار بقرار جديد موثّق بدلاً من استرجاع جزئي.';
+ }
+ if(entry.entity==='attendance'&&entry.changes.some(change=>change&&change.key==='justified')){
+  const linked=Array.isArray(db.absenceReviews)?db.absenceReviews.filter(review=>review&&String(review.attendanceId||'')===String(entry.entityId)&&ABSENCE_REVIEW_JUSTIFICATION_DECISIONS.includes(String(review.justificationDecision||''))):[];
+  if(linked.length)return 'حالة التبرير مرتبطة بقرار موثّق في مركز معالجة الغيابات؛ مُنع استرجاعها منفردة حتى لا تختلف عن القرار وسجل أسبابه.';
+ }
+ return '';
+}
 function auditCanRevertByEntry(entry){
  if(entry?.entity==='settings')return auditCanRevertSettings(entry,db.settings);
+ if(auditRevertProtectionNotice(entry))return false;
  const record=Array.isArray(db[entry?.entity])?db[entry.entity].find(x=>String(x.id)===String(entry.entityId)):null;
  return !!record&&auditCanRevert(entry,record);
 }
@@ -3999,10 +4011,11 @@ function renderAuditLog(){
   const note=restricted.length?'<div class="audit-private-note">تم تغيير حقول لم يُحفظ محتواها في سجل المراجعة حفاظاً على الخصوصية: '+esc(restricted.join('، '))+'.</div>':'';
   const detailBlock=count?'<details><summary>تفاصيل التغيير ('+count+')</summary>'+(details.length?'<div class="tablewrap"><table class="audit-change-table"><thead><tr><th>الحقل</th><th>قبل العملية</th><th>بعد العملية</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'')+note+'</details>':note;
   const canRevert=auditCanRevertByEntry(entry);
+  const protectionNote=auditRevertProtectionNotice(entry);
   const related=entry.revertsId?all.find(item=>String(item.id)===String(entry.revertsId)):null;
   const relation=related?'<div class="audit-bulk-summary">استرجاع مرتبط بعملية: '+esc(related.summary||auditActionText(related.action)+' '+auditEntityText(related.entity))+'</div>':'';
   const source=entry.source?'<span>'+esc(entry.source)+'</span>':'';
-  return '<article class="panel audit-entry" data-audit-action="'+esc(entry.action||'')+'"><div class="audit-entry-head"><div><strong class="audit-entry-summary">'+esc(entry.summary||auditActionText(entry.action)+' '+auditEntityText(entry.entity))+'</strong><div class="audit-entry-meta"><span class="pill">'+esc(auditActionText(entry.action))+'</span><span>'+esc(auditDateText(entry.at))+'</span><span>'+esc(entry.actor||'الجهاز الحالي')+'</span>'+source+'</div></div></div>'+relation+bulk+detailBlock+(canRevert?'<div class="audit-entry-actions"><button type="button" class="btn small" data-audit-revert="'+esc(entry.id)+'">استرجاع الحقول الآمنة</button></div>':'')+'</article>';
+  return '<article class="panel audit-entry" data-audit-action="'+esc(entry.action||'')+'"><div class="audit-entry-head"><div><strong class="audit-entry-summary">'+esc(entry.summary||auditActionText(entry.action)+' '+auditEntityText(entry.entity))+'</strong><div class="audit-entry-meta"><span class="pill">'+esc(auditActionText(entry.action))+'</span><span>'+esc(auditDateText(entry.at))+'</span><span>'+esc(entry.actor||'الجهاز الحالي')+'</span>'+source+'</div></div></div>'+relation+bulk+detailBlock+(protectionNote?'<div class="audit-private-note">'+esc(protectionNote)+'</div>':'')+(canRevert?'<div class="audit-entry-actions"><button type="button" class="btn small" data-audit-revert="'+esc(entry.id)+'">استرجاع الحقول الآمنة</button></div>':'')+'</article>';
  }).join(''):'<div class="panel empty">لا توجد عمليات تطابق معايير البحث.</div>');
  list.querySelectorAll('[data-audit-revert]').forEach(button=>button.addEventListener('click',()=>window.restoreAuditEdit(button.dataset.auditRevert)));
 }
@@ -4024,7 +4037,7 @@ window.restoreAuditEdit=eventId=>{
  if(!entry||!['update','revert'].includes(entry.action)){alert('هذا السجل لا يمثل تعديلاً قابلاً للاسترجاع.');return;}
  const settingsEntry=entry.entity==='settings';
  const record=settingsEntry?db.settings:(Array.isArray(db[entry.entity])?db[entry.entity].find(x=>String(x.id)===String(entry.entityId)):null);
- const canApply=settingsEntry?auditCanRevertSettings(entry,record):auditCanRevert(entry,record);
+ const canApply=settingsEntry?auditCanRevertSettings(entry,record):auditCanRevertByEntry(entry);
  if(!record||!canApply){alert('تعذر الاسترجاع لأن السجل تغيّر مرة أخرى أو يحتوي حقولاً لا يسمح باسترجاعها آلياً. لم يتم تعديل أي بيانات.');return;}
  const summary='سيعيد التطبيق الحقول الآمنة المسجلة في هذا التعديل إلى قيمها السابقة. لن تُغيّر الملاحظات أو الصور أو بيانات الاتصال الخاصة. هل تريد المتابعة؟';
  if(!confirm(summary))return;

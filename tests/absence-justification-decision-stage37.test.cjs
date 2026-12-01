@@ -70,6 +70,43 @@ assert.equal(summary.awaitingReason,0);
 for(const marker of ['data-absence-review-justification-decision','data-absence-review-decision-date','data-absence-review-decision-reason','سبب قبول التبرير أو رفضه','commitAbsenceReviewAtomically(db,matches[0],next,result.value,()=>save())',"['justificationDecision','قرار التبرير']","['decisionDate','تاريخ قرار التبرير']","decisionReason:'سبب قرار التبرير'"])assert.ok(html.includes(marker),'missing decision feature marker: '+marker);
 assert.ok(html.includes("absenceReviews:['state','justificationDecision','decisionDate','decisionOwner','notificationDate','notificationMethod']"));
 assert.ok(html.includes('absenceReviews:Array.isArray(data.absenceReviews)'),'detached decisions remain in backups and restores');
-assert.match(gradle,/versionCode\s+73/);
+assert.match(gradle,/versionCode\s+74/);
 assert.ok(gradle.includes("versionName '2.6'"));
+
+const failedFirstDatabase={absenceReviews:[]};
+const failedFirstReviews=failedFirstDatabase.absenceReviews;
+const failedFirstAbsence={...absence};
+const failedFirst=context.commitAbsenceReviewAtomically(failedFirstDatabase,failedFirstAbsence,[verified.value],verified.value,()=>false);
+assert.equal(failedFirst,false,'the first failed persistence attempt must be rejected');
+assert.equal(failedFirstDatabase.absenceReviews,failedFirstReviews,'a failed first write does not create a review');
+assert.equal(failedFirstAbsence.justified,'قيد التبرير','a failed first write restores the original absence justification');
+
+const auditStart=html.indexOf('function auditRevertProtectionNotice(entry){');
+const auditEnd=html.indexOf('function auditEntriesForDisplay(entries){',auditStart);
+assert.ok(auditStart>=0&&auditEnd>auditStart,'the audit revert guard is defined');
+const auditContext={
+ db:{attendance:[{id:'absence-1',justified:'مبرر'}],absenceReviews:[{id:'review-1',attendanceId:'absence-1',justificationDecision:'مبرر',decisionReason:'وثيقة طبية'}],settings:{}},
+ ABSENCE_REVIEW_JUSTIFICATION_DECISIONS:['مبرر','غير مبرر','قيد التبرير'],
+ auditCanRevert:()=>true,auditCanRevertSettings:()=>true,String,Array
+};
+vm.createContext(auditContext);
+vm.runInContext(html.slice(auditStart,auditEnd),auditContext,{timeout:1000});
+const pairedAttendanceEdit={entity:'attendance',entityId:'absence-1',changes:[{key:'justified',before:'قيد التبرير',after:'مبرر'}]};
+assert.equal(auditContext.auditCanRevertByEntry(pairedAttendanceEdit),false,'the linked justification field cannot be reverted alone');
+assert.match(auditContext.auditRevertProtectionNotice(pairedAttendanceEdit),/مركز معالجة الغيابات/);
+const privateDecisionEdit={entity:'absenceReviews',entityId:'review-1',changes:[{key:'justificationDecision',before:'مبرر',after:'غير مبرر'}],restrictedFields:['سبب قرار التبرير']};
+assert.equal(auditContext.auditCanRevertByEntry(privateDecisionEdit),false,'a decision cannot be partly reverted while its private explanation stays');
+assert.match(auditContext.auditRevertProtectionNotice(privateDecisionEdit),/قرار جديد موثّق/);
+const ordinaryStageEdit={entity:'absenceReviews',entityId:'review-1',changes:[{key:'state',before:'بانتظار المعالجة',after:'تم إشعار الولي'}],restrictedFields:[]};
+assert.equal(auditContext.auditCanRevertByEntry(ordinaryStageEdit),true,'ordinary processing-stage reversals remain available');
+auditContext.db.attendance.push({id:'absence-2',justified:'مبرر'});
+const unrelatedJustificationEdit={entity:'attendance',entityId:'absence-2',changes:[{key:'justified',before:'غير مبرر',after:'مبرر'}]};
+assert.equal(auditContext.auditCanRevertByEntry(unrelatedJustificationEdit),true,'unlinked attendance justification remains reversible');
+const auditRenderStart=html.indexOf('function renderAuditLog(){');
+const auditRenderEnd=html.indexOf('function exportAuditLog(){',auditRenderStart);
+const auditRender=html.slice(auditRenderStart,auditRenderEnd);
+assert.ok(auditRender.includes('const protectionNote=auditRevertProtectionNotice(entry);'));
+assert.ok(auditRender.includes('audit-private-note'));
+assert.ok(html.includes('const canApply=settingsEntry?auditCanRevertSettings(entry,record):auditCanRevertByEntry(entry);'),'the restore action repeats the guard');
+
 console.log('PASS: Stage 37 justification decisions, chronological validation, documented reasons, atomic save/rollback, attendance summary propagation and audit/backup integration.');
