@@ -91,12 +91,12 @@ sandbox.showMushrifiWorkspace=(root,view)=>{routeCalls.push(['workspace',root,vi
 sandbox.go=page=>routeCalls.push(['go',page]);
 sandbox.document.querySelector=()=>fakeRow;
 sandbox.window.editAttendance=id=>routeCalls.push(['edit',id]);
-sandbox.openYesterdayAbsenceForProcessing('a1');
+sandbox.window.openYesterdayAbsenceForProcessing('a1');
 assert.deepEqual(JSON.parse(JSON.stringify(routeCalls)),[['workspace','attendance','history'],['go','attendance'],'scroll','daily-task-focus',['edit','a1']],'processing opens the original history row and editor');
 assert.equal(sample[0].date,'2026-11-30','processing does not rewrite the original absence date');
 const beforeReadOnly=routeCalls.length;
 sandbox.licenseReadOnly=true;
-sandbox.openYesterdayAbsenceForProcessing('a2');
+sandbox.window.openYesterdayAbsenceForProcessing('a2');
 assert.equal(routeCalls.slice(beforeReadOnly).some(call=>Array.isArray(call)&&call[0]==='edit'),false,'read-only mode blocks the edit action');
 sandbox.licenseReadOnly=false;
 
