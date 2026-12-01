@@ -34,9 +34,6 @@ android {
     }
     buildTypes {
         debug {
-            applicationIdSuffix '.debug'
-            versionNameSuffix '-debug'
-            manifestPlaceholders = [appLabel: 'مُشرِفي - اختبار']
             signingConfig signingConfigs.mushrifiDebug
         }
         release {
