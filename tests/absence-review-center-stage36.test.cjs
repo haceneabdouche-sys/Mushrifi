@@ -66,7 +66,7 @@ const records=[
  {id:'l-1',student:'s-1',type:'تأخر',date:'2026-11-30',justified:'غير مبرر'}
 ];
 const reviews=[
- {id:'r-1',attendanceId:'a-1',student:'s-1',state:'تم إشعار الولي',updatedAt:'2026-11-30T09:00:00Z'},
+ {id:'r-1',attendanceId:'a-1',student:'s-1',state:'تم إشعار الولي',note:'تم الاتصال بولي التلميذ',notificationDate:'2026-11-30',notificationMethod:'اتصال هاتفي',updatedAt:'2026-11-30T09:00:00Z'},
  {id:'r-2',attendanceId:'a-2',student:'s-2',state:'تمت المعالجة',updatedAt:'2026-11-30T10:00:00Z'}
 ];
 const summary=context.summarizeAbsenceReviewQueue(records,reviews);
@@ -74,6 +74,9 @@ assert.deepEqual(JSON.parse(JSON.stringify(summary)),{total:3,pending:2,justifie
 const filtered=context.filterAbsenceReviewQueue(records,reviews,{query:'ليلى',state:'تم إشعار الولي',justification:'قيد التبرير',from:'2026-11-29',to:'2026-11-30'},id=>id==='s-1'?{last:'بن عيسى',first:'ليلى',class:'2 علوم'}:null,value=>String(value||'').toLocaleLowerCase('ar'));
 assert.equal(filtered.length,1);
 assert.equal(filtered[0].id,'a-1');
+const byProcessingNote=context.filterAbsenceReviewQueue(records,reviews,{query:'تم الاتصال بولي التلميذ',state:'all',justification:'all',from:'',to:''},id=>id==='s-1'?{last:'بن عيسى',first:'ليلى',class:'2 علوم'}:null,value=>String(value||'').toLocaleLowerCase('ar'));
+assert.equal(byProcessingNote.length,1,'search includes the independent processing note');
+assert.equal(byProcessingNote[0].id,'a-1','processing-note search resolves to the original absence row');
 assert.equal(context.absenceReviewState({state:'bad-stage'}),'بانتظار المعالجة','unknown stored values are rendered conservatively');
 assert.equal(JSON.stringify(absence),untouched,'queue filtering and status calculations are read-only');
 
@@ -133,6 +136,6 @@ const oldRecovery={version:1,createdAt:'2026-11-30T09:00:00Z',database:{students
 assert.ok(recoveryContext.parseRecoverySnapshot(JSON.stringify(oldRecovery)),'legacy undo snapshots without absenceReviews remain readable');
 const malformedRecovery=JSON.parse(JSON.stringify(oldRecovery));malformedRecovery.database.absenceReviews='broken';
 assert.equal(recoveryContext.parseRecoverySnapshot(JSON.stringify(malformedRecovery)),null,'malformed detached review data in an undo snapshot is rejected');
-assert.match(gradle,/versionCode\s+71/);
+assert.match(gradle,/versionCode\s+72/);
 assert.ok(gradle.includes("versionName '2.6'"));
 console.log('PASS: Stage 36 detached absence review lifecycle, notification confirmation, date validation, documented closure/reopening, read-only original records, searchable queue, legacy database and backup compatibility, audit registration and identity safety.');

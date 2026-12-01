@@ -2060,7 +2060,7 @@ header .credit-wrap .credit-signature{transform:translateZ(18px)!important;backf
  </div>
  <div class="absence-review-stats" id="absenceReviewStats" aria-label="ملخص الغيابات"></div>
  <div class="absence-review-filters no-print">
-  <div><label for="absenceReviewSearch">بحث باسم التلميذ أو القسم أو الملاحظة</label><input id="absenceReviewSearch" type="search" placeholder="اكتب الاسم أو القسم"></div>
+  <div><label for="absenceReviewSearch">بحث باسم التلميذ أو القسم أو ملاحظة المعالجة</label><input id="absenceReviewSearch" type="search" placeholder="الاسم أو القسم أو الملاحظة"></div>
   <div><label for="absenceReviewStateFilter">مرحلة المعالجة</label><select id="absenceReviewStateFilter"><option value="all">كل المراحل</option><option>بانتظار المعالجة</option><option>تم التحقق من التبرير</option><option>تم إشعار الولي</option><option>تمت المعالجة</option></select></div>
   <div><label for="absenceReviewJustificationFilter">حالة التبرير</label><select id="absenceReviewJustificationFilter"><option value="all">كل حالات التبرير</option><option>مبرر</option><option>غير مبرر</option><option>قيد التبرير</option></select></div>
   <div><label for="absenceReviewFrom">من تاريخ</label><input id="absenceReviewFrom" type="date"></div>
@@ -3670,7 +3670,8 @@ function filterAbsenceReviewQueue(attendance,reviews,filters,studentResolver,nor
    const linked=typeof studentResolver==='function'?studentResolver(record.student):null;
    const studentName=linked?[(linked.last||''),(linked.first||'')].join(' '):String(record.studentName||'');
    const group=linked?String(linked.class||''):String(record.class||record.studentClass||record.sectionLabel||'');
-   if(!normalize([studentName,group,date,record.period,record.notes,reason,state].join(' ')).includes(normalizedQuery))return false;
+   const reviewSearchText=[review&&review.note,review&&review.notificationDate,review&&review.notificationMethod].join(' ');
+   if(!normalize([studentName,group,date,record.period,record.notes,reason,state,reviewSearchText].join(' ')).includes(normalizedQuery))return false;
   }
   return true;
  }).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(a.id||'').localeCompare(String(b.id||'')));
