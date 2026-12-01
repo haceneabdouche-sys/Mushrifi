@@ -1,0 +1,35 @@
+name = "mushrifi-license-server-staging"
+main = "src/index.ts"
+compatibility_date = "2026-11-15"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mushrifi-licenses-staging"
+database_id = "31d1c090-a7d9-4175-adc5-f1f35dba4b28"
+
+# Cloudflare per-location request throttles. Keep namespace IDs unique
+# within the account; staging and production use separate namespaces.
+[[ratelimits]]
+name = "PUBLIC_RATE_LIMITER"
+namespace_id = "1442946988"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+[[ratelimits]]
+name = "ADMIN_RATE_LIMITER"
+namespace_id = "1442946989"
+
+  [ratelimits.simple]
+  limit = 20
+  period = 60
+
+# Dedicated low-threshold binding used only by the harmless Staging probe.
+[[ratelimits]]
+name = "TEST_RATE_LIMITER"
+namespace_id = "1442946990"
+
+  [ratelimits.simple]
+  limit = 3
+  period = 60
