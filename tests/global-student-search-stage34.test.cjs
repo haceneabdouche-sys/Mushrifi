@@ -80,6 +80,8 @@ assert.ok(handlers.includes('buildStudentReportData(target,database)'),'the sele
 assert.ok(handlers.includes('studentSearchText(item).includes(query)'),'matching reuses the cached Arabic-aware directory search');
 assert.ok(!handlers.includes('getStudentProfileRecords('),'the UI avoids implementing a second record-linking mechanism');
 assert.ok(handlers.includes("window.studentHistory(id)"),'the full existing student profile remains one tap away');
+assert.ok(handlers.includes("const buttons=$('#globalStudentSearchResults [data-global-student-id]')"),'Enter selects from a real NodeList of matching results');
+assert.ok(handlers.includes("$('#globalStudentSearchResults [data-global-student-id]').forEach"),'tap updates pressed state across all matching results without calling forEach on one element');
 assert.ok(handlers.includes("String(event.detail).slice(0,180)"),'recent activity previews are length-limited');
 assert.ok(handlers.includes("String(last.detail).slice(0,260)"),'latest action detail is length-limited');
 assert.doesNotMatch(handlers,/\bdb\.(?:students|attendance|documents|violations|followups)\s*(?:=|\.push|\.splice)/,'global search does not write to application collections');
@@ -91,7 +93,7 @@ for(const id of ['globalStudentSearchPanel','globalStudentSearchInput','globalSt
 assert.match(html,/function buildGlobalStudentSearchCardModel\(target,database\)/,'the card summary model is isolated and testable');
 assert.match(html,/const report=buildStudentReportData\(target,database\)/,'profile records are aggregated by the pre-existing trusted report builder');
 assert.match(html,/recentActions:timeline\.slice\(0,3\)/,'the search card displays at most three recent events');
-assert.match(gradle,/versionCode\s+67/,'build 67 can be installed as a patch update');
+assert.match(gradle,/versionCode\s+68/,'build 67 can be installed as a patch update');
 assert.ok(gradle.includes("versionName '2.6'"),'the public app version remains 2.6');
 
 console.log('PASS: Stage 34 Arabic-aware global student search, ambiguous-name selection, identity-safe summary reuse, recent action and no-write behavior.');
