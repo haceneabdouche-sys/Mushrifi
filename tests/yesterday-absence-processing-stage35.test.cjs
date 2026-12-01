@@ -66,7 +66,7 @@ assert.ok(markupStart>=0&&markupEnd>markupStart,'the yesterday absence queue is 
 const markup=html.slice(markupStart,markupEnd);
 for(const id of ['yesterdayAbsenceDate','yesterdayAbsenceCount','yesterdayAbsenceQueue'])assert.ok(markup.includes('id="'+id+'"'),'yesterday queue element exists: '+id);
 assert.ok(markup.includes('غيابات الأمس — للمراجعة اليوم'),'the panel explains the yesterday-to-today review workflow');
-assert.ok(markup.includes('data-yesterday-absence-id='),'each record has a dedicated process action');
+assert.ok(helperSource.includes('data-yesterday-absence-id='),'each rendered record receives a dedicated process action');
 assert.ok(html.includes('renderYesterdayAbsenceQueue(overview.date);'),'the queue is refreshed whenever the home dashboard is rendered');
 assert.ok(html.includes('حالة التبرير:'),'the list displays current justification status');
 assert.ok(html.includes('يبقى تاريخ كل سجل كما أُدخل'),'the UI clearly states original absence dates are preserved');
