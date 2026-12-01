@@ -35,7 +35,7 @@ const belongs=(record,target,all)=>{
 const byId=id=>students.find(x=>String(x.id)===String(id))||null;
 const sandbox={
  Date,Map,Set,Number,String,Array,Math,window:{studentHistory:(...args)=>sandbox.actions.push(['profile',...args])},
- document:{querySelectorAll:()=>[]},actions:[],smartDashboardValidDate:validDate,
+ $:()=>null,document:{querySelectorAll:()=>[]},actions:[],smartDashboardValidDate:validDate,
  profileRecordBelongsToStudent:belongs,
  agendaExpandOccurrences:()=>({items:[]}),
  dateISO:()=>today,agendaSelectedDate:'',agendaCurrentView:'month',
