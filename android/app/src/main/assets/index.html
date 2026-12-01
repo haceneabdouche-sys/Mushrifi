@@ -2942,7 +2942,26 @@ function renderStudentDirectory(){
  studentDirectoryPage=Math.max(0,Math.min(studentDirectoryPage,pageCount-1));
  const start=studentDirectoryPage*STUDENT_DIRECTORY_PAGE_SIZE,visible=matches.slice(start,start+STUDENT_DIRECTORY_PAGE_SIZE);
  $('#studentCount').textContent=q?'نتائج البحث: '+matches.length+' من '+db.students.length:'عدد التلاميذ: '+matches.length;
- $('#studentsRows').innerHTML=visible.map(s=>{const p=studentAcademicParts(s);return `<tr><td class="student-primary-cell"><button type="button" class="student-name" onclick="studentHistory('${s.id}')"><span class="student-value student-name-value">${esc(((s.last||'')+' '+(s.first||'')).trim()||'—')}</span></button></td><td data-label="المستوى"><span class="student-value">${esc(p.schoolYear||'—')}</span></td><td data-label="الشعبة"><span class="student-value branch-value">${esc(shortBranch(p.branch))}</span></td><td data-label="القسم"><span class="student-value">${esc(p.sectionNumber||s.class||'—')}</span></td><td data-label="الصفة"><span class="student-value">${esc(s.attribute||s.status||'—')}</span></td><td data-label="تاريخ الميلاد"><span class="student-value date-value" dir="ltr">${esc(s.birthDate||'—')}</span></td><td data-label="اسم الولي"><span class="student-value">${esc(s.guardian||'—')}</span></td><td data-label="رقم الهاتف"><span class="student-value date-value" dir="ltr">${esc(s.phone||'—')}</span></td><td data-label="العمليات" class="student-actions-cell"><div class="student-actions"><button type="button" class="btn small primary" onclick="studentHistory('${s.id}')">الملف الفردي</button><button type="button" class="btn small" onclick="editStudent('${s.id}')">تعديل البطاقة</button><select class="studentAction" aria-label="اختر إجراء للتلميذ" onchange="studentAction(this,'${s.id}')"><option value="">اختر إجراءً</option><option value="absence">تسجيل غياب</option><option value="late">تسجيل تأخر</option><option value="report">عرض التقرير</option><option value="violation">تسجيل مخالفة</option><option value="summons">إنشاء استدعاء</option></select><button class="btn small danger" onclick="delStudent('${s.id}')">حذف</button></div></td></tr>`}).join('')||'<tr><td colspan="9" class="empty">'+(q?'لا توجد نتائج مطابقة للبحث.':'لا يوجد تلاميذ في القائمة.')+'</td></tr>';
+ $('#studentsRows').innerHTML=visible.map(s=>{const p=studentAcademicParts(s);return `<tr><td class="student-primary-cell"><button type="button" class="student-name" data-open-student-profile="${esc(s.id)}" aria-label="فتح الملف الفردي للتلميذ"><span class="student-value student-name-value">${esc(((s.last||'')+' '+(s.first||'')).trim()||'—')}</span></button></td><td data-label="المستوى"><span class="student-value">${esc(p.schoolYear||'—')}</span></td><td data-label="الشعبة"><span class="student-value branch-value">${esc(shortBranch(p.branch))}</span></td><td data-label="القسم"><span class="student-value">${esc(p.sectionNumber||s.class||'—')}</span></td><td data-label="الصفة"><span class="student-value">${esc(s.attribute||s.status||'—')}</span></td><td data-label="تاريخ الميلاد"><span class="student-value date-value" dir="ltr">${esc(s.birthDate||'—')}</span></td><td data-label="اسم الولي"><span class="student-value">${esc(s.guardian||'—')}</span></td><td data-label="رقم الهاتف"><span class="student-value date-value" dir="ltr">${esc(s.phone||'—')}</span></td><td data-label="العمليات" class="student-actions-cell"><div class="student-actions"><button type="button" class="btn small primary" data-open-student-profile="${esc(s.id)}">الملف الفردي</button><button type="button" class="btn small" onclick="editStudent('${s.id}')">تعديل البطاقة</button><select class="studentAction" aria-label="اختر إجراء للتلميذ" onchange="studentAction(this,'${s.id}')"><option value="">اختر إجراءً</option><option value="absence">تسجيل غياب</option><option value="late">تسجيل تأخر</option><option value="report">عرض التقرير</option><option value="violation">تسجيل مخالفة</option><option value="summons">إنشاء استدعاء</option></select><button class="btn small danger" onclick="delStudent('${s.id}')">حذف</button></div></td></tr>`}).join('')||'<tr><td colspan="9" class="empty">'+(q?'لا توجد نتائج مطابقة للبحث.':'لا يوجد تلاميذ في القائمة.')+'</td></tr>';
+ const studentRows=$('#studentsRows');
+ if(studentRows&&!studentRows.dataset.profileOpenBound){
+  studentRows.dataset.profileOpenBound='true';
+  studentRows.addEventListener('click',event=>{
+   const button=event.target.closest('[data-open-student-profile]');
+   if(!button||!studentRows.contains(button))return;
+   const studentId=String(button.dataset.openStudentProfile||'').trim();
+   if(!studentId)return;
+   if(typeof window.studentHistory!=='function'){
+    alert('تعذر فتح ملف التلميذ الآن. أعد المحاولة؛ لم تتغير أي بيانات.');
+    return;
+   }
+   try{window.studentHistory(studentId);}
+   catch(error){
+    console.error('Mushrifi: failed to open student profile',error);
+    alert('تعذر فتح ملف التلميذ. لم تتغير أي بيانات. أعد المحاولة أو تواصل مع الدعم.');
+   }
+  });
+ }
  const pagination=$('#studentsPagination');
  if(pagination){
   const first=matches.length?start+1:0,last=Math.min(start+STUDENT_DIRECTORY_PAGE_SIZE,matches.length);
