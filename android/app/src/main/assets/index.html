@@ -957,6 +957,37 @@ header .glint-core{fill:#fff;filter:url(#mushrifi-glint-glow)}
 .csv-import-preview .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .csv-import-preview .actions .btn{flex:1 1 140px}
 @media(max-width:560px){.csv-import-preview .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Independent absence-processing center */
+.absence-review-center{border:1px solid var(--line);background:#fff}
+.absence-review-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.absence-review-heading h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.absence-review-stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:12px 0}
+.absence-review-stat{background:#f6f9fb;border:1px solid var(--line);border-radius:10px;padding:9px;text-align:center;min-width:0}
+.absence-review-stat small{display:block;color:var(--muted);font-size:11px}
+.absence-review-stat strong{display:block;font-size:21px;margin-top:4px}
+.absence-review-filters{display:grid;grid-template-columns:minmax(160px,2fr) repeat(4,minmax(110px,1fr));gap:8px;align-items:end}
+.absence-review-filters label,.absence-review-controls label{display:block;font-size:12px;color:#405563}
+.absence-review-filters input,.absence-review-filters select,.absence-review-controls input,.absence-review-controls select,.absence-review-controls textarea{margin:4px 0 0;min-width:0}
+.absence-review-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.absence-review-items{display:grid;gap:9px;margin-top:12px}
+.absence-review-card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px}
+.absence-review-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.absence-review-card-head strong{font-size:15px;color:var(--navy)}
+.absence-review-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.absence-review-meta span{background:#f2f6f8;border-radius:20px;padding:4px 8px;font-size:11px;color:#405563}
+.absence-review-controls{display:grid;grid-template-columns:minmax(150px,1fr) minmax(140px,1fr) minmax(150px,1fr);gap:8px;margin-top:10px;align-items:end}
+.absence-review-controls .review-note{grid-column:1/-1}
+.absence-review-confirm{display:flex!important;align-items:center;gap:7px;grid-column:1/-1}
+.absence-review-confirm input{width:auto;margin:0}
+.absence-review-history{margin-top:8px;font-size:12px}
+.absence-review-history summary{cursor:pointer;color:var(--muted)}
+.absence-review-history ol{padding-right:20px;line-height:1.8}
+.absence-review-message{min-height:20px;margin-top:8px;color:var(--green);font-size:12px}
+.absence-review-pagination{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.absence-review-pagination .btn{margin:0}
+@media(max-width:850px){.absence-review-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.absence-review-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.absence-review-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.absence-review-filters,.absence-review-controls{grid-template-columns:1fr}.absence-review-controls .review-note,.absence-review-confirm{grid-column:auto}}
 </style>
 <style>
 
@@ -2022,6 +2053,25 @@ header .credit-wrap .credit-signature{transform:translateZ(18px)!important;backf
   <button type="button" class="followup-tab" id="followupViolationsTab" data-followup-view="violations" role="tab" aria-controls="violations" aria-selected="false">المخالفات والسلوك</button>
  </div>
  <div id="attendanceView" class="followup-view" role="tabpanel" aria-labelledby="followupAttendanceTab">
+<section class="panel absence-review-center" id="absenceReviewCenter" aria-labelledby="absenceReviewHeading">
+ <div class="absence-review-heading">
+  <div><h3 id="absenceReviewHeading">مركز متابعة ومعالجة الغيابات</h3><p class="muted">تابع كل غياب، وراجع التبرير، ووثّق إشعار الولي ثم أغلق المتابعة. حالة المعالجة تحفظ مستقلة عن سجل الغياب الأصلي.</p></div>
+  <span class="pill" id="absenceReviewResultCount">0 سجل</span>
+ </div>
+ <div class="absence-review-stats" id="absenceReviewStats" aria-label="ملخص الغيابات"></div>
+ <div class="absence-review-filters no-print">
+  <div><label for="absenceReviewSearch">بحث باسم التلميذ أو القسم أو الملاحظة</label><input id="absenceReviewSearch" type="search" placeholder="اكتب الاسم أو القسم"></div>
+  <div><label for="absenceReviewStateFilter">مرحلة المعالجة</label><select id="absenceReviewStateFilter"><option value="all">كل المراحل</option><option>بانتظار المعالجة</option><option>تم التحقق من التبرير</option><option>تم إشعار الولي</option><option>تمت المعالجة</option></select></div>
+  <div><label for="absenceReviewJustificationFilter">حالة التبرير</label><select id="absenceReviewJustificationFilter"><option value="all">كل حالات التبرير</option><option>مبرر</option><option>غير مبرر</option><option>قيد التبرير</option></select></div>
+  <div><label for="absenceReviewFrom">من تاريخ</label><input id="absenceReviewFrom" type="date"></div>
+  <div><label for="absenceReviewTo">إلى تاريخ</label><input id="absenceReviewTo" type="date"></div>
+ </div>
+ <div class="absence-review-actions no-print"><button type="button" class="btn primary" data-absence-review-apply>تطبيق التصفية</button><button type="button" class="btn" data-absence-review-reset>مسح التصفية</button><span class="muted">يُفتح سجل الغياب الأصلي عند طلب التعديل فقط.</span></div>
+ <p class="absence-review-message" id="absenceReviewMessage" role="status" aria-live="polite"></p>
+ <div class="absence-review-items" id="absenceReviewItems"><p class="empty">جارٍ تحميل سجلات الغياب...</p></div>
+ <div class="absence-review-pagination" id="absenceReviewPagination"></div>
+</section>
+
 <div class="mushrifi-workspace-nav" data-workspace-nav="attendance" role="group" aria-label="خيارات attendance"><button type="button" class="mushrifi-workspace-choice" data-workspace-target="daily" aria-pressed="true"><span aria-hidden="true">📋</span> كشف القسم اليومي</button><button type="button" class="mushrifi-workspace-choice" data-workspace-target="individual" aria-pressed="false"><span aria-hidden="true">✍️</span> تسجيل فردي</button><button type="button" class="mushrifi-workspace-choice" data-workspace-target="history" aria-pressed="false"><span aria-hidden="true">🗂️</span> سجل الغياب والتأخر</button></div>
 
  <div class="mushrifi-workspace-panel" data-workspace-panel="daily"><div class="panel attendance-workspace"><h2>تسجيل الغياب اليومي للقسم</h2><p class="muted">اختر القسم والتاريخ، ثم حدّد الغائبين فقط. تُحفظ السجلات دفعة واحدة مع ساعات الغياب والتبرير والملاحظات.</p>
@@ -2122,7 +2172,7 @@ header .credit-wrap .credit-signature{transform:translateZ(18px)!important;backf
   });
 })();
 const DBKEY='mushrifi_v1';
-const EMPTY_DB='{"students":[],"attendance":[],"documents":[],"violations":[],"agenda":[],"followups":[],"supervisionLogs":[],"guardianReceptions":[],"settings":{}}';
+const EMPTY_DB='{"students":[],"attendance":[],"documents":[],"violations":[],"agenda":[],"followups":[],"supervisionLogs":[],"guardianReceptions":[],"absenceReviews":[],"settings":{}}';
 const isAndroidApp=!!(window.AndroidBridge&&typeof AndroidBridge.loadDatabase==='function');
 const nativeJson=isAndroidApp?AndroidBridge.loadDatabase():null;
 if(nativeJson==='!MUSHRIFI_DB_ERROR!'){document.body.innerHTML='<main dir="rtl" style="font-family:Tahoma;padding:24px;line-height:2"><h2>تعذر فتح قاعدة بيانات مُشرفي</h2><p>لم يتم عرض قائمة فارغة حتى لا تُستبدل بياناتك. لا تحذف التطبيق. احتفظ بنسخة احتياطية إن كانت لديك، ثم تواصل مع الدعم.</p></main>';throw new Error('Mushrifi encrypted database could not be read');}
@@ -2130,7 +2180,7 @@ const legacyJson=localStorage.getItem(DBKEY);
 function parseMushrifiDatabase(raw){
  const parsed=JSON.parse(raw);
  if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('صيغة قاعدة البيانات ليست كائناً صالحاً.');
- for(const key of ['students','attendance','documents','violations','agenda','followups','supervisionLogs','guardianReceptions']){
+ for(const key of ['students','attendance','documents','violations','agenda','followups','supervisionLogs','guardianReceptions','absenceReviews']){
   if(Object.prototype.hasOwnProperty.call(parsed,key)&&!Array.isArray(parsed[key]))throw new Error('حقل '+key+' تالف أو ليس قائمة صالحة.');
   if(!Array.isArray(parsed[key]))parsed[key]=[];
  }
@@ -2144,6 +2194,7 @@ function parseMushrifiDatabase(raw){
  if(!parsed.followups.every(item=>item&&typeof item==='object'&&!Array.isArray(item)))throw new Error('يحتوي سجل المتابعة التربوية على عنصر غير صالح.');
  if(!parsed.supervisionLogs.every(item=>item&&typeof item==='object'&&!Array.isArray(item)))throw new Error('يحتوي دفتر مهام الإشراف على سجل غير صالح.');
  if(!parsed.guardianReceptions.every(item=>item&&typeof item==='object'&&!Array.isArray(item)))throw new Error('يحتوي دفتر استقبال الأولياء على سجل غير صالح.');
+ if(!parsed.absenceReviews.every(item=>item&&typeof item==='object'&&!Array.isArray(item)))throw new Error('يحتوي سجل متابعة معالجة الغيابات على عنصر غير صالح.');
  return parsed;
 }
 let db;
@@ -2184,7 +2235,8 @@ const AUDIT_FIELD_DEFINITIONS={
  followups:[['date','تاريخ المتابعة'],['category','مجال المتابعة'],['status','حالة المتابعة'],['workflowStage','مرحلة الحالة'],['nextDate','موعد المتابعة التالية']],
  agenda:[['title','عنوان الموعد'],['type','نوع الموعد'],['date','التاريخ'],['startTime','وقت البداية'],['endTime','وقت النهاية'],['location','المكان'],['priority','الأولوية'],['status','الحالة'],['reminderEnabled','تنبيه الهاتف'],['reminderLeadMinutes','موعد التذكير'],['repeatFrequency','نمط التكرار'],['repeatInterval','الفاصل بين مرات التكرار'],['repeatUntil','نهاية التكرار'],['repeatCompletedDates','تواريخ إنجاز المرات المتكررة'],['repeatSkippedDates','تواريخ تخطي المرات المتكررة']],
  supervisionLogs:[['type','نوع المهمة'],['date','التاريخ'],['period','الفترة'],['location','المكان'],['section','القسم']],
- guardianReceptions:[['date','تاريخ الاستقبال'],['time','وقت الاستقبال'],['visitorType','صفة الزائر'],['purpose','غرض الزيارة'],['status','حالة الاستقبال'],['nextDate','موعد المتابعة']]
+ guardianReceptions:[['date','تاريخ الاستقبال'],['time','وقت الاستقبال'],['visitorType','صفة الزائر'],['purpose','غرض الزيارة'],['status','حالة الاستقبال'],['nextDate','موعد المتابعة']],
+ absenceReviews:[['attendanceId','سجل الغياب المرتبط'],['state','مرحلة المعالجة'],['notificationDate','تاريخ إشعار الولي'],['notificationMethod','طريقة إشعار الولي'],['updatedAt','آخر تحديث']]
 };
 const AUDIT_FIELD_KEY_SETS=Object.create(null);
 Object.keys(AUDIT_FIELD_DEFINITIONS).forEach(entity=>{AUDIT_FIELD_KEY_SETS[entity]=new Set(AUDIT_FIELD_DEFINITIONS[entity].map(field=>field[0]));});
@@ -2197,7 +2249,8 @@ const AUDIT_PRIVATE_FIELDS={
  followups:{student:'ارتباط المتابعة بملف التلميذ',studentName:'اسم التلميذ المحفوظ في السجل',class:'القسم المرتبط بالمتابعة',schoolYear:'المستوى المرتبط بالمتابعة',branch:'الشعبة المرتبطة بالمتابعة',observation:'مضمون الملاحظة التربوية',actionTaken:'الإجراء التربوي المتخذ',result:'نتيجة المتابعة',nextAction:'تفاصيل الإجراء القادم',transitionNote:'ملاحظة انتقال الحالة',workflowHistory:'سجل تفاصيل انتقالات المتابعة',owner:'المكلف بمتابعة الحالة',createdAt:'بيانات إنشاء المتابعة',updatedAt:'بيانات تحديث المتابعة'},
  agenda:{studentId:'ارتباط الموعد بملف التلميذ',notes:'ملاحظات الأجندة',details:'تفاصيل الموعد'},
  supervisionLogs:{notes:'ملاحظة المهمة',actionTaken:'الإجراء المدوّن',createdAt:'تاريخ الإنشاء',updatedAt:'تاريخ التعديل'},
- guardianReceptions:{student:'ارتباط الاستقبال بملف التلميذ',actionTaken:'التوجيه أو الإجراء المدوّن',createdAt:'تاريخ الإنشاء',updatedAt:'تاريخ التعديل'}
+ guardianReceptions:{student:'ارتباط الاستقبال بملف التلميذ',actionTaken:'التوجيه أو الإجراء المدوّن',createdAt:'تاريخ الإنشاء',updatedAt:'تاريخ التعديل'},
+ absenceReviews:{note:'ملاحظة معالجة الغياب',history:'سجل انتقالات معالجة الغياب'}
 };
 const AUDIT_REVERSIBLE_FIELDS={
  students:['last','first','schoolYear','branch','class','attribute','status'],
@@ -2207,9 +2260,10 @@ const AUDIT_REVERSIBLE_FIELDS={
  followups:['date','category','nextDate'],
  agenda:['title','type','date','startTime','endTime','location','priority','status','reminderEnabled','reminderLeadMinutes','repeatFrequency','repeatInterval','repeatUntil','repeatCompletedDates','repeatSkippedDates'],
  supervisionLogs:['type','date','period','location','section'],
- guardianReceptions:['date','time','visitorType','purpose','status','nextDate']
+ guardianReceptions:['date','time','visitorType','purpose','status','nextDate'],
+ absenceReviews:['state','notificationDate','notificationMethod']
 };
-const AUDIT_ENTITY_LABELS={students:'بطاقة تلميذ',attendance:'سجل غياب أو تأخر',documents:'وثيقة أو استدعاء',violations:'سجل مخالفة',followups:'متابعة تربوية',agenda:'موعد في أجندة المشرف',supervisionLogs:'مهمة إشرافية',guardianReceptions:'استقبال ولي',settings:'إعدادات التطبيق'};
+const AUDIT_ENTITY_LABELS={students:'بطاقة تلميذ',attendance:'سجل غياب أو تأخر',documents:'وثيقة أو استدعاء',violations:'سجل مخالفة',followups:'متابعة تربوية',agenda:'موعد في أجندة المشرف',supervisionLogs:'مهمة إشرافية',guardianReceptions:'استقبال ولي',absenceReviews:'متابعة معالجة الغياب',settings:'إعدادات التطبيق'};
 const AUDIT_SAFE_SETTING_FIELDS={school:'اسم المؤسسة',location:'موقع المؤسسة',summonsReminderTime:'وقت تنبيه الاستدعاءات'};
 const AUDIT_REVERSIBLE_SETTINGS=new Set(Object.keys(AUDIT_SAFE_SETTING_FIELDS));
 const AUDIT_SETTING_LABELS={...AUDIT_SAFE_SETTING_FIELDS,timetables:'جداول التوقيت',schoolHolidays:'العطل المدرسية',sectionNames:'تسميات الأقسام',academicStructure:'الهيكل الدراسي'};
@@ -2225,10 +2279,10 @@ function auditFingerprintValue(value){
 function auditComparableDatabase(source,options){
  const opts=options||{};
  const input=source&&typeof source==='object'?source:{};
- const result={students:[],attendance:[],documents:[],violations:[],followups:[],agenda:[],supervisionLogs:[],guardianReceptions:[],settings:{}};
+ const result={students:[],attendance:[],documents:[],violations:[],followups:[],agenda:[],supervisionLogs:[],guardianReceptions:[],absenceReviews:[],settings:{}};
  const indexes={collections:Object.create(null),studentsById:new Map()};
- const auxiliary={students:['name','fullName'],attendance:['student','studentName'],documents:['student','studentName'],violations:['student','studentName'],followups:['student','studentName'],agenda:[],supervisionLogs:[],guardianReceptions:[]};
- for(const collection of ['students','attendance','documents','violations','followups','agenda','supervisionLogs','guardianReceptions']){
+ const auxiliary={students:['name','fullName'],attendance:['student','studentName'],documents:['student','studentName'],violations:['student','studentName'],followups:['student','studentName'],agenda:[],supervisionLogs:[],guardianReceptions:[],absenceReviews:['student','attendanceId']};
+ for(const collection of ['students','attendance','documents','violations','followups','agenda','supervisionLogs','guardianReceptions','absenceReviews']){
   const safe=new Set(['id',...(AUDIT_FIELD_DEFINITIONS[collection]||[]).map(field=>field[0]),...(auxiliary[collection]||[])]);
   const records=Array.isArray(input[collection])?input[collection]:[];
   const recordIndex=new Map();
@@ -2330,7 +2384,7 @@ function buildAuditEvents(beforeSnapshot,afterDatabase,at,idFactory,options){
  const after=opts.precomputedSnapshots?(opts.afterSnapshot||{}):auditComparableDatabase(afterDatabase);
  const makeId=typeof idFactory==='function'?idFactory:()=>String(Date.now())+'-'+Math.random().toString(36).slice(2),events=[];
  let beforeStudentLookup=null,afterStudentLookup=null;
- for(const collection of ['students','attendance','documents','violations','followups','agenda','supervisionLogs','guardianReceptions']){
+ for(const collection of ['students','attendance','documents','violations','followups','agenda','supervisionLogs','guardianReceptions','absenceReviews']){
   const oldList=Array.isArray(before[collection])?before[collection]:[],newList=Array.isArray(after[collection])?after[collection]:[];
   const beforeIndex=before.__auditIndexes&&before.__auditIndexes.collections&&before.__auditIndexes.collections[collection];
   const afterIndex=after.__auditIndexes&&after.__auditIndexes.collections&&after.__auditIndexes.collections[collection];
@@ -2533,7 +2587,7 @@ window.undoLastDelete=()=>{
  if(!confirm(summary))return;
  const oldDb=db;
  if(!clearStoredRecoverySnapshot()){alert('تعذر إغلاق نقطة التراجع بأمان. لم تتغير البيانات.');return;}
- db={...data,agenda:Array.isArray(data.agenda)?data.agenda:(Array.isArray(oldDb.agenda)?oldDb.agenda.slice():[]),supervisionLogs:Array.isArray(data.supervisionLogs)?data.supervisionLogs:(Array.isArray(oldDb.supervisionLogs)?oldDb.supervisionLogs.slice():[]),guardianReceptions:Array.isArray(data.guardianReceptions)?data.guardianReceptions:(Array.isArray(oldDb.guardianReceptions)?oldDb.guardianReceptions.slice():[]),auditLog:Array.isArray(oldDb.auditLog)?oldDb.auditLog.slice():[]};
+ db={...data,agenda:Array.isArray(data.agenda)?data.agenda:(Array.isArray(oldDb.agenda)?oldDb.agenda.slice():[]),supervisionLogs:Array.isArray(data.supervisionLogs)?data.supervisionLogs:(Array.isArray(oldDb.supervisionLogs)?oldDb.supervisionLogs.slice():[]),guardianReceptions:Array.isArray(data.guardianReceptions)?data.guardianReceptions:(Array.isArray(oldDb.guardianReceptions)?oldDb.guardianReceptions.slice():[]),absenceReviews:Array.isArray(data.absenceReviews)?data.absenceReviews:(Array.isArray(oldDb.absenceReviews)?oldDb.absenceReviews.slice():[]),auditLog:Array.isArray(oldDb.auditLog)?oldDb.auditLog.slice():[]};
  db.followups=Array.isArray(data.followups)?data.followups:(Array.isArray(oldDb.followups)?oldDb.followups.slice():[]);
  if(!save()){
   db=oldDb;try{writeStoredRecoverySnapshot(raw);}catch(_){}render();refreshUndoPanel();
@@ -3539,6 +3593,206 @@ function getYesterdayAbsenceRecords(records,today){
  );
  return {date:yesterday,items};
 }
+
+const ABSENCE_REVIEW_STATES=['بانتظار المعالجة','تم التحقق من التبرير','تم إشعار الولي','تمت المعالجة'];
+const ABSENCE_REVIEW_NOTIFICATION_METHODS=['اتصال هاتفي','رسالة هاتفية','استدعاء مكتوب','مقابلة مباشرة'];
+function absenceReviewState(review){
+ const state=String(review&&review.state||'بانتظار المعالجة');
+ return ABSENCE_REVIEW_STATES.includes(state)?state:'بانتظار المعالجة';
+}
+function absenceReviewForAttendance(reviews,attendanceId){
+ if(!Array.isArray(reviews)||!attendanceId)return null;
+ const matches=reviews.filter(item=>item&&String(item.attendanceId||'')===String(attendanceId));
+ if(!matches.length)return null;
+ matches.sort((a,b)=>String(a.updatedAt||'').localeCompare(String(b.updatedAt||'')));
+ return matches[matches.length-1];
+}
+function buildAbsenceReviewTransition(current,attendanceRecord,input,today,at,owner,idFactory){
+ const value=input||{},record=attendanceRecord||{},now=String(today||''),stamp=String(at||new Date().toISOString());
+ const attendanceId=String(record.id||'').trim(),state=String(value.state||'');
+ if(!attendanceId)return {ok:false,changed:false,message:'هذا السجل لا يحمل معرّفاً ثابتاً؛ لم تُعدّل أي بيانات.'};
+ if(String(record.type||'').trim().replace(/\s+/g,'')!=='غياب')return {ok:false,changed:false,message:'المتابعة المستقلة مخصصة لسجلات الغياب فقط.'};
+ if(!ABSENCE_REVIEW_STATES.includes(state))return {ok:false,changed:false,message:'اختر مرحلة معالجة صحيحة.'};
+ const note=String(value.note||'').trim();
+ if(note.length>500)return {ok:false,changed:false,message:'الملاحظة طويلة جداً؛ الحد الأقصى 500 حرف.'};
+ const previous=absenceReviewState(current),previousIndex=ABSENCE_REVIEW_STATES.indexOf(previous),nextIndex=ABSENCE_REVIEW_STATES.indexOf(state);
+ if(current&&nextIndex<previousIndex&&note.length<6)return {ok:false,changed:false,message:'عند إعادة الحالة إلى مرحلة سابقة، اكتب سبب الرجوع بوضوح (6 أحرف على الأقل).'};
+ if(state==='تم إشعار الولي'){
+  const notificationDate=String(value.notificationDate||'').trim(),method=String(value.notificationMethod||'');
+  if(value.confirmed!==true)return {ok:false,changed:false,message:'أكد أولاً أن إشعار الولي تم فعلياً.'};
+  if(typeof isValidISODate!=='function'||!isValidISODate(notificationDate)||notificationDate>now)return {ok:false,changed:false,message:'أدخل تاريخ إشعار صحيحاً لا يتجاوز تاريخ اليوم.'};
+  if(!ABSENCE_REVIEW_NOTIFICATION_METHODS.includes(method))return {ok:false,changed:false,message:'حدد طريقة إشعار الولي.'};
+ }
+ if(state==='تمت المعالجة'&&note.length<6)return {ok:false,changed:false,message:'اكتب نتيجة المعالجة قبل إغلاق المتابعة (6 أحرف على الأقل).'};
+ const notificationDate=state==='تم إشعار الولي'?String(value.notificationDate||''):String(current&&current.notificationDate||'');
+ const notificationMethod=state==='تم إشعار الولي'?String(value.notificationMethod||''):String(current&&current.notificationMethod||'');
+ const studentId=String(record.student||'');
+ const unchanged=current&&previous===state&&String(current.note||'')===note&&String(current.notificationDate||'')===notificationDate&&String(current.notificationMethod||'')===notificationMethod&&String(current.student||'')===studentId;
+ if(unchanged)return {ok:true,changed:false,message:'مرحلة المتابعة مطابقة لما هو محفوظ؛ لم يحدث تعديل.'};
+ if(!current&&state==='بانتظار المعالجة'&&!note&&!notificationDate&&!notificationMethod)return {ok:true,changed:false,message:'السجل ينتظر المعالجة بالفعل؛ لم يُنشأ سجل إضافي.'};
+ const makeId=typeof idFactory==='function'?idFactory:()=>('absence-review-'+attendanceId);
+ const history=Array.isArray(current&&current.history)?current.history.slice(-39):[];
+ history.push({at:stamp,date:now,from:current?previous:'بداية المتابعة',to:state,note,notificationDate,notificationMethod,owner:String(owner||'المشرف').slice(0,100)});
+ return {ok:true,changed:true,message:'حُفظت مرحلة معالجة الغياب في سجل مستقل.',value:{
+  id:String(current&&current.id||makeId()),attendanceId,student:studentId,state,note,notificationDate,notificationMethod,
+  createdAt:String(current&&current.createdAt||stamp),updatedAt:stamp,history:history.slice(-40)
+ }};
+}
+function summarizeAbsenceReviewQueue(attendance,reviews){
+ const absences=(Array.isArray(attendance)?attendance:[]).filter(item=>item&&String(item.type||'').trim().replace(/\s+/g,'')==='غياب');
+ const summary={total:absences.length,pending:0,justified:0,unjustified:0,awaitingReason:0,notified:0,completed:0};
+ absences.forEach(record=>{
+  const review=absenceReviewForAttendance(reviews,record.id),state=absenceReviewState(review),reason=String(record.justified||'غير مبرر').trim()||'غير مبرر';
+  if(state!=='تمت المعالجة')summary.pending++;
+  if(state==='تم إشعار الولي')summary.notified++;
+  if(state==='تمت المعالجة')summary.completed++;
+  if(reason==='مبرر')summary.justified++;
+  else if(reason==='قيد التبرير')summary.awaitingReason++;
+  else summary.unjustified++;
+ });
+ return summary;
+}
+function filterAbsenceReviewQueue(attendance,reviews,filters,studentResolver,normalizer){
+ const options=filters||{},query=String(options.query||'');
+ const normalize=typeof normalizer==='function'?normalizer:value=>String(value||'').normalize('NFKC').replace(/\s+/g,' ').trim().toLocaleLowerCase('ar');
+ const normalizedQuery=normalize(query),reviewState=String(options.state||'all'),justification=String(options.justification||'all');
+ return (Array.isArray(attendance)?attendance:[]).filter(record=>{
+  if(!record||String(record.type||'').trim().replace(/\s+/g,'')!=='غياب')return false;
+  const date=String(record.date||'');
+  if(options.from&&date<String(options.from))return false;
+  if(options.to&&date>String(options.to))return false;
+  const review=absenceReviewForAttendance(reviews,record.id),state=absenceReviewState(review);
+  if(reviewState!=='all'&&state!==reviewState)return false;
+  const reason=String(record.justified||'غير مبرر').trim()||'غير مبرر';
+  if(justification!=='all'&&reason!==justification)return false;
+  if(normalizedQuery){
+   const linked=typeof studentResolver==='function'?studentResolver(record.student):null;
+   const studentName=linked?[(linked.last||''),(linked.first||'')].join(' '):String(record.studentName||'');
+   const group=linked?String(linked.class||''):String(record.class||record.studentClass||record.sectionLabel||'');
+   if(!normalize([studentName,group,date,record.period,record.notes,reason,state].join(' ')).includes(normalizedQuery))return false;
+  }
+  return true;
+ }).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(a.id||'').localeCompare(String(b.id||'')));
+}
+let absenceReviewPage=0;
+let absenceReviewFilters={query:'',state:'all',justification:'all',from:'',to:''};
+let absenceReviewNotice='';
+const ABSENCE_REVIEW_PAGE_SIZE=25;
+function renderAbsenceReviewCenter(){
+ const root=$('#absenceReviewCenter');if(!root)return [];
+ const allAbsences=(Array.isArray(db.attendance)?db.attendance:[]).filter(item=>item&&String(item.type||'').trim().replace(/\s+/g,'')==='غياب');
+ const reviews=Array.isArray(db.absenceReviews)?db.absenceReviews:[];
+ const summary=summarizeAbsenceReviewQueue(allAbsences,reviews);
+ const stats=$('#absenceReviewStats');
+ if(stats){
+  const cards=[['إجمالي الغيابات',summary.total],['تحتاج متابعة',summary.pending],['مبرر',summary.justified],['غير مبرر',summary.unjustified],['قيد التبرير',summary.awaitingReason],['تم إشعار الولي',summary.notified],['تمت المعالجة',summary.completed]];
+  stats.innerHTML=cards.map(item=>'<div class="absence-review-stat"><small>'+esc(item[0])+'</small><strong>'+Number(item[1]).toLocaleString('ar-DZ')+'</strong></div>').join('');
+ }
+ const filtered=filterAbsenceReviewQueue(allAbsences,reviews,absenceReviewFilters,student,normalizeDirectorySearch);
+ const pages=Math.max(1,Math.ceil(filtered.length/ABSENCE_REVIEW_PAGE_SIZE));
+ absenceReviewPage=Math.max(0,Math.min(absenceReviewPage,pages-1));
+ const first=absenceReviewPage*ABSENCE_REVIEW_PAGE_SIZE,visible=filtered.slice(first,first+ABSENCE_REVIEW_PAGE_SIZE);
+ const count=$('#absenceReviewResultCount');if(count)count.textContent=filtered.length+' من '+allAbsences.length+' غياب';
+ const items=$('#absenceReviewItems');
+ if(items){
+  if(!filtered.length)items.innerHTML='<p class="empty">لا توجد غيابات تطابق معايير البحث الحالية.</p>';
+  else items.innerHTML=visible.map(record=>{
+   const attendanceId=String(record.id||''),linked=record.student?student(record.student):null;
+   const studentName=linked?((String(linked.last||'')+' '+String(linked.first||'')).trim()||linked.name||linked.fullName||'—'):String(record.studentName||'تلميذ غير مرتبط بملف مؤكد');
+   const group=linked?attendanceGroupLabel(linked):String(record.class||record.studentClass||record.sectionLabel||'قسم غير محدد');
+   const review=absenceReviewForAttendance(reviews,attendanceId),state=absenceReviewState(review);
+   const reason=String(record.justified||'غير مبرر').trim()||'غير مبرر';
+   const duration=record.hours!==undefined&&record.hours!==null&&record.hours!==''?String(record.hours)+' ساعة':(record.fullDay?'اليوم كاملاً':'المدة غير مسجلة');
+   const sameAttendance=attendanceId?db.attendance.filter(item=>String(item&&item.id||'')===attendanceId).length:0;
+   const sameReviews=attendanceId?reviews.filter(item=>String(item&&item.attendanceId||'')===attendanceId).length:0;
+   const trackable=!!attendanceId&&sameAttendance===1&&sameReviews<=1;
+   const stateOptions=ABSENCE_REVIEW_STATES.map(value=>'<option value="'+esc(value)+'"'+(value===state?' selected':'')+'>'+esc(value)+'</option>').join('');
+   const method=String(review&&review.notificationMethod||'');
+   const methodOptions=['<option value="">اختر طريقة الإشعار</option>'].concat(ABSENCE_REVIEW_NOTIFICATION_METHODS.map(value=>'<option value="'+esc(value)+'"'+(value===method?' selected':'')+'>'+esc(value)+'</option>')).join('');
+   const history=Array.isArray(review&&review.history)?review.history:[];
+   const historyMarkup=history.length?'<details class="absence-review-history"><summary>سجل انتقالات المعالجة ('+history.length+')</summary><ol>'+history.slice().reverse().map(entry=>'<li><b>'+esc(entry.to||'تحديث')+'</b> — '+esc(entry.date||'')+(entry.note?' · '+esc(entry.note):'')+(entry.owner?' · '+esc(entry.owner):'')+'</li>').join('')+'</ol></details>':'';
+   const warning=!attendanceId?'لا يمكن ربط المعالجة: هذا السجل لا يحمل معرّفاً ثابتاً.':sameAttendance!==1?'تكرر معرّف سجل الغياب؛ أوقفنا الحفظ لحماية السجلات.':sameReviews>1?'توجد أكثر من متابعة مرتبطة بهذا الغياب؛ راجع البيانات قبل التعديل.':'';
+   const disabled=licenseReadOnly||!trackable?' disabled':'';
+   const readOnlyNote=licenseReadOnly?'<p class="muted">الترخيص في وضع القراءة فقط؛ يمكنك الاطلاع دون حفظ تغييرات.</p>':'';
+   return '<article class="absence-review-card" data-absence-review-card data-attendance-id="'+esc(attendanceId)+'">'+
+    '<div class="absence-review-card-head"><div><strong>'+esc(studentName)+'</strong><div class="absence-review-meta"><span>'+esc(group)+'</span><span>'+esc(record.date||'تاريخ غير محدد')+'</span><span>'+esc(record.period||'الفترة غير محددة')+'</span><span>'+esc(duration)+'</span><span>التبرير: '+esc(reason)+'</span></div></div><span class="pill">'+esc(state)+'</span></div>'+
+    '<div class="absence-review-controls">'+
+     '<div><label>مرحلة المعالجة</label><select data-absence-review-state'+disabled+'>'+stateOptions+'</select></div>'+
+     '<div><label>تاريخ إشعار الولي</label><input type="date" data-absence-review-notification-date value="'+esc(review&&review.notificationDate||'')+'"'+disabled+'></div>'+
+     '<div><label>طريقة إشعار الولي</label><select data-absence-review-notification-method'+disabled+'>'+methodOptions+'</select></div>'+
+     '<label class="absence-review-confirm"><input type="checkbox" data-absence-review-confirm'+(state==='تم إشعار الولي'?' checked':'')+disabled+'> أؤكد أن إشعار الولي تم فعلياً</label>'+
+     '<div class="review-note"><label>ملاحظة المعالجة / سبب الإجراء</label><textarea rows="2" maxlength="500" data-absence-review-note'+disabled+' placeholder="دوّن ما تم التحقق منه أو نتيجة المعالجة">'+esc(review&&review.note||'')+'</textarea></div>'+
+    '</div>'+
+    '<div class="absence-review-actions"><button type="button" class="btn small primary" data-absence-review-save data-attendance-id="'+esc(attendanceId)+'"'+disabled+'>حفظ المتابعة</button><button type="button" class="btn small" data-absence-review-open data-attendance-id="'+esc(attendanceId)+'">فتح سجل الغياب</button></div>'+
+    (warning?'<p class="muted">'+esc(warning)+'</p>':'')+readOnlyNote+historyMarkup+
+   '</article>';
+  }).join('');
+ }
+ const message=$('#absenceReviewMessage');if(message)message.textContent=absenceReviewNotice;
+ const pagination=$('#absenceReviewPagination');
+ if(pagination){
+  pagination.innerHTML=filtered.length>ABSENCE_REVIEW_PAGE_SIZE?
+   '<button type="button" class="btn small" data-absence-review-page="prev"'+(absenceReviewPage===0?' disabled':'')+'>السابق</button><span class="muted">صفحة '+(absenceReviewPage+1)+' من '+pages+' · عرض '+(first+1)+'–'+Math.min(first+visible.length,filtered.length)+' من '+filtered.length+'</span><button type="button" class="btn small" data-absence-review-page="next"'+(absenceReviewPage>=pages-1?' disabled':'')+'>التالي</button>':
+   (filtered.length?'<span class="muted">عرض '+filtered.length+' سجل</span>':'');
+ }
+ if($('#absenceReviewSearch')&&document.activeElement!==$('#absenceReviewSearch'))$('#absenceReviewSearch').value=absenceReviewFilters.query;
+ if($('#absenceReviewStateFilter'))$('#absenceReviewStateFilter').value=absenceReviewFilters.state;
+ if($('#absenceReviewJustificationFilter'))$('#absenceReviewJustificationFilter').value=absenceReviewFilters.justification;
+ if($('#absenceReviewFrom'))$('#absenceReviewFrom').value=absenceReviewFilters.from;
+ if($('#absenceReviewTo'))$('#absenceReviewTo').value=absenceReviewFilters.to;
+ return visible;
+}
+function commitAbsenceReviewCard(card){
+ if(licenseReadOnly){absenceReviewNotice='وضع القراءة فقط: لم يتم حفظ أي تغيير.';renderAbsenceReviewCenter();return false;}
+ const attendanceId=String(card&&card.dataset&&card.dataset.attendanceId||'');
+ const matches=db.attendance.filter(item=>String(item&&item.id||'')===attendanceId);
+ if(!attendanceId||matches.length!==1){absenceReviewNotice='تعذر ربط المتابعة بسجل غياب واحد ذي معرّف ثابت؛ لم تتغير البيانات.';renderAbsenceReviewCenter();return false;}
+ const reviews=Array.isArray(db.absenceReviews)?db.absenceReviews:[];
+ const reviewMatches=reviews.filter(item=>String(item&&item.attendanceId||'')===attendanceId);
+ if(reviewMatches.length>1){absenceReviewNotice='توجد متابعات مكررة لهذا السجل؛ أوقفنا الحفظ حتى لا نطمس تاريخاً سابقاً.';renderAbsenceReviewCenter();return false;}
+ const current=reviewMatches[0]||null,field=selector=>card.querySelector(selector);
+ const result=buildAbsenceReviewTransition(current,matches[0],{
+  state:field('[data-absence-review-state]')?.value||'',
+  note:field('[data-absence-review-note]')?.value||'',
+  notificationDate:field('[data-absence-review-notification-date]')?.value||'',
+  notificationMethod:field('[data-absence-review-notification-method]')?.value||'',
+  confirmed:!!field('[data-absence-review-confirm]')?.checked
+ },dateISO(),new Date().toISOString(),db.settings.supervisorName||db.settings.supervisor||'المشرف',()=>crypto.randomUUID());
+ if(!result.ok){absenceReviewNotice=result.message||'تعذر تحديث المتابعة.';renderAbsenceReviewCenter();return false;}
+ if(!result.changed){absenceReviewNotice=result.message;renderAbsenceReviewCenter();return true;}
+ const next=reviews.slice();
+ if(current){const index=next.findIndex(item=>String(item.id)===String(current.id));if(index<0){absenceReviewNotice='تعذر تحديد سجل المتابعة الحالي؛ لم تتغير البيانات.';return false;}next[index]=result.value;}
+ else next.push(result.value);
+ db.absenceReviews=next;
+ if(!save()){
+  db.absenceReviews=reviews;
+  absenceReviewNotice='لم يؤكد التخزين حفظ المتابعة؛ بقي سجل الغياب الأصلي وسجل المتابعة السابق كما هما.';
+  renderAbsenceReviewCenter();return false;
+ }
+ absenceReviewNotice=result.message||'تم الحفظ بنجاح.';
+ renderAbsenceReviewCenter();return true;
+}
+const absenceReviewCenterRoot=$('#absenceReviewCenter');
+absenceReviewCenterRoot?.addEventListener('click',event=>{
+ const target=event.target&&event.target.closest?event.target:null;if(!target)return;
+ if(target.closest('[data-absence-review-apply]')){
+  const from=$('#absenceReviewFrom')?.value||'',to=$('#absenceReviewTo')?.value||'';
+  if(from&&to&&from>to){absenceReviewNotice='تاريخ البداية يجب أن يسبق تاريخ النهاية.';renderAbsenceReviewCenter();return;}
+  absenceReviewFilters={query:$('#absenceReviewSearch')?.value||'',state:$('#absenceReviewStateFilter')?.value||'all',justification:$('#absenceReviewJustificationFilter')?.value||'all',from,to};
+  absenceReviewPage=0;absenceReviewNotice='';renderAbsenceReviewCenter();return;
+ }
+ if(target.closest('[data-absence-review-reset]')){absenceReviewFilters={query:'',state:'all',justification:'all',from:'',to:''};absenceReviewPage=0;absenceReviewNotice='';renderAbsenceReviewCenter();return;}
+ const page=target.closest('[data-absence-review-page]');
+ if(page){absenceReviewPage=Math.max(0,absenceReviewPage+(page.dataset.absenceReviewPage==='next'?1:-1));renderAbsenceReviewCenter();return;}
+ const saveButton=target.closest('[data-absence-review-save]');
+ if(saveButton){const card=saveButton.closest('[data-absence-review-card]');if(card)commitAbsenceReviewCard(card);return;}
+ const openButton=target.closest('[data-absence-review-open]');
+ if(openButton){const id=String(openButton.dataset.attendanceId||'');if(id&&typeof window.openYesterdayAbsenceForProcessing==='function')window.openYesterdayAbsenceForProcessing(id);return;}
+});
+absenceReviewCenterRoot?.addEventListener('keydown',event=>{
+ if(event.key==='Enter'&&event.target&&event.target.id==='absenceReviewSearch'){event.preventDefault();absenceReviewCenterRoot.querySelector('[data-absence-review-apply]')?.click();}
+});
+
 function renderYesterdayAbsenceQueue(today){
  const box=$('#yesterdayAbsenceQueue');if(!box)return [];
  const result=getYesterdayAbsenceRecords(db.attendance,today),date=$('#yesterdayAbsenceDate'),count=$('#yesterdayAbsenceCount');
@@ -3851,6 +4105,7 @@ if(activePage==='home'){
 if(activePage==='home')renderAbsenceStageDashboard();
 if(activePage==='students')renderStudentDirectory();
 refreshActiveStudentSelectors(activePage);
+if(activePage==='attendance'&&activeFollowupView==='attendance')renderAbsenceReviewCenter();
 if(activePage==='attendance'&&activeFollowupView==='attendance'){
  const rows=orderedRecords('attendance','date-desc');attendanceLogPage=Math.max(0,Math.min(attendanceLogPage,Math.max(0,Math.ceil(rows.length/ATTENDANCE_LOG_PAGE_SIZE)-1)));
  const visible=rows.slice(attendanceLogPage*ATTENDANCE_LOG_PAGE_SIZE,(attendanceLogPage+1)*ATTENDANCE_LOG_PAGE_SIZE);
@@ -6006,7 +6261,7 @@ function inspectBackupIdentityIntegrity(data){
  });
  if(missingStudentIds)blockers.push('يوجد '+missingStudentIds+' ملف تلميذ دون معرّف ثابت.');
  if(duplicateStudentIds.length)blockers.push('توجد معرّفات تلاميذ مكررة ('+duplicateStudentIds.length+').');
- for(const collection of ['attendance','documents','violations','agenda','followups','supervisionLogs','guardianReceptions']){
+ for(const collection of ['attendance','documents','violations','agenda','followups','supervisionLogs','guardianReceptions','absenceReviews']){
   const seen=new Set(),items=Array.isArray(data&&data[collection])?data[collection]:[];
   items.forEach(record=>{
    const id=String(record&&record.id!==undefined&&record.id!==null?record.id:'').trim();
@@ -6019,7 +6274,7 @@ function inspectBackupIdentityIntegrity(data){
   const collections=[...new Set(duplicateRecordIds.map(item=>item.collection))].join('، ');
   blockers.push('توجد معرّفات سجلات مكررة في: '+collections+'.');
  }
- for(const collection of ['attendance','documents','violations','followups','guardianReceptions']){
+ for(const collection of ['attendance','documents','violations','followups','guardianReceptions','absenceReviews']){
   const items=Array.isArray(data&&data[collection])?data[collection]:[];
   items.forEach(record=>{
    const raw=record&&record.student!==undefined&&record.student!==null?record.student:'';
@@ -6204,7 +6459,7 @@ function restorePendingBackup(){
  try{
   const importedAudit=Array.isArray(pendingBackupData.auditLog)?pendingBackupData.auditLog:[];
   const retainedAudit=Array.isArray(oldDb.auditLog)&&oldDb.auditLog.length?oldDb.auditLog:importedAudit;
-  db={...pendingBackupData,agenda:Array.isArray(pendingBackupData.agenda)?pendingBackupData.agenda:(Array.isArray(oldDb.agenda)?oldDb.agenda.slice():[]),followups:Array.isArray(pendingBackupData.followups)?pendingBackupData.followups:(Array.isArray(oldDb.followups)?oldDb.followups.slice():[]),guardianReceptions:Array.isArray(pendingBackupData.guardianReceptions)?pendingBackupData.guardianReceptions:(Array.isArray(oldDb.guardianReceptions)?oldDb.guardianReceptions.slice():[]),auditLog:retainedAudit.slice(-AUDIT_LOG_LIMIT)};
+  db={...pendingBackupData,agenda:Array.isArray(pendingBackupData.agenda)?pendingBackupData.agenda:(Array.isArray(oldDb.agenda)?oldDb.agenda.slice():[]),followups:Array.isArray(pendingBackupData.followups)?pendingBackupData.followups:(Array.isArray(oldDb.followups)?oldDb.followups.slice():[]),guardianReceptions:Array.isArray(pendingBackupData.guardianReceptions)?pendingBackupData.guardianReceptions:(Array.isArray(oldDb.guardianReceptions)?oldDb.guardianReceptions.slice():[]),absenceReviews:Array.isArray(pendingBackupData.absenceReviews)?pendingBackupData.absenceReviews:(Array.isArray(oldDb.absenceReviews)?oldDb.absenceReviews.slice():[]),auditLog:retainedAudit.slice(-AUDIT_LOG_LIMIT)};
   if(!save({restore:true})){
    db=oldDb;resetRestoreState();refreshUndoPanel();render();
    alert('تعذر حفظ النسخة المستوردة؛ بقيت البيانات السابقة كما هي، وتم الإبقاء على نقطة الاسترجاع المشفّرة تحسباً لأي تعثر في التخزين. لا تحذف التطبيق.');return;
