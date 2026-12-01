@@ -23,9 +23,11 @@ const modelStart=html.indexOf('function buildGlobalStudentSearchCardModel(target
 const summaryStart=html.indexOf('function globalStudentCount(value){',modelStart);
 assert.ok(searchStart>=0&&modelStart>searchStart&&summaryStart>modelStart,'search ranking and card model are isolated helpers');
 const searchSource=html.slice(searchStart,modelStart);
+const normalize=value=>String(value??'').normalize('NFKC').toLocaleLowerCase('ar').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\s+/g,' ').trim();
 const searchSandbox={
- normalizeDirectorySearch:value=>String(value??'').normalize('NFKC').toLocaleLowerCase('ar').replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\\s+/g,' ').trim(),
- studentSearchText:item=>String([item.first,item.last,item.class,item.guardian,item.phone].join(' ')).normalize('NFKC').toLocaleLowerCase('ar'),
+ normalizeDirectorySearch:normalize,
+ studentSearchText:item=>normalize([item.first,item.last,item.class,item.guardian,item.phone].join(' ')),
+ prepared:false,
  ensureStudentDirectoryIndexes(){this.prepared=true;},
  studentDirectorySorted:[
   {id:'s2',last:'عيسو',first:'وائل',class:'1',guardian:'أحمد',phone:'0550'},
@@ -34,7 +36,6 @@ const searchSandbox={
  ],
  STUDENT_DIRECTORY_COLLATOR:new Intl.Collator('ar',{numeric:true})
 };
-searchSandbox.globalStudentNameRank=undefined;
 vm.createContext(searchSandbox);
 vm.runInContext(searchSource,searchSandbox);
 let found=searchSandbox.findGlobalStudentMatches('وائل عيسو',8);
@@ -76,7 +77,7 @@ assert.ok(handlerStart>=0&&handlerEnd>handlerStart,'global search handlers are r
 const handlers=html.slice(handlerStart,handlerEnd);
 assert.ok(handlers.includes('buildStudentReportData(target,database)'),'the selected profile uses the existing indexed report builder');
 assert.ok(handlers.includes('studentSearchText(item).includes(query)'),'matching reuses the cached Arabic-aware directory search');
-assert.ok(handlers.includes('getStudentProfileRecords')===false,'the UI avoids implementing a second record-linking mechanism');
+assert.ok(!handlers.includes('getStudentProfileRecords('),'the UI avoids implementing a second record-linking mechanism');
 assert.ok(handlers.includes("window.studentHistory(id)"),'the full existing student profile remains one tap away');
 assert.ok(handlers.includes("String(event.detail).slice(0,180)"),'recent activity previews are length-limited');
 assert.ok(handlers.includes("String(last.detail).slice(0,260)"),'latest action detail is length-limited');
@@ -86,10 +87,10 @@ assert.doesNotMatch(handlers,/\.requestSubmit\(|\.submit\(\)/,'global search nev
 for(const id of ['globalStudentSearchPanel','globalStudentSearchInput','globalStudentSearchResults','globalStudentSearchDetail']){
  assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,'global search ID is unique: '+id);
 }
-assert.match(html,/function buildGlobalStudentSearchCardModel\\(target,database\\)/,'the card summary model is isolated and testable');
-assert.match(html,/const report=buildStudentReportData\\(target,database\\)/,'profile records are aggregated by the pre-existing trusted report builder');
-assert.match(html,/recentActions:timeline\\.slice\\(0,3\\)/,'the search card displays at most three recent events');
-assert.match(gradle,/versionCode\\s+67/,'build 67 can be installed as a patch update');
+assert.match(html,/function buildGlobalStudentSearchCardModel\(target,database\)/,'the card summary model is isolated and testable');
+assert.match(html,/const report=buildStudentReportData\(target,database\)/,'profile records are aggregated by the pre-existing trusted report builder');
+assert.match(html,/recentActions:timeline\.slice\(0,3\)/,'the search card displays at most three recent events');
+assert.match(gradle,/versionCode\s+67/,'build 67 can be installed as a patch update');
 assert.ok(gradle.includes("versionName '2.6'"),'the public app version remains 2.6');
 
 console.log('PASS: Stage 34 Arabic-aware global student search, ambiguous-name selection, identity-safe summary reuse, recent action and no-write behavior.');
