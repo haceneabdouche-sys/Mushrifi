@@ -273,6 +273,8 @@ jobs:
           grep -q 'function profileRecordBelongsToStudent' android/app/src/main/assets/index.html
           grep -q 'const attendanceList=(items,isLate=false)=>' android/app/src/main/assets/index.html
           grep -q 'window.openStudentProfileAttendanceEdit' android/app/src/main/assets/index.html
+      - name: Run debug package isolation regression test
+        run: node tests/debug-package-isolation.test.cjs
       - name: Build debug APK
         run: gradle --no-daemon -p android assembleDebug
       - name: Upload APK
