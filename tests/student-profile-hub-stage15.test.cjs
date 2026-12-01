@@ -20,6 +20,8 @@ for(const id of [
 assert.ok(profile.includes('مركز ملف التلميذ'),'profile opens with a unified student identity heading');
 assert.ok(profile.includes('student-profile-identity-grid'),'identity details are grouped into a compact information card');
 assert.ok(profile.includes('student-profile-kpis'),'absence, lateness, violations, documents and pending follow-ups have a summary view');
+assert.ok(profile.includes('مدد غير مسجلة: ${unknownLatenessMinutes}</small></div><div class="stat"><small>إجمالي الإشعارات والوثائق</small>'),
+ 'student profile KPI cards remain sibling grid items without nesting the following cards');
 assert.ok(profile.includes('absHours.toLocaleString')&&profile.includes('lateMinutes.toLocaleString'),
  'known duration totals are labelled in hours and minutes without deriving unknown values');
 
