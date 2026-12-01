@@ -4208,13 +4208,14 @@ function buildHomeOverviewSnapshot(today){
   return {date:item.date,t:String(displayName),desc:item.desc,sequence:item.sequence};
  });
  const monthly=buildSmartDashboardSnapshot(db.attendance,db.violations,today,id=>student(id));
- const patterns=buildAttendancePatternInsights(db.attendance,today,id=>student(id));
- return {date:today,absCount,lateCount,todayAbs,todayLate,todayViol,summonsCount,absenceNoticesCount,todaySummons,recent:recentItems,monthly,patterns};
+ return {date:today,absCount,lateCount,todayAbs,todayLate,todayViol,summonsCount,absenceNoticesCount,todaySummons,recent:recentItems,monthly};
 }
 function getHomeOverviewSnapshot(today){
  const c=homeOverviewCache;
  if(c&&c.date===today&&c.students===db.students&&c.attendance===db.attendance&&c.documents===db.documents&&c.violations===db.violations&&c.studentCount===db.students.length&&c.attendanceCount===db.attendance.length&&c.documentsCount===db.documents.length&&c.violationsCount===db.violations.length)return c.snapshot;
  const snapshot=buildHomeOverviewSnapshot(today);
+ // Keep expensive pattern analysis in the same identity-aware cache, outside the pure overview aggregator.
+ snapshot.patterns=buildAttendancePatternInsights(db.attendance,today,id=>student(id));
  homeOverviewCache={date:today,students:db.students,attendance:db.attendance,documents:db.documents,violations:db.violations,studentCount:db.students.length,attendanceCount:db.attendance.length,documentsCount:db.documents.length,violationsCount:db.violations.length,snapshot};
  return snapshot;
 }
