@@ -34,4 +34,20 @@ assert.match(restore, /database\.endTransaction\(\)/,
 assert.doesNotMatch(restore, /delete\("recovery_snapshot"/,
   'restore does not erase the encrypted recovery point');
 
+const archiveStart = activity.indexOf('private static class ProtectedBackupStore');
+const archiveEnd = activity.indexOf('private LocalDb localDb;', archiveStart);
+assert.ok(archiveStart >= 0 && archiveEnd > archiveStart, 'protected snapshots use a separate native store');
+const archive = activity.slice(archiveStart, archiveEnd);
+assert.match(archive, /mushrifi_backup_archive\.db/, 'the protected archive is physically separate from the main database');
+assert.match(archive, /KEEP_COUNT = 7/, 'the archive retains a maximum of seven snapshots');
+assert.match(archive, /encryptData\(json\)/, 'snapshot payloads are encrypted at rest with the Android Keystore data key');
+assert.match(archive, /decryptData\(/, 'snapshot reads require authenticated decryption');
+assert.match(archive, /BackupIntegrity\.sha256Hex\(json\)/, 'each snapshot has a SHA-256 digest');
+assert.match(archive, /if \(!json\.equals\(verified\)/, 'writes are read back and verified before commit');
+assert.match(archive, /DELETE FROM protected_snapshots WHERE id NOT IN[\s\S]*?KEEP_COUNT/, 'old snapshots are pruned only after a new snapshot is verified');
+assert.match(archive, /synchronized String read\(String id\)/, 'a stored snapshot is validated again before it is returned');
+assert.match(activity, /createProtectedBackupSnapshot\(String json, String reason, String id\)/, 'the WebView bridge exposes protected snapshot creation');
+assert.match(activity, /listProtectedBackupSnapshots\(\)/, 'the WebView bridge exposes snapshot metadata');
+assert.match(activity, /readProtectedBackupSnapshot\(String id\)/, 'the WebView bridge exposes verified snapshot read-back');
+
 console.log('PASS: native restore transaction contract, encrypted recovery preservation, read-back verification, and license guard.');

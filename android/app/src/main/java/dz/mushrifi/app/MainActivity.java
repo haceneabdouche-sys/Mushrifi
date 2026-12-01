@@ -84,6 +84,7 @@ public class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         localDb = new LocalDb(this);
+        protectedBackupStore = new ProtectedBackupStore(this);
         securityPrefs = getSharedPreferences("mushrifi_security", MODE_PRIVATE);
         createNotificationChannel();
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIFICATION_PERMISSION);
@@ -692,7 +693,193 @@ public class MainActivity extends Activity {
             return report.toString();
         }
     }
+    /**
+     * A separate SQLite file for encrypted rolling recovery copies. Keeping this
+     * archive outside mushrifi_local.db allows recovery even if the primary DB
+     * file becomes damaged. Payloads are encrypted with the existing Android
+     * Keystore key and authenticated by AES-GCM before they are listed or read.
+     */
+    private static class ProtectedBackupStore extends SQLiteOpenHelper {
+        private static final int KEEP_COUNT = 7;
+        ProtectedBackupStore(Context context) {
+            super(context, "mushrifi_backup_archive.db", null, 1);
+        }
+        @Override public void onCreate(SQLiteDatabase db) { ensureTable(db); }
+        @Override public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) { ensureTable(db); }
+        private void ensureTable(SQLiteDatabase db) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS protected_snapshots ("
+                + "id TEXT PRIMARY KEY NOT NULL, created_at INTEGER NOT NULL, reason TEXT NOT NULL, "
+                + "payload TEXT NOT NULL, payload_sha256 TEXT NOT NULL, payload_bytes INTEGER NOT NULL)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS idx_protected_snapshots_created "
+                + "ON protected_snapshots(created_at DESC)");
+        }
+        private void validatePayload(String json) throws Exception {
+            if (json == null || json.trim().isEmpty()) throw new IOException("بيانات نقطة الحماية فارغة.");
+            org.json.JSONObject data = new org.json.JSONObject(json);
+            for (String key : new String[]{"students", "attendance", "documents", "violations"}) {
+                if (!(data.opt(key) instanceof org.json.JSONArray)) throw new IOException("قائمة الحماية الأساسية غير صالحة: " + key);
+            }
+            if (!(data.opt("settings") instanceof org.json.JSONObject)) throw new IOException("إعدادات نقطة الحماية غير صالحة.");
+            String[] arrays = new String[]{"students", "attendance", "documents", "violations",
+                "agenda", "followups", "supervisionLogs", "guardianReceptions", "absenceReviews", "auditLog"};
+            for (String key : arrays) {
+                if (data.has(key) && !(data.opt(key) instanceof org.json.JSONArray)) {
+                    throw new IOException("قائمة نقطة الحماية غير صالحة: " + key);
+                }
+                org.json.JSONArray rows = data.optJSONArray(key);
+                if (rows == null) continue;
+                for (int i = 0; i < rows.length(); i++) {
+                    if (!(rows.opt(i) instanceof org.json.JSONObject)) {
+                        throw new IOException("يوجد عنصر غير صالح داخل قائمة الحماية: " + key);
+                    }
+                }
+            }
+        }
+        private boolean validId(String id) {
+            return id != null && id.matches("[A-Za-z0-9_-]{1,120}");
+        }
+        synchronized String create(String json, String reason, String id) {
+            org.json.JSONObject result = new org.json.JSONObject();
+            SQLiteDatabase database = null;
+            boolean transactionStarted = false;
+            boolean saved = false;
+            try {
+                if (!validId(id)) throw new IOException("معرّف نقطة الحماية غير صالح.");
+                validatePayload(json);
+                String checksum = BackupIntegrity.sha256Hex(json);
+                String encrypted = encryptData(json);
+                int byteLength = json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length;
+                database = getWritableDatabase();
+                ensureTable(database);
+                database.beginTransaction();
+                transactionStarted = true;
+
+                boolean exists = false;
+                try (Cursor cursor = database.rawQuery(
+                    "SELECT payload, payload_sha256 FROM protected_snapshots WHERE id=?",
+                    new String[]{id})) {
+                    if (cursor.moveToFirst()) {
+                        exists = true;
+                        String oldPayload = decryptData(cursor.getString(0));
+                        String oldChecksum = cursor.getString(1);
+                        if (!json.equals(oldPayload) || !checksum.equals(oldChecksum)
+                            || !checksum.equals(BackupIntegrity.sha256Hex(oldPayload))) {
+                            throw new IOException("توجد نقطة حماية سابقة بالمعرّف نفسه لكن محتواها لا يطابق؛ لم تُستبدل.");
+                        }
+                    }
+                }
+
+                if (!exists) {
+                    android.content.ContentValues values = new android.content.ContentValues();
+                    values.put("id", id);
+                    values.put("created_at", System.currentTimeMillis());
+                    values.put("reason", String.valueOf(reason == null ? "نسخة حماية" : reason).trim().substring(
+                        0, Math.min(100, String.valueOf(reason == null ? "نسخة حماية" : reason).trim().length())));
+                    values.put("payload", encrypted);
+                    values.put("payload_sha256", checksum);
+                    values.put("payload_bytes", byteLength);
+                    long row = database.insert("protected_snapshots", null, values);
+                    if (row == -1) throw new IOException("لم تقبل قاعدة أرشيف الحماية النسخة الجديدة.");
+
+                    String verified = null, verifiedChecksum = null;
+                    try (Cursor cursor = database.rawQuery(
+                        "SELECT payload, payload_sha256 FROM protected_snapshots WHERE id=?",
+                        new String[]{id})) {
+                        if (cursor.moveToFirst()) {
+                            verified = decryptData(cursor.getString(0));
+                            verifiedChecksum = cursor.getString(1);
+                        }
+                    }
+                    if (!json.equals(verified) || !checksum.equals(verifiedChecksum)
+                        || !checksum.equals(BackupIntegrity.sha256Hex(verified))) {
+                        throw new IOException("فشل التحقق من فك التشفير وبصمة نقطة الحماية بعد الحفظ.");
+                    }
+                    database.execSQL("DELETE FROM protected_snapshots WHERE id NOT IN "
+                        + "(SELECT id FROM protected_snapshots ORDER BY created_at DESC, id DESC LIMIT " + KEEP_COUNT + ")");
+                }
+
+                int count = 0;
+                try (Cursor cursor = database.rawQuery("SELECT COUNT(*) FROM protected_snapshots", null)) {
+                    if (cursor.moveToFirst()) count = cursor.getInt(0);
+                }
+                database.setTransactionSuccessful();
+                saved = true;
+                result.put("ok", true).put("created", !exists).put("alreadyExists", exists)
+                    .put("id", id).put("count", count).put("payloadBytes", byteLength);
+            } catch (Exception error) {
+                android.util.Log.e("MushrifiBackup", "Protected backup snapshot write failed; previous snapshots were retained", error);
+                try { result.put("ok", false).put("created", false)
+                    .put("error", error.getMessage() == null ? "تعذر حفظ نقطة الحماية والتحقق منها." : error.getMessage()); }
+                catch (org.json.JSONException ignored) {}
+            } finally {
+                if (transactionStarted && database != null) {
+                    try { database.endTransaction(); }
+                    catch (Exception error) {
+                        saved = false;
+                        android.util.Log.e("MushrifiBackup", "Protected backup snapshot transaction close failed", error);
+                    }
+                }
+            }
+            if (!saved && result.optBoolean("ok", false)) {
+                try { result.put("ok", false).put("error", "تعذر تأكيد إتمام معاملة نقطة الحماية."); }
+                catch (org.json.JSONException ignored) {}
+            }
+            return result.toString();
+        }
+        synchronized String list() {
+            org.json.JSONArray snapshots = new org.json.JSONArray();
+            try {
+                SQLiteDatabase database = getReadableDatabase();
+                if (!hasTable(database)) return snapshots.toString();
+                try (Cursor cursor = database.rawQuery(
+                    "SELECT id, created_at, reason, payload_bytes FROM protected_snapshots "
+                        + "ORDER BY created_at DESC, id DESC LIMIT " + KEEP_COUNT, null)) {
+                    while (cursor.moveToNext()) {
+                        org.json.JSONObject item = new org.json.JSONObject();
+                        item.put("id", cursor.getString(0));
+                        item.put("createdAt", cursor.getLong(1));
+                        item.put("reason", cursor.getString(2));
+                        item.put("payloadBytes", cursor.getLong(3));
+                        snapshots.put(item);
+                    }
+                }
+            } catch (Exception error) {
+                android.util.Log.e("MushrifiBackup", "Protected backup snapshot list failed", error);
+            }
+            return snapshots.toString();
+        }
+        private boolean hasTable(SQLiteDatabase database) {
+            try (Cursor cursor = database.rawQuery(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='protected_snapshots'", null)) {
+                return cursor.moveToFirst();
+            }
+        }
+        synchronized String read(String id) {
+            if (!validId(id)) return null;
+            try {
+                SQLiteDatabase database = getReadableDatabase();
+                if (!hasTable(database)) return null;
+                try (Cursor cursor = database.rawQuery(
+                    "SELECT payload, payload_sha256 FROM protected_snapshots WHERE id=?",
+                    new String[]{id})) {
+                    if (!cursor.moveToFirst()) return null;
+                    String json = decryptData(cursor.getString(0));
+                    String checksum = cursor.getString(1);
+                    validatePayload(json);
+                    if (checksum == null || !checksum.equals(BackupIntegrity.sha256Hex(json))) {
+                        throw new IOException("فشل التحقق من بصمة نقطة الحماية؛ لم تُعرض للاستعادة.");
+                    }
+                    return json;
+                }
+            } catch (Exception error) {
+                android.util.Log.e("MushrifiBackup", "Protected backup snapshot read or integrity check failed", error);
+                return null;
+            }
+        }
+    }
+
     private LocalDb localDb;
+    private ProtectedBackupStore protectedBackupStore;
     private android.content.SharedPreferences securityPrefs;
     private static String derive(String password, byte[] salt) throws Exception { PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, 150000, 256); try { return Base64.encodeToString(SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded(), Base64.NO_WRAP); } finally { spec.clearPassword(); } }
     public class AndroidBridge {
@@ -748,6 +935,15 @@ public class MainActivity extends Activity {
             String script = "window.onMushrifiLicenseResult && window.onMushrifiLicenseResult("
                 + org.json.JSONObject.quote(callbackId) + "," + result.toString() + ");";
             runOnUiThread(() -> { if (web != null) web.evaluateJavascript(script, null); });
+        }
+        @JavascriptInterface public String createProtectedBackupSnapshot(String json, String reason, String id) {
+            return protectedBackupStore.create(json, reason, id);
+        }
+        @JavascriptInterface public String listProtectedBackupSnapshots() {
+            return protectedBackupStore.list();
+        }
+        @JavascriptInterface public String readProtectedBackupSnapshot(String id) {
+            return protectedBackupStore.read(id);
         }
         @JavascriptInterface public String sha256Utf8(String value) {
             try { return BackupIntegrity.sha256Hex(value); }
