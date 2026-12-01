@@ -62,7 +62,8 @@ assert.deepEqual(JSON.parse(JSON.stringify(invalid)),{items:[],studentCount:0,wi
 assert.ok(html.includes('id="attendancePatternDetails"'),'the new insights panel is present');
 assert.ok(html.includes('id="attendancePatternCount"')&&html.includes('id="attendancePatternList"'),'count and actionable list are present');
 assert.ok(html.includes('renderAttendancePatternInsights(patternSnapshot||buildAttendancePatternInsights(db.attendance,today,id=>student(id)))'),'the UI displays the local analyzer');
-assert.ok(html.includes('renderSmartDashboard(overview.date,overview.monthly,overview.patterns);'),'the analyzer is part of the cached home snapshot');
+assert.ok(html.includes('renderSmartDashboard(overview.date,overview.monthly);'),'the existing monthly dashboard call remains compatible');
+assert.ok(html.includes('renderAttendancePatternInsights(overview.patterns);'),'the cached pattern snapshot is rendered separately');
 assert.ok(html.includes('ليست أحكامًا على التلميذ'),'the UI labels results as review-only');
 assert.match(gradle,/versionCode\s+76/,'APK version code increases to 76');
 assert.ok(gradle.includes("versionName '2.6'"),'public version remains 2.6');

@@ -4024,7 +4024,7 @@ function renderSmartDashboard(today,snapshot,patternSnapshot){
  const list=$('#priorityFollowupList');
  list.innerHTML=s.followups.length?s.followups.slice(0,6).map(x=>{const d=[];if(x.absenceDays>=3)d.push('غياب غير مبرر: '+x.absenceDays+' أيام مختلفة');if(x.latenessDays>=3)d.push('تأخر غير مبرر: '+x.latenessDays+' أيام مختلفة');return '<div class="smart-followup-item"><div><strong>'+esc(name(x.student.id))+'</strong><small>'+esc(attendanceGroupLabel(x.student))+'</small><small>'+esc(d.join(' · '))+'</small></div><button type="button" class="btn small" data-smart-student-id="'+esc(x.student.id)+'">فتح ملف التلميذ</button></div>';}).join(''):'<p class="empty">لا توجد حالات تكرار بلغت حد المراجعة خلال الشهر الجاري.</p>';
  list.querySelectorAll('[data-smart-student-id]').forEach(b=>b.addEventListener('click',()=>window.studentHistory(b.dataset.smartStudentId)));
- renderAttendancePatternInsights(patternSnapshot||buildAttendancePatternInsights(db.attendance,today,id=>student(id)));
+
 }
 function auditActionText(action){return action==='add'?'إضافة':action==='update'?'تعديل':action==='revert'?'استرجاع تعديل':action==='delete'?'حذف':action==='bulk'?'عملية جماعية':'عملية';}
 function auditEntityText(entity){return ({students:'بطاقة تلميذ',attendance:'سجل غياب أو تأخر',documents:'وثيقة أو استدعاء',violations:'مخالفة',settings:'إعدادات التطبيق'})[entity]||'سجل';}
@@ -4236,7 +4236,8 @@ if(activePage==='home'){
  $('#sStudents').textContent=db.students.length;$('#sAbs').textContent=overview.absCount;$('#sLate').textContent=overview.lateCount;$('#sViol').textContent=db.violations.length;$('#sDocs').textContent=db.documents.length;$('#sSummons').textContent=overview.summonsCount;$('#sAbsNotices').textContent=overview.absenceNoticesCount;$('#sRecords').textContent=db.attendance.length+db.documents.length+db.violations.length;
  $('#todayAbs').textContent=overview.todayAbs;$('#todayLate').textContent=overview.todayLate;$('#todayViol').textContent=overview.todayViol;$('#todaySummons').textContent=overview.todaySummons;
  // The immutable-by-commit home snapshot avoids repeated full-history scans while navigating.
- renderSmartDashboard(overview.date,overview.monthly,overview.patterns);
+ renderSmartDashboard(overview.date,overview.monthly);
+ renderAttendancePatternInsights(overview.patterns);
  const leadership=getHomeLeadershipSnapshot(overview.date,Date.now());
  renderHomeLeadershipPulse(leadership.daily,leadership.date,leadership.now);
  renderDailyFollowupDashboard(leadership.date,leadership.now,leadership.daily);
