@@ -977,7 +977,7 @@ header .glint-core{fill:#fff;filter:url(#mushrifi-glint-glow)}
 .absence-review-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .absence-review-meta span{background:#f2f6f8;border-radius:20px;padding:4px 8px;font-size:11px;color:#405563}
 .absence-review-controls{display:grid;grid-template-columns:minmax(150px,1fr) minmax(140px,1fr) minmax(150px,1fr);gap:8px;margin-top:10px;align-items:end}
-.absence-review-controls .review-note{grid-column:1/-1}
+.absence-review-controls .review-note,.absence-review-controls .absence-review-decision-note{grid-column:1/-1}
 .absence-review-confirm{display:flex!important;align-items:center;gap:7px;grid-column:1/-1}
 .absence-review-confirm input{width:auto;margin:0}
 .absence-review-history{margin-top:8px;font-size:12px}
@@ -2236,7 +2236,7 @@ const AUDIT_FIELD_DEFINITIONS={
  agenda:[['title','عنوان الموعد'],['type','نوع الموعد'],['date','التاريخ'],['startTime','وقت البداية'],['endTime','وقت النهاية'],['location','المكان'],['priority','الأولوية'],['status','الحالة'],['reminderEnabled','تنبيه الهاتف'],['reminderLeadMinutes','موعد التذكير'],['repeatFrequency','نمط التكرار'],['repeatInterval','الفاصل بين مرات التكرار'],['repeatUntil','نهاية التكرار'],['repeatCompletedDates','تواريخ إنجاز المرات المتكررة'],['repeatSkippedDates','تواريخ تخطي المرات المتكررة']],
  supervisionLogs:[['type','نوع المهمة'],['date','التاريخ'],['period','الفترة'],['location','المكان'],['section','القسم']],
  guardianReceptions:[['date','تاريخ الاستقبال'],['time','وقت الاستقبال'],['visitorType','صفة الزائر'],['purpose','غرض الزيارة'],['status','حالة الاستقبال'],['nextDate','موعد المتابعة']],
- absenceReviews:[['attendanceId','سجل الغياب المرتبط'],['state','مرحلة المعالجة'],['notificationDate','تاريخ إشعار الولي'],['notificationMethod','طريقة إشعار الولي'],['updatedAt','آخر تحديث']]
+ absenceReviews:[['attendanceId','سجل الغياب المرتبط'],['state','مرحلة المعالجة'],['justificationDecision','قرار التبرير'],['decisionDate','تاريخ قرار التبرير'],['decisionOwner','المكلف بقرار التبرير'],['notificationDate','تاريخ إشعار الولي'],['notificationMethod','طريقة إشعار الولي'],['updatedAt','آخر تحديث']]
 };
 const AUDIT_FIELD_KEY_SETS=Object.create(null);
 Object.keys(AUDIT_FIELD_DEFINITIONS).forEach(entity=>{AUDIT_FIELD_KEY_SETS[entity]=new Set(AUDIT_FIELD_DEFINITIONS[entity].map(field=>field[0]));});
@@ -2250,7 +2250,7 @@ const AUDIT_PRIVATE_FIELDS={
  agenda:{studentId:'ارتباط الموعد بملف التلميذ',notes:'ملاحظات الأجندة',details:'تفاصيل الموعد'},
  supervisionLogs:{notes:'ملاحظة المهمة',actionTaken:'الإجراء المدوّن',createdAt:'تاريخ الإنشاء',updatedAt:'تاريخ التعديل'},
  guardianReceptions:{student:'ارتباط الاستقبال بملف التلميذ',actionTaken:'التوجيه أو الإجراء المدوّن',createdAt:'تاريخ الإنشاء',updatedAt:'تاريخ التعديل'},
- absenceReviews:{note:'ملاحظة معالجة الغياب',history:'سجل انتقالات معالجة الغياب'}
+ absenceReviews:{note:'ملاحظة معالجة الغياب',decisionReason:'سبب قرار التبرير',history:'سجل انتقالات معالجة الغياب'}
 };
 const AUDIT_REVERSIBLE_FIELDS={
  students:['last','first','schoolYear','branch','class','attribute','status'],
@@ -2261,7 +2261,7 @@ const AUDIT_REVERSIBLE_FIELDS={
  agenda:['title','type','date','startTime','endTime','location','priority','status','reminderEnabled','reminderLeadMinutes','repeatFrequency','repeatInterval','repeatUntil','repeatCompletedDates','repeatSkippedDates'],
  supervisionLogs:['type','date','period','location','section'],
  guardianReceptions:['date','time','visitorType','purpose','status','nextDate'],
- absenceReviews:['state','notificationDate','notificationMethod']
+ absenceReviews:['state','justificationDecision','decisionDate','decisionOwner','notificationDate','notificationMethod']
 };
 const AUDIT_ENTITY_LABELS={students:'بطاقة تلميذ',attendance:'سجل غياب أو تأخر',documents:'وثيقة أو استدعاء',violations:'سجل مخالفة',followups:'متابعة تربوية',agenda:'موعد في أجندة المشرف',supervisionLogs:'مهمة إشرافية',guardianReceptions:'استقبال ولي',absenceReviews:'متابعة معالجة الغياب',settings:'إعدادات التطبيق'};
 const AUDIT_SAFE_SETTING_FIELDS={school:'اسم المؤسسة',location:'موقع المؤسسة',summonsReminderTime:'وقت تنبيه الاستدعاءات'};
@@ -3596,6 +3596,7 @@ function getYesterdayAbsenceRecords(records,today){
 }
 
 const ABSENCE_REVIEW_STATES=['بانتظار المعالجة','تم التحقق من التبرير','تم إشعار الولي','تمت المعالجة'];
+const ABSENCE_REVIEW_JUSTIFICATION_DECISIONS=['مبرر','غير مبرر','قيد التبرير'];
 const ABSENCE_REVIEW_NOTIFICATION_METHODS=['اتصال هاتفي','رسالة هاتفية','استدعاء مكتوب','مقابلة مباشرة'];
 function absenceReviewState(review){
  const state=String(review&&review.state||'بانتظار المعالجة');
@@ -3615,7 +3616,7 @@ function buildAbsenceReviewTransition(current,attendanceRecord,input,today,at,ow
  if(String(record.type||'').trim().replace(/\s+/g,'')!=='غياب')return {ok:false,changed:false,message:'المتابعة المستقلة مخصصة لسجلات الغياب فقط.'};
  if(!ABSENCE_REVIEW_STATES.includes(state))return {ok:false,changed:false,message:'اختر مرحلة معالجة صحيحة.'};
  const note=String(value.note||'').trim();
- if(note.length>500)return {ok:false,changed:false,message:'الملاحظة طويلة جداً؛ الحد الأقصى 500 حرف.'};
+ if(note.length>500)return {ok:false,changed:false,message:'ملاحظة المشرف طويلة جداً؛ الحد الأقصى 500 حرف.'};
  const previous=absenceReviewState(current),previousIndex=ABSENCE_REVIEW_STATES.indexOf(previous),nextIndex=ABSENCE_REVIEW_STATES.indexOf(state);
  if(current&&nextIndex<previousIndex&&note.length<6)return {ok:false,changed:false,message:'عند إعادة الحالة إلى مرحلة سابقة، اكتب سبب الرجوع بوضوح (6 أحرف على الأقل).'};
  if(state==='تم إشعار الولي'){
@@ -3625,19 +3626,69 @@ function buildAbsenceReviewTransition(current,attendanceRecord,input,today,at,ow
   if(!ABSENCE_REVIEW_NOTIFICATION_METHODS.includes(method))return {ok:false,changed:false,message:'حدد طريقة إشعار الولي.'};
  }
  if(state==='تمت المعالجة'&&note.length<6)return {ok:false,changed:false,message:'اكتب نتيجة المعالجة قبل إغلاق المتابعة (6 أحرف على الأقل).'};
+
+ const requestedDecision=String(value.justificationDecision||'').trim();
+ const existingDecision=String(current&&current.justificationDecision||'').trim();
+ const decision=requestedDecision||existingDecision;
+ const decisionDate=String(value.decisionDate||(current&&current.decisionDate)||'').trim();
+ const decisionReason=String(value.decisionReason||(current&&current.decisionReason)||'').trim();
+ const decisionAttempted=!!(requestedDecision||existingDecision||decisionDate||decisionReason);
+ const decisionChanged=!!requestedDecision&&(!current||requestedDecision!==existingDecision||decisionDate!==String(current.decisionDate||'')||decisionReason!==String(current.decisionReason||''));
+ const decisionOwner=decisionChanged?String(owner||'المشرف').trim().slice(0,100)||'المشرف':String(current&&current.decisionOwner||owner||'المشرف').trim().slice(0,100)||'المشرف';
+ if(requestedDecision&&!ABSENCE_REVIEW_JUSTIFICATION_DECISIONS.includes(requestedDecision))return {ok:false,changed:false,message:'اختر قرار تبرير صحيحاً.'};
+ if(decisionAttempted){
+  if(!decision||!ABSENCE_REVIEW_JUSTIFICATION_DECISIONS.includes(decision))return {ok:false,changed:false,message:'اختر قرار التبرير أولاً.'};
+  if(typeof isValidISODate!=='function'||!isValidISODate(decisionDate)||decisionDate>now)return {ok:false,changed:false,message:'أدخل تاريخ قرار صحيحاً لا يتجاوز تاريخ اليوم.'};
+  if(record.date&&isValidISODate(record.date)&&decisionDate<record.date)return {ok:false,changed:false,message:'تاريخ قرار التبرير لا يمكن أن يسبق تاريخ الغياب.'};
+  if(decisionReason.length<6)return {ok:false,changed:false,message:'دوّن سبب قبول التبرير أو رفضه (6 أحرف على الأقل).'};
+  if(decisionReason.length>400)return {ok:false,changed:false,message:'سبب القرار طويل جداً؛ الحد الأقصى 400 حرف.'};
+  if(current&&existingDecision&&decision!==existingDecision&&decisionReason===String(current.decisionReason||'').trim())return {ok:false,changed:false,message:'عند تغيير قرار التبرير، اكتب سبباً جديداً يوضح سبب تغيير القرار.'};
+ }
+ if(state==='تم التحقق من التبرير'||state==='تمت المعالجة'){
+  if(!decisionAttempted)return {ok:false,changed:false,message:'لا يمكن اعتماد هذه المرحلة دون حسم قرار التبرير وتوثيق تاريخه وسببه.'};
+  if(decision==='قيد التبرير')return {ok:false,changed:false,message:'لا يمكن اعتماد التحقق أو إغلاق المتابعة بينما التبرير ما زال قيد الدراسة.'};
+ }
+ const nextDecision=decisionAttempted?decision:existingDecision;
+ const nextDecisionDate=decisionAttempted?decisionDate:String(current&&current.decisionDate||'');
+ const nextDecisionReason=decisionAttempted?decisionReason:String(current&&current.decisionReason||'');
+ const nextDecisionOwner=decisionAttempted?decisionOwner:String(current&&current.decisionOwner||'');
  const notificationDate=state==='تم إشعار الولي'?String(value.notificationDate||''):String(current&&current.notificationDate||'');
  const notificationMethod=state==='تم إشعار الولي'?String(value.notificationMethod||''):String(current&&current.notificationMethod||'');
  const studentId=String(record.student||'');
- const unchanged=current&&previous===state&&String(current.note||'')===note&&String(current.notificationDate||'')===notificationDate&&String(current.notificationMethod||'')===notificationMethod&&String(current.student||'')===studentId;
- if(unchanged)return {ok:true,changed:false,message:'مرحلة المتابعة مطابقة لما هو محفوظ؛ لم يحدث تعديل.'};
- if(!current&&state==='بانتظار المعالجة'&&!note&&!notificationDate&&!notificationMethod)return {ok:true,changed:false,message:'السجل ينتظر المعالجة بالفعل؛ لم يُنشأ سجل إضافي.'};
+ const unchanged=current&&previous===state&&String(current.note||'')===note&&String(current.notificationDate||'')===notificationDate&&String(current.notificationMethod||'')===notificationMethod&&String(current.student||'')===studentId&&String(current.justificationDecision||'')===nextDecision&&String(current.decisionDate||'')===nextDecisionDate&&String(current.decisionReason||'')===nextDecisionReason&&String(current.decisionOwner||'')===nextDecisionOwner;
+ if(unchanged)return {ok:true,changed:false,message:'مرحلة المتابعة وقرار التبرير مطابقان لما هو محفوظ؛ لم يحدث تعديل.'};
+ if(!current&&state==='بانتظار المعالجة'&&!note&&!notificationDate&&!notificationMethod&&!decisionAttempted)return {ok:true,changed:false,message:'السجل ينتظر المعالجة بالفعل؛ لم يُنشأ سجل إضافي.'};
  const makeId=typeof idFactory==='function'?idFactory:()=>('absence-review-'+attendanceId);
  const history=Array.isArray(current&&current.history)?current.history.slice(-39):[];
- history.push({at:stamp,date:now,from:current?previous:'بداية المتابعة',to:state,note,notificationDate,notificationMethod,owner:String(owner||'المشرف').slice(0,100)});
- return {ok:true,changed:true,message:'حُفظت مرحلة معالجة الغياب في سجل مستقل.',value:{
+ history.push({
+  at:stamp,date:now,from:current?previous:'بداية المتابعة',to:state,note,notificationDate,notificationMethod,
+  justificationFrom:String(current&&current.justificationDecision||record.justified||'غير محسوم'),
+  justificationTo:String(nextDecision||record.justified||'غير محسوم'),
+  decisionDate:nextDecisionDate,decisionReason:nextDecisionReason,decisionOwner:nextDecisionOwner,
+  owner:String(owner||'المشرف').slice(0,100)
+ });
+ return {ok:true,changed:true,message:decisionAttempted?'تم حفظ قرار التبرير ومرحلة المعالجة ضمن متابعة واحدة.':'حُفظت مرحلة معالجة الغياب في سجل مستقل.',value:{
   id:String(current&&current.id||makeId()),attendanceId,student:studentId,state,note,notificationDate,notificationMethod,
+  justificationDecision:nextDecision,decisionDate:nextDecisionDate,decisionReason:nextDecisionReason,decisionOwner:nextDecisionOwner,
   createdAt:String(current&&current.createdAt||stamp),updatedAt:stamp,history:history.slice(-40)
  }};
+}
+function commitAbsenceReviewAtomically(database,attendanceRecord,nextReviews,nextReview,persist){
+ if(!database||!Array.isArray(database.absenceReviews)||!attendanceRecord||!Array.isArray(nextReviews)||!nextReview||typeof persist!=='function')return false;
+ const attendanceId=String(attendanceRecord.id||''),nextDecision=String(nextReview.justificationDecision||'');
+ if(!attendanceId||String(attendanceRecord.type||'').trim().replace(/\s+/g,'')!=='غياب'||String(nextReview.attendanceId||'')!==attendanceId)return false;
+ if(nextReviews.filter(item=>item&&String(item.attendanceId||'')===attendanceId).length!==1)return false;
+ const previousReviews=database.absenceReviews,hadJustified=Object.prototype.hasOwnProperty.call(attendanceRecord,'justified'),previousJustified=attendanceRecord.justified;
+ database.absenceReviews=nextReviews;
+ if(ABSENCE_REVIEW_JUSTIFICATION_DECISIONS.includes(nextDecision))attendanceRecord.justified=nextDecision;
+ let saved=false;
+ try{saved=persist()===true;}catch(_){saved=false;}
+ if(!saved){
+  database.absenceReviews=previousReviews;
+  if(hadJustified)attendanceRecord.justified=previousJustified;else delete attendanceRecord.justified;
+  return false;
+ }
+ return true;
 }
 function summarizeAbsenceReviewQueue(attendance,reviews){
  const absences=(Array.isArray(attendance)?attendance:[]).filter(item=>item&&String(item.type||'').trim().replace(/\s+/g,'')==='غياب');
@@ -3670,7 +3721,7 @@ function filterAbsenceReviewQueue(attendance,reviews,filters,studentResolver,nor
    const linked=typeof studentResolver==='function'?studentResolver(record.student):null;
    const studentName=linked?[(linked.last||''),(linked.first||'')].join(' '):String(record.studentName||'');
    const group=linked?String(linked.class||''):String(record.class||record.studentClass||record.sectionLabel||'');
-   const reviewSearchText=[review&&review.note,review&&review.notificationDate,review&&review.notificationMethod].join(' ');
+   const reviewSearchText=[review&&review.note,review&&review.notificationDate,review&&review.notificationMethod,review&&review.justificationDecision,review&&review.decisionDate,review&&review.decisionReason].join(' ');
    if(!normalize([studentName,group,date,record.period,record.notes,reason,state,reviewSearchText].join(' ')).includes(normalizedQuery))return false;
   }
   return true;
@@ -3709,21 +3760,26 @@ function renderAbsenceReviewCenter(){
    const sameReviews=attendanceId?reviews.filter(item=>String(item&&item.attendanceId||'')===attendanceId).length:0;
    const trackable=!!attendanceId&&sameAttendance===1&&sameReviews<=1;
    const stateOptions=ABSENCE_REVIEW_STATES.map(value=>'<option value="'+esc(value)+'"'+(value===state?' selected':'')+'>'+esc(value)+'</option>').join('');
+   const decision=String(review&&review.justificationDecision||'');
+   const decisionOptions=['<option value="">لم يُحسم بعد</option>'].concat(ABSENCE_REVIEW_JUSTIFICATION_DECISIONS.map(value=>'<option value="'+esc(value)+'"'+(value===decision?' selected':'')+'>'+esc(value)+'</option>')).join('');
    const method=String(review&&review.notificationMethod||'');
    const methodOptions=['<option value="">اختر طريقة الإشعار</option>'].concat(ABSENCE_REVIEW_NOTIFICATION_METHODS.map(value=>'<option value="'+esc(value)+'"'+(value===method?' selected':'')+'>'+esc(value)+'</option>')).join('');
    const history=Array.isArray(review&&review.history)?review.history:[];
-   const historyMarkup=history.length?'<details class="absence-review-history"><summary>سجل انتقالات المعالجة ('+history.length+')</summary><ol>'+history.slice().reverse().map(entry=>'<li><b>'+esc(entry.to||'تحديث')+'</b> — '+esc(entry.date||'')+(entry.note?' · '+esc(entry.note):'')+(entry.owner?' · '+esc(entry.owner):'')+'</li>').join('')+'</ol></details>':'';
+   const historyMarkup=history.length?'<details class="absence-review-history"><summary>سجل انتقالات المعالجة ('+history.length+')</summary><ol>'+history.slice().reverse().map(entry=>'<li><b>'+esc(entry.to||'تحديث')+'</b> — '+esc(entry.date||'')+(entry.justificationTo?' · قرار التبرير: '+esc(entry.justificationTo):'')+(entry.decisionDate?' · تاريخ القرار: '+esc(entry.decisionDate):'')+(entry.decisionReason?' · السبب: '+esc(entry.decisionReason):'')+(entry.note?' · ملاحظة المعالجة: '+esc(entry.note):'')+(entry.owner?' · '+esc(entry.owner):'')+'</li>').join('')+'</ol></details>':'';
    const warning=!attendanceId?'لا يمكن ربط المعالجة: هذا السجل لا يحمل معرّفاً ثابتاً.':sameAttendance!==1?'تكرر معرّف سجل الغياب؛ أوقفنا الحفظ لحماية السجلات.':sameReviews>1?'توجد أكثر من متابعة مرتبطة بهذا الغياب؛ راجع البيانات قبل التعديل.':'';
    const disabled=licenseReadOnly||!trackable?' disabled':'';
    const readOnlyNote=licenseReadOnly?'<p class="muted">الترخيص في وضع القراءة فقط؛ يمكنك الاطلاع دون حفظ تغييرات.</p>':'';
    return '<article class="absence-review-card" data-absence-review-card data-attendance-id="'+esc(attendanceId)+'">'+
     '<div class="absence-review-card-head"><div><strong>'+esc(studentName)+'</strong><div class="absence-review-meta"><span>'+esc(group)+'</span><span>'+esc(record.date||'تاريخ غير محدد')+'</span><span>'+esc(record.period||'الفترة غير محددة')+'</span><span>'+esc(duration)+'</span><span>التبرير: '+esc(reason)+'</span></div></div><span class="pill">'+esc(state)+'</span></div>'+
     '<div class="absence-review-controls">'+
+     '<div><label>قرار التبرير</label><select data-absence-review-justification-decision'+disabled+'>'+decisionOptions+'</select></div>'+
+     '<div><label>تاريخ قرار التبرير</label><input type="date" data-absence-review-decision-date value="'+esc(review&&review.decisionDate||'')+'"'+disabled+'></div>'+
      '<div><label>مرحلة المعالجة</label><select data-absence-review-state'+disabled+'>'+stateOptions+'</select></div>'+
+     '<div class="absence-review-decision-note"><label>سبب قبول التبرير أو رفضه (6 أحرف على الأقل)</label><textarea rows="2" maxlength="400" data-absence-review-decision-reason'+disabled+' placeholder="مثال: تم التحقق من الشهادة الطبية وصحتها">'+esc(review&&review.decisionReason||'')+'</textarea></div>'+
      '<div><label>تاريخ إشعار الولي</label><input type="date" data-absence-review-notification-date value="'+esc(review&&review.notificationDate||'')+'"'+disabled+'></div>'+
      '<div><label>طريقة إشعار الولي</label><select data-absence-review-notification-method'+disabled+'>'+methodOptions+'</select></div>'+
      '<label class="absence-review-confirm"><input type="checkbox" data-absence-review-confirm'+(state==='تم إشعار الولي'?' checked':'')+disabled+'> أؤكد أن إشعار الولي تم فعلياً</label>'+
-     '<div class="review-note"><label>ملاحظة المعالجة / سبب الإجراء</label><textarea rows="2" maxlength="500" data-absence-review-note'+disabled+' placeholder="دوّن ما تم التحقق منه أو نتيجة المعالجة">'+esc(review&&review.note||'')+'</textarea></div>'+
+     '<div class="review-note"><label>ملاحظة المشرف / نتيجة المعالجة</label><textarea rows="2" maxlength="500" data-absence-review-note'+disabled+' placeholder="دوّن الإجراء أو النتيجة النهائية للمتابعة">'+esc(review&&review.note||'')+'</textarea></div>'+
     '</div>'+
     '<div class="absence-review-actions"><button type="button" class="btn small primary" data-absence-review-save data-attendance-id="'+esc(attendanceId)+'"'+disabled+'>حفظ المتابعة</button><button type="button" class="btn small" data-absence-review-open data-attendance-id="'+esc(attendanceId)+'">فتح سجل الغياب</button></div>'+
     (warning?'<p class="muted">'+esc(warning)+'</p>':'')+readOnlyNote+historyMarkup+
@@ -3751,10 +3807,13 @@ function commitAbsenceReviewCard(card){
  if(!attendanceId||matches.length!==1){absenceReviewNotice='تعذر ربط المتابعة بسجل غياب واحد ذي معرّف ثابت؛ لم تتغير البيانات.';$('#absenceReviewMessage').textContent=absenceReviewNotice;return false;}
  const reviews=Array.isArray(db.absenceReviews)?db.absenceReviews:[];
  const reviewMatches=reviews.filter(item=>String(item&&item.attendanceId||'')===attendanceId);
- if(reviewMatches.length>1){absenceReviewNotice='توجد متابعات مكررة لهذا السجل؛ أوقفنا الحفظ حتى لا نطمس تاريخاً سابقاً.';$('#absenceReviewMessage').textContent=absenceReviewNotice;return false;}
+ if(reviewMatches.length>1){absenceReviewNotice='توجد أكثر من متابعة مرتبطة بهذا الغياب؛ أوقفنا الحفظ حتى لا نطمس تاريخاً سابقاً.';$('#absenceReviewMessage').textContent=absenceReviewNotice;return false;}
  const current=reviewMatches[0]||null,field=selector=>card.querySelector(selector);
  const result=buildAbsenceReviewTransition(current,matches[0],{
   state:field('[data-absence-review-state]')?.value||'',
+  justificationDecision:field('[data-absence-review-justification-decision]')?.value||'',
+  decisionDate:field('[data-absence-review-decision-date]')?.value||'',
+  decisionReason:field('[data-absence-review-decision-reason]')?.value||'',
   note:field('[data-absence-review-note]')?.value||'',
   notificationDate:field('[data-absence-review-notification-date]')?.value||'',
   notificationMethod:field('[data-absence-review-notification-method]')?.value||'',
@@ -3765,10 +3824,8 @@ function commitAbsenceReviewCard(card){
  const next=reviews.slice();
  if(current){const index=next.findIndex(item=>String(item.id)===String(current.id));if(index<0){absenceReviewNotice='تعذر تحديد سجل المتابعة الحالي؛ لم تتغير البيانات.';return false;}next[index]=result.value;}
  else next.push(result.value);
- db.absenceReviews=next;
- if(!save()){
-  db.absenceReviews=reviews;
-  absenceReviewNotice='لم يؤكد التخزين حفظ المتابعة؛ بقي سجل الغياب الأصلي وسجل المتابعة السابق كما هما.';
+ if(!commitAbsenceReviewAtomically(db,matches[0],next,result.value,()=>save())){
+  absenceReviewNotice='تعذر تأكيد حفظ القرار والمتابعة معاً؛ أُعيدت حالة التبرير وسجل المعالجة إلى ما كانا عليه.';
   renderAbsenceReviewCenter();return false;
  }
  absenceReviewNotice=result.message||'تم الحفظ بنجاح.';

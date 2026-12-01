@@ -19,11 +19,14 @@ vm.runInContext(html.slice(helperStart,helperEnd),context,{timeout:1000});
 
 const absence={id:'a-1',student:'s-1',type:'غياب',date:'2026-11-29',justified:'قيد التبرير',hours:2,notes:'موعد طبي'};
 const untouched=JSON.stringify(absence);
-const created=context.buildAbsenceReviewTransition(null,absence,{state:'تم التحقق من التبرير',note:'تمت مراجعة الوثيقة الأولية'},'2026-11-30','2026-11-30T09:00:00.000Z','المشرف',()=> 'review-a1');
+const created=context.buildAbsenceReviewTransition(null,absence,{state:'تم التحقق من التبرير',note:'تمت مراجعة الوثيقة الأولية',justificationDecision:'مبرر',decisionDate:'2026-11-30',decisionReason:'تم فحص الوثيقة الأولية والتأكد من صحتها'},'2026-11-30','2026-11-30T09:00:00.000Z','المشرف',()=> 'review-a1');
 assert.equal(created.ok,true);
 assert.equal(created.changed,true);
 assert.equal(created.value.attendanceId,'a-1');
 assert.equal(created.value.state,'تم التحقق من التبرير');
+assert.equal(created.value.justificationDecision,'مبرر');
+assert.equal(created.value.decisionDate,'2026-11-30');
+assert.equal(created.value.decisionOwner,'المشرف');
 assert.equal(created.value.history.length,1);
 assert.equal(absence.justified,'قيد التبرير');
 assert.equal(JSON.stringify(absence),untouched,'processing state never mutates the original attendance record');
@@ -117,7 +120,7 @@ assert.ok(html.includes('option value="absenceReviews">متابعة معالجة
 assert.ok(html.includes('obj.absenceReviews!==undefined&&(!Array.isArray(obj.absenceReviews)'),'backup import validates optional absence review records');
 assert.ok(html.includes('absenceReviewsMissingInBackup'),'legacy backup restore retains current detached review records');
 assert.ok(html.includes('absenceReviewRecoveryNote'),'backup preview warns when a legacy backup lacks the review collection');
-assert.ok(html.includes("absenceReviews:['state','notificationDate','notificationMethod']"));
+assert.ok(html.includes("absenceReviews:['state','justificationDecision','decisionDate','decisionOwner','notificationDate','notificationMethod']"));
 assert.match(html,/absenceReviews:Array\.isArray\(pendingBackupData\.absenceReviews\)/);
 assert.match(html,/absenceReviews:Array\.isArray\(data\.absenceReviews\)/);
 
