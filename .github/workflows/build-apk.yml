@@ -93,6 +93,8 @@ jobs:
         run: node tests/cinematic-digital-command-center.test.cjs
       - name: Run science-fiction command deck visual regression tests
         run: node tests/scifi-command-deck.test.cjs
+      - name: Run Stage 43 fire-orange and Matrix-green visual regression tests
+        run: node tests/fire-matrix-neon-stage43.test.cjs
       - name: Run Stage 42 attendance contrast tests
         run: node tests/attendance-contrast-stage42.test.cjs
       - name: Run absence streak regression tests

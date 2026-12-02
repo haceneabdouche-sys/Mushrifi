@@ -2342,6 +2342,144 @@ footer{color:#8facbd!important}
  #attendance .absence-review-controls label{color:#111!important;text-shadow:none!important}
 }
 </style>
+
+<style id="mushrifi-fire-matrix-neon-stage43">
+:root{
+ --matrix-green:#39ff88;
+ --matrix-green-soft:#adffd0;
+ --matrix-green-glow:rgba(57,255,136,.42);
+ --fire-orange:#ff702b;
+ --fire-amber:#ffb04b;
+ --fire-orange-glow:rgba(255,112,43,.44);
+}
+/* MATRIX GREEN: prominent but contained accents for student lookup, attendance and data protection */
+#home .home-quick-actions .tile[data-go="students"],
+#home .home-quick-actions .tile[data-go="attendance"]{
+ border:1px solid rgba(57,255,136,.82)!important;
+ background:linear-gradient(145deg,rgba(5,73,49,.98),rgba(3,35,39,.98) 58%,rgba(4,23,36,.99))!important;
+ box-shadow:inset 0 0 24px rgba(57,255,136,.15),0 0 0 1px rgba(57,255,136,.12),0 0 24px rgba(57,255,136,.22)!important;
+}
+#home .home-quick-actions .tile[data-go="students"]::after,
+#home .home-quick-actions .tile[data-go="attendance"]::after{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.62;
+ background:
+  repeating-linear-gradient(90deg,transparent 0 10px,rgba(57,255,136,.12) 11px,transparent 12px 22px),
+  repeating-linear-gradient(180deg,transparent 0 15px,rgba(57,255,136,.09) 16px,transparent 17px 31px),
+  radial-gradient(ellipse at 75% 10%,rgba(57,255,136,.18),transparent 58%);
+ mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.72) 55%,transparent 100%);
+}
+#home .home-quick-actions .tile[data-go="students"] b,
+#home .home-quick-actions .tile[data-go="attendance"] b{
+ position:relative;z-index:1;color:var(--matrix-green-soft)!important;
+ text-shadow:0 0 8px rgba(57,255,136,.62),0 0 17px rgba(57,255,136,.32)!important;
+}
+#home .home-quick-actions .tile[data-go="students"] small,
+#home .home-quick-actions .tile[data-go="attendance"] small{position:relative;z-index:1;color:#c4ffe0!important}
+#home .home-quick-actions .tile[data-go="students"]:hover,
+#home .home-quick-actions .tile[data-go="attendance"]:hover{
+ border-color:#aaffce!important;box-shadow:inset 0 0 28px rgba(57,255,136,.22),0 0 30px rgba(57,255,136,.35)!important;
+}
+/* Digital matrix layer on the neural guardian; decorative only, never masks its live status. */
+.data-shield-panel::before{
+ background:
+  radial-gradient(circle at 12% 20%,rgba(57,255,136,.22),transparent 36%),
+  repeating-linear-gradient(90deg,transparent 0 17px,rgba(57,255,136,.065) 18px,transparent 19px 34px),
+  repeating-linear-gradient(180deg,transparent 0 23px,rgba(57,255,136,.045) 24px,transparent 25px 47px),
+  linear-gradient(115deg,transparent 48%,rgba(99,230,255,.055) 50%,transparent 52%)!important;
+}
+.data-shield-panel::after{
+ content:"01 10 11 00 10 01 01 10 11 00 01 10";
+ position:absolute;z-index:0;pointer-events:none;left:13px;top:9px;bottom:10px;
+ writing-mode:vertical-rl;white-space:pre;overflow:hidden;
+ color:var(--matrix-green);font:700 9px/1.4 ui-monospace,Consolas,monospace;
+ letter-spacing:4px;opacity:.3;text-shadow:0 0 8px rgba(57,255,136,.78);
+ mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 75%,transparent 100%);
+}
+.data-shield-emblem{
+ color:var(--matrix-green)!important;border-color:rgba(57,255,136,.92)!important;
+ text-shadow:0 0 12px rgba(57,255,136,.95),0 0 27px rgba(57,255,136,.6)!important;
+ box-shadow:inset 0 0 22px rgba(57,255,136,.18),0 0 19px rgba(57,255,136,.36),0 0 34px rgba(57,255,136,.18)!important;
+}
+.data-shield-eyebrow{color:var(--matrix-green-soft)!important;text-shadow:0 0 10px rgba(57,255,136,.45)}
+.data-shield-badge[data-level="healthy"],
+.data-shield-check[data-state="ok"]{border-color:rgba(57,255,136,.84)!important;color:var(--matrix-green-soft)!important;box-shadow:0 0 12px rgba(57,255,136,.12)}
+.data-shield-panel[data-level="healthy"]{border-color:rgba(57,255,136,.78)!important;box-shadow:0 0 23px rgba(57,255,136,.2),inset 0 0 28px rgba(57,255,136,.08)!important}
+.data-shield-panel[data-level="warning"]{border-color:rgba(255,112,43,.86)!important;box-shadow:0 0 21px rgba(255,112,43,.2),inset 0 0 24px rgba(255,112,43,.08)!important}
+.data-shield-panel[data-level="warning"] .data-shield-emblem{color:var(--fire-amber)!important;border-color:var(--fire-orange)!important;text-shadow:0 0 18px var(--fire-orange-glow)!important;box-shadow:inset 0 0 18px rgba(255,112,43,.18),0 0 22px rgba(255,112,43,.3)!important}
+.data-shield-badge[data-level="warning"],
+.data-shield-check[data-state="warning"]{border-color:rgba(255,176,75,.9)!important;color:#ffd29b!important;box-shadow:0 0 13px rgba(255,112,43,.17)}
+/* FIRE ORANGE: daily review, document creation and genuinely urgent attention */
+#home .home-quick-actions .tile[data-go="documents"]{
+ border:1px solid rgba(255,112,43,.9)!important;
+ background:linear-gradient(145deg,rgba(103,45,22,.96),rgba(51,28,29,.98) 62%,rgba(13,27,42,.98))!important;
+ box-shadow:inset 0 0 22px rgba(255,112,43,.15),0 0 0 1px rgba(255,112,43,.12),0 0 25px rgba(255,112,43,.24)!important;
+}
+#home .home-quick-actions .tile[data-go="documents"] b{
+ color:#ffe0c2!important;text-shadow:0 0 9px rgba(255,112,43,.7),0 0 18px rgba(255,112,43,.35)!important;
+}
+#home .home-quick-actions .tile[data-go="documents"] small{color:#ffd2b1!important}
+#home .home-quick-actions .tile[data-go="documents"]::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(ellipse at 82% 0%,rgba(255,112,43,.26),transparent 60%),linear-gradient(115deg,transparent 35%,rgba(255,191,116,.1) 52%,transparent 68%);
+}
+#home .yesterday-absence-review{
+ border:1px solid rgba(255,112,43,.58)!important;border-inline-start:4px solid var(--fire-orange)!important;
+ background:linear-gradient(135deg,rgba(62,34,29,.96),rgba(8,29,43,.98))!important;
+ box-shadow:inset 0 0 25px rgba(255,112,43,.075),0 0 19px rgba(255,112,43,.13)!important;
+}
+#home .yesterday-absence-review h2{color:#ffe0c7!important;text-shadow:0 0 12px rgba(255,112,43,.24)}
+#home .yesterday-absence-review #yesterdayAbsenceCount{border-color:rgba(255,153,89,.62)!important;color:#ffd0aa!important;background:rgba(255,112,43,.13)!important}
+#home .home-pulse-status[data-level="attention"],
+#home .home-pulse-status[data-level="urgent"]{
+ color:#ffe0c3!important;border-color:rgba(255,127,55,.94)!important;
+ background:linear-gradient(110deg,rgba(125,55,23,.58),rgba(58,29,29,.88))!important;
+ box-shadow:0 0 17px rgba(255,112,43,.25),0 0 31px rgba(255,112,43,.13),inset 0 0 17px rgba(255,164,88,.12)!important;
+}
+#home .home-leadership-pulse[data-level="attention"],
+#home .home-leadership-pulse[data-level="urgent"]{
+ border-color:rgba(255,127,55,.84)!important;
+ box-shadow:0 14px 38px rgba(0,0,0,.3),0 0 27px rgba(255,112,43,.18),inset 0 0 30px rgba(255,112,43,.08)!important;
+}
+#home .home-leadership-pulse[data-level="urgent"] .home-pulse-primary,
+#documents #docForm button[type="submit"]{
+ color:#fff8f0!important;border:1px solid rgba(255,207,164,.9)!important;
+ background:linear-gradient(130deg,#a9431d 0%,#ff702b 52%,#ffb04b 100%)!important;
+ box-shadow:0 0 13px rgba(255,112,43,.3),0 0 26px rgba(255,112,43,.21),inset 0 1px 0 rgba(255,238,216,.36)!important;
+ text-shadow:0 1px 2px rgba(70,25,7,.5)!important;
+}
+#documents #docForm button[type="submit"]:hover{
+ box-shadow:0 0 18px rgba(255,112,43,.44),0 0 34px rgba(255,112,43,.28)!important;
+}
+.page:not(#home) .status-ok{color:#a7ffd0!important;text-shadow:0 0 9px rgba(57,255,136,.35)!important}
+.page:not(#home) .status-warn{color:#ffd09a!important;text-shadow:0 0 9px rgba(255,112,43,.32)!important}
+#attendance .absence-review-card .status-warn{color:#ffd09a!important;text-shadow:0 0 10px rgba(255,112,43,.42)!important}
+#home .home-quick-actions .tile[data-go="students"]:focus-visible,
+#home .home-quick-actions .tile[data-go="attendance"]:focus-visible{outline:2px solid #aaffce!important;outline-offset:3px}
+#home .home-quick-actions .tile[data-go="documents"]:focus-visible{outline:2px solid #ffc08c!important;outline-offset:3px}
+@keyframes mushrifi-matrix-stream{0%,100%{transform:translateY(-4px);opacity:.22}50%{transform:translateY(8px);opacity:.34}}
+@keyframes mushrifi-fire-pulse{0%,100%{box-shadow:0 0 13px rgba(255,112,43,.2),0 0 22px rgba(255,112,43,.12)}50%{box-shadow:0 0 23px rgba(255,112,43,.38),0 0 38px rgba(255,112,43,.2)}}
+@media(prefers-reduced-motion:no-preference){
+ .data-shield-panel::after{animation:mushrifi-matrix-stream 7s ease-in-out infinite}
+ #home .home-pulse-status[data-level="urgent"]{animation:mushrifi-fire-pulse 2.2s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){
+ .data-shield-panel::after{animation:none!important}
+ #home .home-pulse-status[data-level="urgent"]{animation:none!important}
+}
+@media(max-width:600px){
+ .data-shield-panel::after{left:7px;font-size:8px;letter-spacing:2px;opacity:.22}
+ #home .home-quick-actions .tile[data-go="students"],
+ #home .home-quick-actions .tile[data-go="attendance"],
+ #home .home-quick-actions .tile[data-go="documents"]{min-height:80px}
+}
+@media print{
+ .data-shield-panel::before,.data-shield-panel::after,
+ #home .home-quick-actions .tile[data-go="students"]::after,
+ #home .home-quick-actions .tile[data-go="attendance"]::after,
+ #home .home-quick-actions .tile[data-go="documents"]::after{display:none!important}
+ #home .yesterday-absence-review,#home .home-quick-actions .tile{box-shadow:none!important}
+}
+</style>
 </head>
 <body>
 <header><div><h1 class="app-title">مُشرفي</h1><p class="school-info" id="schoolHeaderName">ثانوية الشيخ بوعمامة</p><p class="school-info school-location" id="schoolHeaderLocation">بوسكن – ولاية المدية</p><div class="credit-wrap"><span class="credit-name-wrap"><p class="credit" dir="ltr">ABDOUCHE HACENE</p><svg class="credit-name-glint" viewBox="0 0 360 48" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="mushrifi-glint-glow" x="-180%" y="-180%" width="460%" height="460%"><feGaussianBlur stdDeviation="2.4" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-name-trace" d="M 5 27 C 22 19 40 20 57 26 S 91 33 111 26 S 145 19 165 25 S 199 33 220 26 S 255 19 276 25 S 316 32 337 25 S 350 23 356 25" fill="none"/><g class="glint-point"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-name-trace"/></animateMotion><path d="M0-7 L2-2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2-2 Z"/><circle class="glint-core" r="2.1"/></g></svg></span><span class="credit-rule" aria-hidden="true"></span><span class="credit-signature-wrap"><img class="credit-signature" src="./signature-color.png" alt="إمضاء Abdouche Hacene"><svg class="credit-signature-glint" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="mushrifi-signature-halo"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".18" stop-color="#fff9d9" stop-opacity=".98"/><stop offset=".46" stop-color="#ffd36a" stop-opacity=".72"/><stop offset="1" stop-color="#ffc247" stop-opacity="0"/></radialGradient><filter id="mushrifi-signature-glow" x="-300%" y="-300%" width="700%" height="700%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="soft"/><feGaussianBlur in="SourceGraphic" stdDeviation="5.2" result="wide"/><feMerge><feMergeNode in="wide"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-signature-upper" d="M 12 144 C 55 144 109 146 162 150 S 278 159 332 145 C 386 133 438 111 449 79 C 461 45 440 20 405 17 C 362 14 339 43 331 81 C 325 107 325 130 325 151" fill="none"/><path id="mushrifi-signature-left" d="M 55 314 C 40 306 43 268 55 235 C 78 183 111 115 140 58 C 155 28 170 18 183 34 C 203 60 214 120 215 170 C 216 196 217 213 218 224" fill="none"/><path id="mushrifi-signature-middle" d="M 118 305 C 136 268 159 242 177 248 C 196 253 211 294 229 310 C 245 287 258 250 277 249 C 295 247 315 286 333 310 C 344 327 357 339 370 342 C 358 300 352 249 348 198 C 345 175 344 158 344 148" fill="none"/><path id="mushrifi-signature-sweep" d="M 42 309 C 100 308 164 309 224 310 C 302 311 383 306 454 302 C 471 301 477 306 463 319 C 430 344 382 364 332 385 C 264 415 195 445 131 468 C 108 478 91 469 92 449 C 94 417 108 369 128 311" fill="none"/><g class="glint-point signature-glint-point" data-glint="1"><animateMotion dur="6.6s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="2"><animateMotion dur="6.6s" begin="-2.2s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="3"><animateMotion dur="6.6s" begin="-4.4s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="4"><animateMotion dur="7.1s" begin="-0.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="5"><animateMotion dur="7.1s" begin="-4.35s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="6"><animateMotion dur="6.4s" begin="-0.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="7"><animateMotion dur="6.4s" begin="-3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="8"><animateMotion dur="7.4s" begin="-0.7s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="9"><animateMotion dur="7.4s" begin="-3.15s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="10"><animateMotion dur="7.4s" begin="-5.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g></svg></span></div>
