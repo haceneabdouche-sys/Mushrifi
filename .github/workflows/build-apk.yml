@@ -91,6 +91,8 @@ jobs:
           node --check /tmp/mushrifi-inline.js
       - name: Run cinematic digital command center visual regression tests
         run: node tests/cinematic-digital-command-center.test.cjs
+      - name: Run science-fiction command deck visual regression tests
+        run: node tests/scifi-command-deck.test.cjs
       - name: Run absence streak regression tests
         run: node tests/absence-streak.test.cjs
       - name: Run production absence streak and timetable regression tests
