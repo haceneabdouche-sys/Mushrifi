@@ -1,3 +1,4 @@
+# Stage 43: validate the restored fire-orange and Matrix-green visual accents.
 name: Build Mushrifi APK
 on:
   push:
