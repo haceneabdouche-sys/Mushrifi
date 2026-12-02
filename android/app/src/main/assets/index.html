@@ -893,7 +893,7 @@ header .glint-core{fill:#fff;filter:url(#mushrifi-glint-glow)}
 .agenda-conflict-panel.no-conflicts{border-right-color:#6e9c7c}
 
 .agenda-alternative-controls{margin-top:12px;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--surface,#fbfcfd)}
-.agenda-alternative-controls h4{margin:0 0 5px;font-size:13px}
+.agenda-alternative-controls h4{margin:0 0 5px;font-size:13px}.agenda-alternative-disclosure>summary{cursor:pointer;color:var(--navy);font-weight:700;padding:2px 0}
 .agenda-alternative-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:9px 0}
 .agenda-alternative-fields label{display:block;margin-bottom:4px;font-size:11px;font-weight:800}
 .agenda-alternative-fields input,.agenda-alternative-fields select{width:100%;min-width:0;min-height:38px}
@@ -2684,8 +2684,8 @@ footer{color:#8facbd!important}
     <div class="panel-title-row"><h3>كشف تعارض المواعيد</h3><span class="pill" id="agendaConflictCount">جارٍ الفحص</span></div>
     <p class="muted" id="agendaConflictHint" role="status" aria-live="polite">يفحص مُشرِفي تداخل الأوقات في الفترة المعروضة، بما فيها المواعيد المتكررة واستدعاءات الأولياء.</p>
     <div id="agendaConflictList" class="agenda-conflict-list"><p class="empty">جارٍ فحص المواعيد...</p></div>
- <div class="agenda-alternative-controls">
- <h4>اقتراح أوقات بديلة</h4>
+ <details class="agenda-alternative-controls agenda-alternative-disclosure">
+ <summary>اقتراح أوقات بديلة عند الحاجة</summary>
  <p class="muted">حدد فترة العمل المتاحة لهذا اليوم. سيبحث التطبيق عن أوقات خالية دون تعديل الموعدين الأصليين.</p>
  <div class="agenda-alternative-fields">
   <div><label for="agendaAlternativeStart">بداية الفترة المتاحة</label><input type="time" id="agendaAlternativeStart"></div>
@@ -2696,7 +2696,7 @@ footer{color:#8facbd!important}
  <button type="button" class="btn primary small" id="agendaComputeAlternatives">احسب الأوقات البديلة</button>
  <p class="muted agenda-alternative-disclaimer">هذه اقتراحات فقط. لا تُحفظ التغييرات ولا تُنقل مواعيد الاستدعاء أو سلسلة التكرار تلقائياً. المواعيد بلا وقت محدد لا تدخل في حجز الفترات، لذا راجعها قبل اعتماد أي اقتراح.</p>
  <div id="agendaAlternativeList" class="agenda-alternative-list" aria-live="polite"><p class="agenda-conflict-empty">أدخل فترة العمل واضغط «احسب الأوقات البديلة» عند وجود تعارض.</p></div>
-</div>
+</details>
   </div></div>
   <div class="mushrifi-workspace-panel" data-workspace-panel="calendar"><div class="panel agenda-calendar-panel"><div class="panel-title-row"><h3 id="agendaRangeHeading">التقويم الشهري</h3><span class="pill">التاريخ المحدد</span></div><div id="agendaCalendar" aria-live="polite"><p class="empty">جارٍ إعداد الأجندة...</p></div></div></div>
   <div class="mushrifi-workspace-panel" data-workspace-panel="calendar"><div class="panel agenda-selected-panel"><div class="panel-title-row"><h3 id="agendaSelectedHeading">مواعيد اليوم المحدد</h3><span class="pill" id="agendaSelectedCount">0</span></div><div id="agendaSelectedItems"><p class="empty">لا توجد مواعيد في هذا اليوم.</p></div></div></div>

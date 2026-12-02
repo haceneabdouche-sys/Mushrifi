@@ -83,6 +83,14 @@ assert.ok(html.includes('id="agendaAlternativeStart"')&&html.includes('id="agend
 assert.ok(!html.includes('id="agendaAlternativeStart" value=')&&!html.includes('id="agendaAlternativeEnd" value='),'working hours are not guessed or silently defaulted');
 assert.ok(html.includes('id="agendaAlternativeDuration"')&&html.includes('id="agendaAlternativeBuffer"'),'duration and safety buffer are configurable');
 assert.ok(html.includes('id="agendaComputeAlternatives"')&&html.includes('computeAgendaAlternatives'),'user explicitly triggers the alternative calculation');
+const alternativeDisclosureStart=html.indexOf('<details class="agenda-alternative-controls agenda-alternative-disclosure">');
+const alternativeDisclosureEnd=html.indexOf('</details>',alternativeDisclosureStart);
+assert.ok(alternativeDisclosureStart>=0&&alternativeDisclosureEnd>alternativeDisclosureStart,'advanced alternative-slot controls are grouped in a disclosure');
+const alternativeDisclosure=html.slice(alternativeDisclosureStart,alternativeDisclosureEnd);
+assert.ok(alternativeDisclosure.includes('<summary>اقتراح أوقات بديلة عند الحاجة</summary>'),'collapsed alternative-slot controls have a simple task-focused label');
+assert.ok(!/<details[^>]*\sopen(?:\s|>)/.test(alternativeDisclosure),'advanced alternative-slot controls start collapsed');
+assert.ok(alternativeDisclosure.includes('id="agendaAlternativeStart"')&&alternativeDisclosure.includes('id="agendaAlternativeEnd"'),'the existing alternative-slot controls remain available when expanded');
+
 assert.ok(html.includes('هذه اقتراحات فقط. لا تُحفظ التغييرات'),'UI states that suggestions do not automatically change saved appointments');
 assert.ok(html.includes('function computeAgendaAlternatives()')&&!html.slice(html.indexOf('function computeAgendaAlternatives()'),html.indexOf('function renderAgendaConflicts')).includes('save()'),'computing alternative slots never saves or modifies the database');
 assert.ok(html.includes('const alternatives=$(\'#agendaAlternativeList\')'),'suggestions are rendered in their own panel');
