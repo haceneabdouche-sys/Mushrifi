@@ -242,7 +242,9 @@ window.studentHistory=id=>{
     historyGrid.insertAdjacentElement('afterend',detailPanel);
     const detailMarkup=(label)=>{
       let items=[],body='';
-      if(label.includes('غياب')){
+      if(label.includes('ساعة')||label.includes('الساعات')){
+        items=a;body='<h4>تفصيل الغيابات</h4>'+attendanceList(abs)+'<h4>تفصيل التأخرات</h4>'+attendanceList(late);
+      }else if(label.includes('غياب')){
         items=abs;
         if(label.includes('مبررة'))items=abs.filter(x=>statusOf(x)==='مبرر');
         else if(label.includes('غير مبررة'))items=abs.filter(x=>statusOf(x)==='غير مبرر'||statusOf(x)==='');
@@ -263,9 +265,6 @@ window.studentHistory=id=>{
         else if(label.includes('استدعاء'))items=d.filter(x=>String(x.type||'').includes('استدعاء'));
         else if(label.includes('تنبيه'))items=d.filter(x=>String(x.type||'').includes('تنبيه'));
         body=documentList(items);
-      }else if(label.includes('ساعة')||label.includes('الساعات')){
-        items=a;
-        body=attendanceList(items);
       }else{
         body='<p class="empty">لا توجد تفاصيل إضافية لهذا المؤشر.</p>';
       }
