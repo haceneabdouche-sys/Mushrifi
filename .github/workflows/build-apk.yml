@@ -257,6 +257,8 @@ jobs:
         run: node tests/protected-backup-archive-stage39.test.cjs
       - name: Run Stage 15 unified student profile workflow tests
         run: node tests/student-profile-hub-stage15.test.cjs
+      - name: Run Stage 44 clickable student summary drill-down tests
+        run: node tests/clickable-student-summary-stage44.test.cjs
       - name: Run Stage 16 WebView navigation policy tests
         run: |
           mkdir -p /tmp/mushrifi-webview-policy
