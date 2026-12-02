@@ -7,7 +7,7 @@ const end=html.indexOf('</style>',start);
 assert.ok(start>=0&&end>start,'cinematic command-center theme is present and closed');
 assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,'cinematic theme is included once');
 const css=html.slice(start,end);
-for(const token of ['--hud-cyan:#63e6ff','body::after{','#home .home-heading.panel::before','MUSHRIFI  /  DIGITAL SCHOOL COMMAND','#voiceAssistant .voice-mic-button::before','#home .home-leadership-pulse::after','@keyframes mushrifi-hud-scan','@media(max-width:700px)','@media(prefers-reduced-motion:reduce)']){
+for(const token of ['--hud-cyan:#63e6ff','color:#172b3a;','body::after{','#home .home-heading.panel::before','MUSHRIFI  /  DIGITAL SCHOOL COMMAND','#voiceAssistant .voice-mic-button::before','#home .home-leadership-pulse::after','@keyframes mushrifi-hud-scan','@media(max-width:700px)','@media(prefers-reduced-motion:reduce)']){
  assert.ok(css.includes(token),'cinematic visual feature exists: '+token);
 }
 assert.match(html,/animation:mushrifi-credit-spin 10s linear infinite!important/,'original signature rotation is preserved');
