@@ -89,6 +89,7 @@ assert.doesNotMatch(collection,/listProtectedBackupSnapshots|readProtectedBackup
 assert.match(html,/AndroidBridge.readProtectedBackupSnapshot/,'the shield verifies its newest protected snapshot through the existing verified reader');
 assert.match(html,/AndroidBridge.getLastVerifiedBackupTime/,'the shield reads the verified external backup timestamp');
 assert.match(html,/لا يصلحها أو يحذفها أو يستبدلها/,'the shield explicitly promises no automatic repair or deletion');
+assert.doesNotMatch(html,/id="inspectDatabaseHealth"|id="databaseIntegrityStatus"/,'the duplicate standalone diagnostic entry point is removed');
 assert.match(html,/window\.onMushrifiDatabaseHealth=\(callbackId,result\)=>/,'native health completion is routed into the unified shield');
 assert.match(html,/results.replaceChildren()/,'shield output uses DOM nodes and replaces only its own report');
 assert.match(html,/if\(pendingDatabaseHealthId\)\{/,'overlapping diagnostics are prevented while a native callback is pending');

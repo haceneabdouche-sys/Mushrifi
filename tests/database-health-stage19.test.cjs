@@ -30,10 +30,12 @@ assert.match(activity, /private static boolean hasDataEncryptionKey\(\)[\s\S]*?k
 assert.match(activity, /@JavascriptInterface public void inspectDatabaseHealth\(String callbackId\)[\s\S]*?databaseHealthExecutor\.execute[\s\S]*?JSONObject\.quote\(callbackId\)[\s\S]*?runOnUiThread/,
   'inspection is asynchronous and returns through a safely quoted callback');
 
-assert.match(html, /id="databaseIntegrityStatus"[\s\S]*?id="inspectDatabaseHealth"/,
-  'backup settings show a dedicated database health status and action');
-assert.match(html, /الفحص تشخيصي للقراءة فقط؛ لا يصلح البيانات ولا يحذفها ولا يستبدلها/,
-  'the UI accurately describes the non-destructive diagnostic');
+assert.match(html, /id="dataShieldPanel"[\s\S]*?id="runDataShield"/,
+  'the unified dashboard shield is the single entry point for database health diagnostics');
+assert.doesNotMatch(html, /id="inspectDatabaseHealth"|id="databaseIntegrityStatus"/,
+  'the older duplicate diagnostic button and status block are removed from settings');
+assert.match(html, /لا يصلحها أو يحذفها أو يستبدلها/,
+  'the unified shield clearly states that it never modifies or deletes data');
 assert.match(html, /window\.onMushrifiDatabaseHealth=/,
   'the UI handles the native diagnostic result');
 assert.match(html, /AndroidBridge\.inspectDatabaseHealth\(callbackId\)/,
