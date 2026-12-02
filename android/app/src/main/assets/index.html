@@ -17,7 +17,7 @@ nav{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}
 nav button,.btn{border:0;border-radius:10px;padding:10px 13px;background:#e2ebf1;color:var(--navy);font-weight:bold;white-space:nowrap;cursor:pointer}
 nav button.active,.btn.primary{background:var(--navy);color:white}.btn.danger{background:#fae7e7;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:14px}
-.stat small{color:var(--muted)}.stat strong{display:block;font-size:26px;margin-top:6px}
+.stat small{color:var(--muted)}.history-clickable{cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}.history-clickable:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.history-clickable:active{transform:scale(.98)}.stat strong{display:block;font-size:26px;margin-top:6px}
 .panel{margin-top:12px}.panel h2{font-size:18px;margin:0 0 12px}.attendance-log>summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none;color:var(--navy);font-size:16px}.attendance-log>summary::-webkit-details-marker{display:none}.attendance-log>summary::before{content:"＋";display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#e2ebf1;font-weight:bold}.attendance-log[open]>summary::before{content:"−"}.attendance-log[open]>.tablewrap{margin-top:12px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.tile{background:#f6f9fb;border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center;cursor:pointer}.tile b{display:block;margin-top:7px}
 .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
