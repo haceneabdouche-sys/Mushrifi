@@ -52,7 +52,10 @@ assert.ok(handlers.includes('navButton.click()'),
 assert.doesNotMatch(handlers,/\bdb\.(?:attendance|violations|documents|followups)\.(?:push|splice)\s*\(/,
  'opening KPI details does not create or delete student records');
 
-const css=html.slice(html.indexOf('.student-profile-kpis .stat[data-profile-kpi-target]'),html.indexOf('.student-profile-actions{'));
+const cssStart=html.indexOf('.student-profile-kpis .stat[data-profile-kpi-target]');
+const cssEnd=html.indexOf('.student-profile-kpis .stat strong',cssStart);
+assert.ok(cssStart>=0&&cssEnd>cssStart,'the clickable KPI card styles are defined in the profile stylesheet');
+const css=html.slice(cssStart,cssEnd);
 assert.ok(css.includes(':focus-visible')&&css.includes(':hover'),
  'clickable cards provide visible focus and hover treatments');
 const workflow=fs.readFileSync('.github/workflows/build-apk.yml','utf8');
