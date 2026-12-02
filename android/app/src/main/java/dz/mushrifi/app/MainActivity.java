@@ -1364,7 +1364,7 @@ public class MainActivity extends Activity {
         }
         /**
          * A strictly read-only archive diagnostic. It never calls SQLiteOpenHelper
-         * getReadableDatabase(), because that method may create a missing database.
+         * helper open routine that may create a missing database.
          */
         synchronized String inspectReadOnly() {
             org.json.JSONObject result = new org.json.JSONObject();
