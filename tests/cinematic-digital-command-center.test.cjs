@@ -18,4 +18,17 @@ for(const key of ['nav','home','globalStudentSearchPanel','globalStudentSearchIn
 for(const destination of ['students','attendance','documents','more']){
  assert.ok(html.includes('data-page="'+destination+'"'),'main navigation destination remains intact: '+destination);
 }
+
+const accentId='mushrifi-programming-green-accent';
+const accentStart=html.indexOf('<style id="'+accentId+'">');
+const accentEnd=html.indexOf('</style>',accentStart);
+assert.ok(accentStart>=0&&accentEnd>accentStart,'programming-green and orange accent layer exists and is closed');
+assert.equal((html.match(new RegExp('id="'+accentId+'"','g'))||[]).length,1,'accent layer is included once');
+const accentCss=html.slice(accentStart,accentEnd);
+for(const token of ['--hud-green:#46ef9a','--hud-orange:#ff9b55','tile[data-go="attendance"]','home-pulse-status[data-level="clear"]','home-pulse-status[data-level="attention"]','home-pulse-status[data-level="urgent"]','home-leadership-pulse[data-level="urgent"]','.home-kpis .stat:nth-child(2)']){
+ assert.ok(accentCss.includes(token),'programming accent is applied to a purposeful component: '+token);
+}
+assert.ok(accentCss.includes('rgba(99,230,255,.42)'),'electric-blue upcoming state remains part of the palette');
+assert.ok(accentCss.includes('@media(prefers-reduced-motion:reduce)'),'accent layer respects reduced-motion preferences');
+
 console.log('PASS: cinematic dashboard theme, responsive motion, original signature stars and core interaction hooks.');
