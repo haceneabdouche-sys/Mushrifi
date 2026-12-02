@@ -16,13 +16,13 @@ const mappings=[
 ];
 assert.ok(profile.includes('id="studentProfileKpis"'),'the student profile KPI grid has a stable event delegation target');
 for(const [target,label] of mappings){
- const card=profile.slice(profile.indexOf('data-profile-target="'+target+'"')-80,profile.indexOf('data-profile-target="'+target+'"')+260);
- assert.ok(profile.includes('data-profile-target="'+target+'"'),'the '+label+' KPI card maps to its detailed section');
+ const card=profile.slice(profile.indexOf('data-profile-kpi-target="'+target+'"')-80,profile.indexOf('data-profile-kpi-target="'+target+'"')+260);
+ assert.ok(profile.includes('data-profile-kpi-target="'+target+'"'),'the '+label+' KPI card maps to its detailed section');
  assert.ok(card.includes('role="button"')&&card.includes('tabindex="0"'),
   'the '+label+' KPI card is touch and keyboard accessible');
  assert.ok(profile.includes('aria-label="عرض '+(target==='studentProfileDocuments'?'الاستدعاءات والوثائق':'تفاصيل '+label)+'"'),
   'the '+label+' KPI card has an accessible action label');
- assert.ok(profile.includes('data-profile-target="'+target+'">')||profile.includes('data-profile-target="'+target+'" role='),
+ assert.ok(profile.includes('data-profile-kpi-target="'+target+'">')||profile.includes('data-profile-kpi-target="'+target+'" role='),
   'the target is explicitly declared on the actual profile card');
  assert.ok(profile.includes('id="'+target+'"'),
   'the detailed '+label+' section exists');
@@ -32,7 +32,7 @@ const navEnd=profile.indexOf('</nav>',navStart);
 assert.ok(navStart>=0&&navEnd>navStart,'the profile navigation is present');
 const nav=profile.slice(navStart,navEnd);
 for(const [target] of mappings){
- assert.ok(nav.includes('data-profile-target="'+target+'"'),
+ assert.ok(nav.includes('data-profile-kpi-target="'+target+'"'),
   'there is an existing navigation button for '+target);
 }
 const handlerStart=profile.indexOf("const profileNav=$('#studentProfileNav');");
@@ -50,7 +50,7 @@ assert.ok(handlers.includes('navButton.click()'),
 assert.doesNotMatch(handlers,/\bdb\.(?:attendance|violations|documents|followups)\.(?:push|splice)\s*\(/,
  'opening KPI details does not create or delete student records');
 
-const css=html.slice(html.indexOf('.student-profile-kpis .stat[data-profile-target]'),html.indexOf('.student-profile-actions{'));
+const css=html.slice(html.indexOf('.student-profile-kpis .stat[data-profile-kpi-target]'),html.indexOf('.student-profile-actions{'));
 assert.ok(css.includes(':focus-visible')&&css.includes(':hover'),
  'clickable cards provide visible focus and hover treatments');
 const workflow=fs.readFileSync('.github/workflows/build-apk.yml','utf8');
