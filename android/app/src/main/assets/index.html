@@ -1546,6 +1546,10 @@ header .credit-wrap .credit-signature{transform:translateZ(18px)!important;backf
 .global-student-search-event small{display:block;margin-top:2px;color:var(--muted);font-size:10px}
 .global-student-search-event p{margin:3px 0 0;font-size:11px;line-height:1.55;overflow-wrap:anywhere}
 .global-student-search-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.global-student-search-kpi[data-global-student-target],.global-student-search-last[data-global-student-target],.global-student-search-event[data-global-student-target]{cursor:pointer;transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;outline-offset:2px}
+.global-student-search-kpi[data-global-student-target]:hover,.global-student-search-last[data-global-student-target]:hover,.global-student-search-event[data-global-student-target]:hover{border-color:#b8ccd9;box-shadow:0 3px 12px rgba(20,47,73,.09)}
+.global-student-search-kpi[data-global-student-target]:focus-visible,.global-student-search-last[data-global-student-target]:focus-visible,.global-student-search-event[data-global-student-target]:focus-visible{outline:3px solid rgba(40,107,145,.35)}
+.global-student-search-kpi[data-global-student-target]:active,.global-student-search-last[data-global-student-target]:active,.global-student-search-event[data-global-student-target]:active{transform:scale(.99)}
 @media(max-width:520px){
  .global-student-search{padding:11px}
  .global-student-search-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -8578,20 +8582,21 @@ function renderGlobalStudentSearchDetail(studentId){
  const fullName=String((target.last||'')+' '+(target.first||'')).trim()||target.name||target.fullName||'—';
  const last=model.latestAction;
  const lastMarkup=last?
-  '<div class="global-student-search-last"><small>آخر إجراء مسجل بحسب تاريخ السجل</small><strong>'+esc(last.title||last.sourceLabel||'إجراء مسجل')+'</strong><small>'+esc(profileTimelineDateLabel(last.date))+' · '+esc(last.sourceLabel||'')+'</small>'+(last.detail?'<p>'+esc(String(last.detail).slice(0,260))+'</p>':'')+'</div>':
-  '<div class="global-student-search-last"><small>آخر إجراء</small><strong>لا توجد سجلات مرتبطة بهذا الملف بعد.</strong></div>';
+  '<div class="global-student-search-last" data-global-student-target="studentProfileTimeline" role="button" tabindex="0" aria-label="عرض الخط الزمني لآخر إجراء"><small>آخر إجراء مسجل بحسب تاريخ السجل</small><strong>'+esc(last.title||last.sourceLabel||'إجراء مسجل')+'</strong><small>'+esc(profileTimelineDateLabel(last.date))+' · '+esc(last.sourceLabel||'')+'</small>'+(last.detail?'<p>'+esc(String(last.detail).slice(0,260))+'</p>':'')+'</div>':
+  '<div class="global-student-search-last" data-global-student-target="studentProfileTimeline" role="button" tabindex="0" aria-label="عرض الخط الزمني للإجراءات"><small>آخر إجراء</small><strong>لا توجد سجلات مرتبطة بهذا الملف بعد.</strong></div>';
  const events=model.recentActions.length?model.recentActions.map(event=>
-  '<article class="global-student-search-event"><strong>'+esc(event.title||event.sourceLabel||'حدث مسجل')+'</strong><small>'+esc(profileTimelineDateLabel(event.date))+' · '+esc(event.sourceLabel||'')+'</small>'+(event.detail?'<p>'+esc(String(event.detail).slice(0,180))+'</p>':'')+'</article>'
+  '<article class="global-student-search-event" data-global-student-target="studentProfileTimeline" role="button" tabindex="0" aria-label="عرض هذا النشاط في الخط الزمني"><strong>'+esc(event.title||event.sourceLabel||'حدث مسجل')+'</strong><small>'+esc(profileTimelineDateLabel(event.date))+' · '+esc(event.sourceLabel||'')+'</small>'+(event.detail?'<p>'+esc(String(event.detail).slice(0,180))+'</p>':'')+'</article>'
  ).join(''):'<p class="muted">لا توجد أنشطة سابقة لعرضها.</p>';
+ output.dataset.studentId=String(target.id);
  output.hidden=false;
  output.innerHTML=
   '<div class="global-student-search-profile-head"><div><h3>'+esc(fullName)+'</h3><p>'+esc([parts.schoolYear,parts.branch,parts.sectionNumber||target.class].filter(Boolean).join(' · ')||'القسم غير محدد')+'</p></div><span class="pill">ملخص الملف</span></div>'+
   '<div class="global-student-search-kpis" aria-label="ملخص الغياب والمتابعة">'+
-   '<div class="global-student-search-kpi"><small>الغيابات</small><strong>'+globalStudentCount(summary.absences)+'</strong><span>غير مبرر: '+globalStudentCount(absence.unjustified)+' · قيد التبرير: '+globalStudentCount(absence.pending)+'</span><span>ساعات معروفة: '+globalStudentCount(summary.absenceHours)+' · مدد غير مسجلة: '+globalStudentCount(summary.unknownAbsenceHours)+'</span></div>'+
-   '<div class="global-student-search-kpi"><small>التأخرات</small><strong>'+globalStudentCount(summary.lateness)+'</strong><span>دقائق معروفة: '+globalStudentCount(summary.latenessMinutes)+' · مدد غير مسجلة: '+globalStudentCount(summary.unknownLatenessMinutes)+'</span></div>'+
-   '<div class="global-student-search-kpi"><small>استدعاءات الأولياء</small><strong>'+globalStudentCount(summary.summons)+'</strong><span>إشعارات غياب: '+globalStudentCount(summary.absenceNotices)+' · تنبيهات: '+globalStudentCount(summary.alerts)+'</span></div>'+
-   '<div class="global-student-search-kpi"><small>المخالفات</small><strong>'+globalStudentCount(summary.violations)+'</strong><span>وقائع مرتبطة بالملف</span></div>'+
-   '<div class="global-student-search-kpi"><small>المتابعات التربوية</small><strong>'+globalStudentCount(summary.followups)+'</strong><span>قيد المتابعة: '+globalStudentCount(summary.followupsPending)+'</span></div>'+
+   '<div class="global-student-search-kpi" data-global-student-target="studentProfileAbsences" role="button" tabindex="0" aria-label="عرض تفاصيل الغيابات"><small>الغيابات</small><strong>'+globalStudentCount(summary.absences)+'</strong><span>غير مبرر: '+globalStudentCount(absence.unjustified)+' · قيد التبرير: '+globalStudentCount(absence.pending)+'</span><span>ساعات معروفة: '+globalStudentCount(summary.absenceHours)+' · مدد غير مسجلة: '+globalStudentCount(summary.unknownAbsenceHours)+'</span></div>'+
+   '<div class="global-student-search-kpi" data-global-student-target="studentProfileLateness" role="button" tabindex="0" aria-label="عرض تفاصيل التأخرات"><small>التأخرات</small><strong>'+globalStudentCount(summary.lateness)+'</strong><span>دقائق معروفة: '+globalStudentCount(summary.latenessMinutes)+' · مدد غير مسجلة: '+globalStudentCount(summary.unknownLatenessMinutes)+'</span></div>'+
+   '<div class="global-student-search-kpi" data-global-student-target="studentProfileDocuments" role="button" tabindex="0" aria-label="عرض الاستدعاءات والوثائق"><small>استدعاءات الأولياء</small><strong>'+globalStudentCount(summary.summons)+'</strong><span>إشعارات غياب: '+globalStudentCount(summary.absenceNotices)+' · تنبيهات: '+globalStudentCount(summary.alerts)+'</span></div>'+
+   '<div class="global-student-search-kpi" data-global-student-target="studentProfileViolations" role="button" tabindex="0" aria-label="عرض تفاصيل المخالفات"><small>المخالفات</small><strong>'+globalStudentCount(summary.violations)+'</strong><span>وقائع مرتبطة بالملف</span></div>'+
+   '<div class="global-student-search-kpi" data-global-student-target="studentProfileFollowups" role="button" tabindex="0" aria-label="عرض تفاصيل المتابعات التربوية"><small>المتابعات التربوية</small><strong>'+globalStudentCount(summary.followups)+'</strong><span>قيد المتابعة: '+globalStudentCount(summary.followupsPending)+'</span></div>'+
   '</div>'+lastMarkup+
   '<div class="global-student-search-recent"><h4>آخر الأنشطة المسجلة</h4>'+events+'</div>'+
   '<div class="global-student-search-actions"><button type="button" class="btn primary" data-global-student-open-profile="'+esc(target.id)+'">فتح الملف الفردي الكامل</button></div>';
@@ -8639,11 +8644,35 @@ $('#globalStudentSearchResults')?.addEventListener('click',event=>{
  $$('#globalStudentSearchResults [data-global-student-id]').forEach(item=>item.setAttribute('aria-pressed',item===button?'true':'false'));
  renderGlobalStudentSearchDetail(id);
 });
-$('#globalStudentSearchDetail')?.addEventListener('click',event=>{
+function openGlobalStudentDetailTarget(studentId,targetId){
+ const sid=String(studentId||'').trim(),target=String(targetId||'').trim();
+ if(!sid||!target||typeof window.studentHistory!=='function')return false;
+ window.studentHistory(sid);
+ const nav=$('#studentProfileNav');
+ if(!nav)return false;
+ const button=Array.from(nav.querySelectorAll('[data-profile-target]')).find(item=>String(item.dataset.profileTarget||'')===target);
+ if(!button)return false;
+ button.click();
+ return true;
+}
+const globalStudentDetail=$('#globalStudentSearchDetail');
+globalStudentDetail?.addEventListener('click',event=>{
+ const targetCard=event.target.closest('[data-global-student-target]');
+ if(targetCard&&globalStudentDetail.contains(targetCard)){
+  openGlobalStudentDetailTarget(globalStudentDetail.dataset.studentId,targetCard.dataset.globalStudentTarget);
+  return;
+ }
  const button=event.target.closest('[data-global-student-open-profile]');if(!button)return;
  const id=String(button.dataset.globalStudentOpenProfile||'');
  const panel=$('#globalStudentSearchPanel');if(panel)panel.scrollIntoView?.({behavior:'smooth',block:'start'});
  if(typeof window.studentHistory==='function')window.studentHistory(id);
+});
+globalStudentDetail?.addEventListener('keydown',event=>{
+ const targetCard=event.target.closest('[data-global-student-target]');
+ if(!targetCard||!globalStudentDetail.contains(targetCard))return;
+ if(event.key!=='Enter'&&event.key!==' ')return;
+ event.preventDefault();
+ openGlobalStudentDetailTarget(globalStudentDetail.dataset.studentId,targetCard.dataset.globalStudentTarget);
 });
 
 // Refresh the leadership view once per minute while it is visible; never poll student data in the background.

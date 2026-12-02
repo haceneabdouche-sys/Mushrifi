@@ -2,15 +2,21 @@
 name: Build Mushrifi APK
 on:
   push:
+    branches:
+      - fix/backup-student-roster-recovery
     paths:
       - 'android/**'
       - 'tests/**'
       - '.github/workflows/build-apk.yml'
   workflow_dispatch:
+concurrency:
+  group: mushrifi-android-debug-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   build:
+    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -29,12 +35,25 @@ jobs:
         with:
           path: ~/.android/mushrifi-debug.keystore
           key: mushrifi-android-debug-signing-v1
-      - name: Ensure persistent debug signing key exists
+      - name: Verify the persistent Mushrifi debug signing identity
+        shell: bash
         run: |
-          mkdir -p "$HOME/.android"
-          if [ ! -f "$HOME/.android/mushrifi-debug.keystore" ]; then
-            keytool -genkeypair -v -keystore "$HOME/.android/mushrifi-debug.keystore" -storetype JKS -storepass android -alias mushrifi -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Mushrifi Debug,O=Mushrifi,C=US"
+          set -euo pipefail
+          KEYSTORE="$HOME/.android/mushrifi-debug.keystore"
+          if [ ! -s "$KEYSTORE" ]; then
+            echo "::error::The saved Mushrifi debug keystore was not restored. Refusing to generate a replacement key because Android would reject it as a package-signature conflict."
+            exit 1
           fi
+          ACTUAL_SHA256="$(keytool -list -v -keystore "$KEYSTORE" -storepass android -alias mushrifi 2>/dev/null | sed -n 's/^[[:space:]]*SHA256: //p' | head -n 1)"
+          EXPECTED_SHA256="D2:6A:A6:EB:A4:BF:B9:1D:70:12:C1:93:28:F9:01:12:51:84:BA:20:01:17:71:75:43:93:61:92:30:F5:FE:43"
+          if [ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]; then
+            echo "::error::The restored debug signing certificate does not match the existing Mushrifi test installation. Refusing to build an incompatible APK."
+            echo "Expected SHA-256: $EXPECTED_SHA256"
+            echo "Actual SHA-256: ${ACTUAL_SHA256:-missing}"
+            exit 1
+          fi
+          chmod 600 "$KEYSTORE"
+          echo "Verified the existing Mushrifi debug signing certificate: $ACTUAL_SHA256"
       - name: Prepare transparent full-color signature logo
         run: |
           python -m pip install --quiet pillow numpy
@@ -257,6 +276,8 @@ jobs:
         run: node tests/protected-backup-archive-stage39.test.cjs
       - name: Run Stage 15 unified student profile workflow tests
         run: node tests/student-profile-hub-stage15.test.cjs
+      - name: Run Stage 44 clickable student summary drill-down tests
+        run: node tests/clickable-student-summary-stage44.test.cjs
       - name: Run Stage 16 WebView navigation policy tests
         run: |
           mkdir -p /tmp/mushrifi-webview-policy
@@ -286,6 +307,8 @@ jobs:
           grep -q 'window.openStudentProfileAttendanceEdit' android/app/src/main/assets/index.html
       - name: Run debug package isolation regression test
         run: node tests/debug-package-isolation.test.cjs
+      - name: Run Stage 45 persistent debug signing identity regression test
+        run: node tests/debug-signing-stability-stage45.test.cjs
       - name: Build Build-75-compatible update APK
         run: gradle --no-daemon -p android assembleDebug
       - name: Name isolated cinematic debug APK
