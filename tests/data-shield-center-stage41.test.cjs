@@ -3,6 +3,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 
 const html=fs.readFileSync('android/app/src/main/assets/index.html','utf8');
+const activity=fs.readFileSync('android/app/src/main/java/dz/mushrifi/app/MainActivity.java','utf8');
 const id='mushrifi-neural-guardian';
 const cssStart=html.indexOf('<style id="'+id+'">');
 const cssEnd=html.indexOf('</style>',cssStart);
@@ -70,7 +71,7 @@ assert.equal(orphanWarning.level,'warning','unresolved historical references are
 const noArchiveWarning=assess({status:'healthy'},{ok:true,unresolvedStudentReferences:0,legacyRecordsWithoutIds:0},{available:true,count:0,latestValid:false},1000000,1000001);
 assert.equal(noArchiveWarning.level,'warning','a missing local snapshot is a warning, not a critical database failure');
 
-assert.match(html,/OPEN_READONLY/,'the shield reuses the existing read-only native database diagnostic');
+assert.match(activity,/SQLiteDatabase\.OPEN_READONLY/,'the shield reuses the existing read-only native database diagnostic');
 assert.match(html,/AndroidBridge.readProtectedBackupSnapshot/,'the shield verifies its newest protected snapshot through the existing verified reader');
 assert.match(html,/AndroidBridge.getLastVerifiedBackupTime/,'the shield reads the verified external backup timestamp');
 assert.match(html,/لا يصلحها أو يحذفها أو يستبدلها/,'the shield explicitly promises no automatic repair or deletion');
