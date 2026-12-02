@@ -2211,6 +2211,42 @@ footer{color:#8facbd!important}
 </style>
 
 
+<style id="mushrifi-neural-guardian">
+.data-shield-panel{position:relative;overflow:hidden;margin-top:14px;border:1px solid rgba(99,230,255,.38);background:linear-gradient(135deg,rgba(4,21,36,.97),rgba(8,42,59,.94));color:#e9f8ff;box-shadow:0 12px 34px rgba(0,0,0,.18)}
+.data-shield-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 20%,rgba(70,239,154,.13),transparent 34%),linear-gradient(115deg,transparent 48%,rgba(99,230,255,.05) 50%,transparent 52%)}
+.data-shield-head,.data-shield-controls,.data-shield-results,.data-shield-footnote{position:relative;z-index:1}
+.data-shield-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.data-shield-emblem{display:grid;place-items:center;width:58px;height:58px;flex:0 0 58px;border:1px solid rgba(99,230,255,.65);border-radius:16px;color:#63e6ff;font-size:36px;text-shadow:0 0 18px rgba(99,230,255,.65);box-shadow:inset 0 0 18px rgba(99,230,255,.12),0 0 22px rgba(99,230,255,.12)}
+.data-shield-title{min-width:180px;flex:1}
+.data-shield-eyebrow{font:700 10px/1.5 Arial,sans-serif;letter-spacing:1.5px;color:#63e6ff}
+.data-shield-title h2{margin:3px 0;color:#f0fbff}
+.data-shield-title p,.data-shield-controls p{margin:3px 0;color:#b9cfda;font-size:12px;line-height:1.7}
+.data-shield-badge{padding:7px 11px;border:1px solid rgba(185,207,218,.35);border-radius:30px;color:#d7e6ed;font-size:12px;white-space:nowrap}
+.data-shield-badge[data-level="healthy"]{border-color:#46ef9a;color:#46ef9a}
+.data-shield-badge[data-level="warning"]{border-color:#ffb15c;color:#ffb15c}
+.data-shield-badge[data-level="critical"]{border-color:#ff6b78;color:#ff8790}
+.data-shield-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 8px;padding-top:12px;border-top:1px solid rgba(185,207,218,.16)}
+.data-shield-controls .btn{flex:0 0 auto}
+.data-shield-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.data-shield-check{min-width:0;padding:10px;border:1px solid rgba(185,207,218,.2);border-radius:10px;background:rgba(255,255,255,.035)}
+.data-shield-check strong{display:block;color:#eaf8ff;font-size:12px}
+.data-shield-check span{display:block;margin-top:4px;color:#bdd1dc;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.data-shield-check[data-state="ok"]{border-inline-start:3px solid #46ef9a}
+.data-shield-check[data-state="warning"]{border-inline-start:3px solid #ffb15c}
+.data-shield-check[data-state="critical"]{border-inline-start:3px solid #ff6b78}
+.data-shield-check[data-state="unknown"]{border-inline-start:3px solid #8fa7b6}
+.data-shield-footnote{display:block;margin-top:10px;color:#98b2c0;font-size:10px;line-height:1.7}
+.data-shield-panel[data-level="healthy"]{border-color:rgba(70,239,154,.5)}
+.data-shield-panel[data-level="warning"]{border-color:rgba(255,177,92,.65)}
+.data-shield-panel[data-level="critical"]{border-color:rgba(255,107,120,.8);box-shadow:0 0 24px rgba(255,107,120,.12)}
+.data-shield-panel[data-level="healthy"] .data-shield-emblem{color:#46ef9a;border-color:#46ef9a}
+.data-shield-panel[data-level="warning"] .data-shield-emblem{color:#ffb15c;border-color:#ffb15c}
+.data-shield-panel[data-level="critical"] .data-shield-emblem{color:#ff8790;border-color:#ff6b78}
+@media(max-width:600px){.data-shield-results{grid-template-columns:1fr}.data-shield-head{align-items:flex-start}.data-shield-badge{margin-inline-start:auto}}
+@media(prefers-reduced-motion:no-preference){.data-shield-emblem{animation:mushrifi-shield-pulse 4s ease-in-out infinite}@keyframes mushrifi-shield-pulse{0%,100%{box-shadow:inset 0 0 18px rgba(99,230,255,.12),0 0 12px rgba(99,230,255,.1)}50%{box-shadow:inset 0 0 24px rgba(99,230,255,.2),0 0 24px rgba(99,230,255,.25)}}}
+@media(prefers-reduced-motion:reduce){.data-shield-emblem{animation:none}}
+@media print{.data-shield-panel{display:none!important}}
+</style>
 </head>
 <body>
 <header><div><h1 class="app-title">مُشرفي</h1><p class="school-info" id="schoolHeaderName">ثانوية الشيخ بوعمامة</p><p class="school-info school-location" id="schoolHeaderLocation">بوسكن – ولاية المدية</p><div class="credit-wrap"><span class="credit-name-wrap"><p class="credit" dir="ltr">ABDOUCHE HACENE</p><svg class="credit-name-glint" viewBox="0 0 360 48" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="mushrifi-glint-glow" x="-180%" y="-180%" width="460%" height="460%"><feGaussianBlur stdDeviation="2.4" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-name-trace" d="M 5 27 C 22 19 40 20 57 26 S 91 33 111 26 S 145 19 165 25 S 199 33 220 26 S 255 19 276 25 S 316 32 337 25 S 350 23 356 25" fill="none"/><g class="glint-point"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-name-trace"/></animateMotion><path d="M0-7 L2-2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2-2 Z"/><circle class="glint-core" r="2.1"/></g></svg></span><span class="credit-rule" aria-hidden="true"></span><span class="credit-signature-wrap"><img class="credit-signature" src="./signature-color.png" alt="إمضاء Abdouche Hacene"><svg class="credit-signature-glint" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="mushrifi-signature-halo"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".18" stop-color="#fff9d9" stop-opacity=".98"/><stop offset=".46" stop-color="#ffd36a" stop-opacity=".72"/><stop offset="1" stop-color="#ffc247" stop-opacity="0"/></radialGradient><filter id="mushrifi-signature-glow" x="-300%" y="-300%" width="700%" height="700%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="soft"/><feGaussianBlur in="SourceGraphic" stdDeviation="5.2" result="wide"/><feMerge><feMergeNode in="wide"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-signature-upper" d="M 12 144 C 55 144 109 146 162 150 S 278 159 332 145 C 386 133 438 111 449 79 C 461 45 440 20 405 17 C 362 14 339 43 331 81 C 325 107 325 130 325 151" fill="none"/><path id="mushrifi-signature-left" d="M 55 314 C 40 306 43 268 55 235 C 78 183 111 115 140 58 C 155 28 170 18 183 34 C 203 60 214 120 215 170 C 216 196 217 213 218 224" fill="none"/><path id="mushrifi-signature-middle" d="M 118 305 C 136 268 159 242 177 248 C 196 253 211 294 229 310 C 245 287 258 250 277 249 C 295 247 315 286 333 310 C 344 327 357 339 370 342 C 358 300 352 249 348 198 C 345 175 344 158 344 148" fill="none"/><path id="mushrifi-signature-sweep" d="M 42 309 C 100 308 164 309 224 310 C 302 311 383 306 454 302 C 471 301 477 306 463 319 C 430 344 382 364 332 385 C 264 415 195 445 131 468 C 108 478 91 469 92 449 C 94 417 108 369 128 311" fill="none"/><g class="glint-point signature-glint-point" data-glint="1"><animateMotion dur="6.6s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="2"><animateMotion dur="6.6s" begin="-2.2s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="3"><animateMotion dur="6.6s" begin="-4.4s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="4"><animateMotion dur="7.1s" begin="-0.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="5"><animateMotion dur="7.1s" begin="-4.35s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="6"><animateMotion dur="6.4s" begin="-0.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="7"><animateMotion dur="6.4s" begin="-3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="8"><animateMotion dur="7.4s" begin="-0.7s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="9"><animateMotion dur="7.4s" begin="-3.15s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="10"><animateMotion dur="7.4s" begin="-5.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g></svg></span></div>
@@ -2341,6 +2377,25 @@ footer{color:#8facbd!important}
    </div>
   </details>
  </div>
+</section>
+<section class="panel data-shield-panel" id="dataShieldPanel" data-level="unknown" aria-labelledby="dataShieldHeading">
+ <div class="data-shield-head">
+  <div class="data-shield-emblem" aria-hidden="true">⬡</div>
+  <div class="data-shield-title">
+   <span class="data-shield-eyebrow">NEURAL GUARDIAN · READ ONLY</span>
+   <h2 id="dataShieldHeading">درع البيانات</h2>
+   <p>مراقبة موحّدة لسلامة قاعدة البيانات ومعرّفات التلاميذ والنسخ الاحتياطية.</p>
+  </div>
+  <span class="data-shield-badge" id="dataShieldBadge" data-level="unknown">لم يُفحص بعد</span>
+ </div>
+ <div class="data-shield-controls">
+  <p id="dataShieldSummary">لم يُجرَ فحص شامل بعد. الفحص التالي يقرأ البيانات فقط ولا يصلحها أو يحذفها أو يستبدلها.</p>
+  <button type="button" class="btn primary" id="runDataShield">فحص شامل الآن</button>
+ </div>
+ <div class="data-shield-results" id="dataShieldResults" role="status" aria-live="polite">
+  <p class="muted">اضغط فحص شامل لعرض حالة قاعدة البيانات والسجلات وأرشيف الحماية والنسخة الخارجية في تقرير واحد.</p>
+ </div>
+ <small class="data-shield-footnote">لا يعتبر تشابه أسماء التلاميذ تكراراً. لا ينفّذ الدرع أي إصلاح تلقائي؛ يعرض الخلل المثبت والحل المقترح فقط.</small>
 </section>
 <details class="home-secondary-disclosure" id="absenceStageDetails">
  <summary><span><strong id="absenceStageDashboardHeading">متابعة الغياب: مساران مستقلان</strong><small>المادة 17 للتكرار الشهري · المادة 21 للغياب المتواصل</small></span><span class="pill" id="absenceStageAlertCount">0 حالة</span></summary>
@@ -6993,16 +7048,141 @@ function ensureDailyProtectedBackup(){
 })();
 let pendingDatabaseHealthId='';
 let databaseHealthCheckSequence=0;
+let pendingDataShieldContext=null;
+
+function assessDataShield(databaseHealth,identity,archive,externalBackupAt,now){
+ const checks=[];
+ let critical=false,warning=false;
+ const nativeStatus=String(databaseHealth&&databaseHealth.status||'error');
+ if(nativeStatus==='healthy'){
+  checks.push({label:'قاعدة بيانات الهاتف',state:'ok',detail:'اجتاز SQLite وفحص البنية والبيانات المشفّرة.'});
+ }else if(nativeStatus==='warning'){
+  warning=true;
+  checks.push({label:'قاعدة بيانات الهاتف',state:'warning',detail:String(databaseHealth.message||'توجد ملاحظة تحتاج المراجعة.')});
+ }else{
+  critical=true;
+  checks.push({label:'قاعدة بيانات الهاتف',state:'critical',detail:'تعذّر اجتياز الفحص الأصلي للقراءة فقط. لا تحذف التطبيق أو تمسح بياناته.'});
+ }
+
+ if(identity&&identity.ok===false){
+  critical=true;
+  checks.push({label:'معرّفات التلاميذ والسجلات',state:'critical',detail:(identity.blockers||[]).join(' ')||'توجد معرّفات متعارضة أو مفقودة.'});
+ }else if(identity){
+  const unresolved=Number(identity.unresolvedStudentReferences||0);
+  const legacy=Number(identity.legacyRecordsWithoutIds||0);
+  if(unresolved||legacy){
+   warning=true;
+   checks.push({label:'روابط السجلات القديمة',state:'warning',detail:(unresolved?'مراجع غير مرتبطة: '+unresolved+'. ':'')+(legacy?'سجلات قديمة دون معرّف مستقل: '+legacy+'.':'')});
+  }else{
+   checks.push({label:'معرّفات التلاميذ والسجلات',state:'ok',detail:'لا توجد معرّفات مكررة أو ناقصة في الفحص الحالي.'});
+  }
+ }else{
+  warning=true;
+  checks.push({label:'معرّفات التلاميذ والسجلات',state:'unknown',detail:'تعذّر إكمال فحص المعرّفات في الذاكرة.'});
+ }
+
+ if(!archive||!archive.available){
+  warning=true;
+  checks.push({label:'أرشيف الحماية المشفّر',state:'warning',detail:'تعذّر الوصول إلى أرشيف الحماية المحلي.'});
+ }else if(!archive.count){
+  warning=true;
+  checks.push({label:'أرشيف الحماية المشفّر',state:'warning',detail:'لا توجد نقاط حماية محلية؛ أنشئ نسخة خارجية محفوظة أيضاً.'});
+ }else if(!archive.latestValid){
+  warning=true;
+  checks.push({label:'أرشيف الحماية المشفّر',state:'warning',detail:'تعذّر التحقق من أحدث نقطة حماية. بقيت النسخ الأخرى دون تغيير.'});
+ }else if(archive.latestIdentity&&archive.latestIdentity.ok===false){
+  warning=true;
+  checks.push({label:'أحدث نقطة حماية',state:'warning',detail:'النقطة قابلة للقراءة لكن فحص معرّفاتها يحتاج مراجعة قبل الاستعادة.'});
+ }else{
+  checks.push({label:'أرشيف الحماية المشفّر',state:'ok',detail:'أحدث نقطة حماية فُك تشفيرها واجتازت فحص البصمة.'});
+ }
+
+ const stamp=Number(externalBackupAt||0);
+ if(!stamp){
+  warning=true;
+  checks.push({label:'النسخة الخارجية',state:'warning',detail:'لم يُسجّل تصدير خارجي تم التحقق منه بعد.'});
+ }else{
+  const age=Math.max(0,Math.floor((Number(now||Date.now())-stamp)/86400000));
+  if(age>=7){
+   warning=true;
+   checks.push({label:'النسخة الخارجية',state:'warning',detail:'آخر نسخة تم التحقق منها منذ '+age+' يوم؛ يُنصح بتصدير نسخة حديثة.'});
+  }else{
+   checks.push({label:'النسخة الخارجية',state:'ok',detail:'آخر نسخة خارجية مؤكدة منذ '+age+' يوم.'});
+  }
+ }
+ return {level:critical?'critical':warning?'warning':'healthy',checks,studentCount:Array.isArray(db&&db.students)?db.students.length:0};
+}
+
+function renderDataShield(report){
+ const panel=$('#dataShieldPanel'),badge=$('#dataShieldBadge'),summary=$('#dataShieldSummary'),results=$('#dataShieldResults');
+ if(!panel||!badge||!summary||!results)return;
+ const level=['healthy','warning','critical'].includes(report&&report.level)?report.level:'warning';
+ const labels={healthy:'سليم',warning:'يحتاج انتباهاً',critical:'خطر مثبت'};
+ panel.dataset.level=level;badge.dataset.level=level;badge.textContent=labels[level];
+ summary.textContent=level==='healthy'
+  ?'اجتازت العناصر المفحوصة اختبارات السلامة. لم تُعدّل أي بيانات.'
+  :level==='critical'
+   ?'اكتُشف خلل جوهري في قاعدة البيانات أو معرّفاتها. أوقف أي حذف أو استعادة غير مدروسة.'
+   :'الفحص لم يثبت فقداً مباشراً، لكنه رصد نقاطاً تحتاج مراجعة أو نسخة احتياطية حديثة.';
+ results.replaceChildren();
+ (Array.isArray(report&&report.checks)?report.checks:[]).forEach(item=>{
+  const card=document.createElement('div');card.className='data-shield-check';card.dataset.state=item.state||'unknown';
+  const heading=document.createElement('strong');heading.textContent=item.label||'فحص';
+  const detail=document.createElement('span');detail.textContent=item.detail||'—';
+  card.append(heading,detail);results.appendChild(card);
+ });
+ if(report&&Number.isFinite(report.studentCount)){
+  const count=document.createElement('p');count.className='muted';count.textContent='عدد ملفات التلاميذ الموجودة في الذاكرة: '+report.studentCount+' · هذا الرقم للمقارنة فقط ولا يُستخدم لتعديل القائمة.';
+  results.appendChild(count);
+ }
+}
+
+function collectDataShieldContext(){
+ const identity=typeof inspectBackupIdentityIntegrity==='function'?inspectBackupIdentityIntegrity(db):null;
+ const archive={available:false,count:0,latestValid:false,latestAt:0,latestIdentity:null};
+ let externalBackupAt=0;
+ try{
+  if(window.AndroidBridge&&typeof AndroidBridge.listProtectedBackupSnapshots==='function'){
+   const snapshots=JSON.parse(String(AndroidBridge.listProtectedBackupSnapshots()||'[]'));
+   if(!Array.isArray(snapshots))throw new Error('صيغة أرشيف غير صالحة');
+   archive.available=true;archive.count=snapshots.length;
+   if(snapshots.length){
+    const latest=snapshots[0];archive.latestAt=Number(latest.createdAt||0);
+    if(typeof AndroidBridge.readProtectedBackupSnapshot==='function'){
+     const raw=AndroidBridge.readProtectedBackupSnapshot(String(latest.id||''));
+     if(raw){
+      const payload=JSON.parse(String(raw));
+      archive.latestIdentity=typeof inspectBackupIdentityIntegrity==='function'?inspectBackupIdentityIntegrity(payload):null;
+      archive.latestValid=true;
+     }
+    }
+   }
+  }
+ }catch(error){
+  archive.available=true;archive.error=String(error&&error.message||'تعذر قراءة الأرشيف');
+ }
+ try{
+  if(window.AndroidBridge&&typeof AndroidBridge.getLastVerifiedBackupTime==='function')
+   externalBackupAt=Number(AndroidBridge.getLastVerifiedBackupTime()||0);
+ }catch(_){}
+ return {identity,archive,externalBackupAt};
+}
+
 window.onMushrifiDatabaseHealth=(callbackId,result)=>{
  if(!callbackId||callbackId!==pendingDatabaseHealthId)return;
  pendingDatabaseHealthId='';
  const button=$('#inspectDatabaseHealth'),box=$('#databaseIntegrityStatus');
  if(button){button.disabled=false;button.textContent='فحص سلامة قاعدة بيانات الهاتف';}
- if(!box)return;
- const status=result&&['healthy','warning','error'].includes(result.status)?result.status:'error';
- box.dataset.healthStatus=status;
- const lead=status==='healthy'?'سلامة قاعدة البيانات: سليمة. ':status==='warning'?'تنبيه فحص قاعدة البيانات: ':'تعذر التحقق من سلامة قاعدة البيانات: ';
- box.textContent=lead+String(result&&result.message||'لم تصل نتيجة فحص موثوقة.');
+ if(box){
+  const status=result&&['healthy','warning','error'].includes(result.status)?result.status:'error';
+  box.dataset.healthStatus=status;
+  const lead=status==='healthy'?'سلامة قاعدة البيانات: سليمة. ':status==='warning'?'تنبيه فحص قاعدة البيانات: ':'تعذر التحقق من سلامة قاعدة البيانات: ';
+  box.textContent=lead+String(result&&result.message||'لم تصل نتيجة فحص موثوقة.');
+ }
+ if(pendingDataShieldContext&&pendingDataShieldContext.callbackId===callbackId){
+  const context=pendingDataShieldContext;pendingDataShieldContext=null;
+  renderDataShield(assessDataShield(result,context.identity,context.archive,context.externalBackupAt,Date.now()));
+ }
 };
 $('#inspectDatabaseHealth')?.addEventListener('click',()=>{
  const button=$('#inspectDatabaseHealth'),box=$('#databaseIntegrityStatus');
@@ -7017,10 +7197,39 @@ $('#inspectDatabaseHealth')?.addEventListener('click',()=>{
  if(box){box.dataset.healthStatus='checking';box.textContent='يُفحص ملف SQLite والسجل المشفّر ونقطة التراجع دون تعديل البيانات...';}
  try{AndroidBridge.inspectDatabaseHealth(callbackId);}
  catch(error){
-  pendingDatabaseHealthId='';
+  pendingDatabaseHealthId='';pendingDataShieldContext=null;
   if(button){button.disabled=false;button.textContent='فحص سلامة قاعدة بيانات الهاتف';}
   if(box){box.dataset.healthStatus='error';box.textContent='تعذر بدء الفحص. لم تتغير بياناتك.';}
  }
+});
+
+$('#runDataShield')?.addEventListener('click',()=>{
+ const button=$('#runDataShield'),badge=$('#dataShieldBadge'),summary=$('#dataShieldSummary'),results=$('#dataShieldResults');
+ if(pendingDatabaseHealthId){if(summary)summary.textContent='يوجد فحص قيد التنفيذ؛ انتظر نتيجته قبل بدء فحص آخر.';return;}
+ if(!(window.AndroidBridge&&typeof AndroidBridge.inspectDatabaseHealth==='function')){
+  renderDataShield({level:'warning',studentCount:Array.isArray(db&&db.students)?db.students.length:0,checks:[
+   {label:'قاعدة بيانات الهاتف',state:'unknown',detail:'الفحص الأصلي متاح داخل تطبيق Android فقط.'}
+  ]});return;
+ }
+ const callbackId='mushrifi-shield-'+(++databaseHealthCheckSequence);
+ let context;
+ try{context=collectDataShieldContext();}
+ catch(error){context={identity:null,archive:{available:false,count:0,latestValid:false},externalBackupAt:0};}
+ pendingDataShieldContext={...context,callbackId};
+ pendingDatabaseHealthId=callbackId;
+ if(button){button.disabled=true;button.textContent='جارٍ فحص الدرع...';}
+ if(badge){badge.textContent='جارٍ الفحص';badge.dataset.level='unknown';}
+ if(summary)summary.textContent='يُفحص SQLite ومعرّفات السجلات وأحدث نقطة حماية والنسخة الخارجية. لا توجد أي عملية كتابة.';
+ if(results)results.replaceChildren();
+ try{AndroidBridge.inspectDatabaseHealth(callbackId);}
+ catch(error){
+  pendingDatabaseHealthId='';pendingDataShieldContext=null;
+  if(button){button.disabled=false;button.textContent='فحص شامل الآن';}
+  renderDataShield({level:'critical',studentCount:Array.isArray(db&&db.students)?db.students.length:0,checks:[
+   {label:'قاعدة بيانات الهاتف',state:'critical',detail:'تعذّر بدء الفحص الأصلي. لم تُجرَ أي كتابة أو عملية إصلاح.'}
+  ]});
+ }
+ if(button)button.disabled=false;
 });
 $('#exportData').onclick=async()=>{
  if(!licenseReadOnly&&!save()){alert('تعذر تجهيز النسخة الاحتياطية لأن حفظ البيانات لم يكتمل. لم يتم إنشاء ملف فارغ.');return;}
