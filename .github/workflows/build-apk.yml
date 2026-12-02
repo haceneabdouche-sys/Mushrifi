@@ -279,13 +279,13 @@ jobs:
         run: node tests/debug-package-isolation.test.cjs
       - name: Build Build-75-compatible update APK
         run: gradle --no-daemon -p android assembleDebug
-      - name: Name compatible update APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Mushrifi-2.6-compatible-update.apk
-      - name: Upload Build-75-compatible update APK
+      - name: Name isolated cinematic debug APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Mushrifi-2.6-cinematic-debug.apk
+      - name: Upload isolated cinematic debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: mushrifi-compatible-update
-          path: Mushrifi-2.6-compatible-update.apk
+          name: mushrifi-cinematic-debug-isolated
+          path: Mushrifi-2.6-cinematic-debug.apk
           if-no-files-found: error
           retention-days: 30
 
