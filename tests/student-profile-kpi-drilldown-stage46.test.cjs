@@ -32,7 +32,7 @@ const navEnd=profile.indexOf('</nav>',navStart);
 assert.ok(navStart>=0&&navEnd>navStart,'the profile navigation is present');
 const nav=profile.slice(navStart,navEnd);
 for(const [target] of mappings){
- assert.ok(nav.includes('data-profile-kpi-target="'+target+'"'),
+ assert.ok(nav.includes('data-profile-target="'+target+'"'),
   'there is an existing navigation button for '+target);
 }
 const handlerStart=profile.indexOf("const profileNav=$('#studentProfileNav');");
