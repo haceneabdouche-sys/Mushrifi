@@ -1571,6 +1571,208 @@ header .credit-wrap .credit-signature{transform:translateZ(18px)!important;backf
  .yesterday-absence-head h2{font-size:15px}
 }
 </style>
+
+<style id="mushrifi-cinematic-digital-command-center">
+:root{
+ --hud-cyan:#63e6ff;--hud-blue:#39a8e8;--hud-violet:#9c91ff;
+ --hud-gold:#edcb7e;--hud-night:#071827;--hud-panel:#0b2235;
+}
+html{scroll-behavior:smooth}
+body{
+ color:#e7f5fb;
+ background:
+  radial-gradient(ellipse at 8% 4%,rgba(43,186,226,.14),transparent 34%),
+  radial-gradient(ellipse at 92% 9%,rgba(112,91,235,.12),transparent 32%),
+  linear-gradient(180deg,#081a2b 0%,#0b2235 48%,#102b40 100%);
+}
+body::after{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.15;
+ background-image:linear-gradient(rgba(87,214,246,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(87,214,246,.13) 1px,transparent 1px);
+ background-size:36px 36px;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.65) 48%,transparent 92%);
+ mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.65) 48%,transparent 92%);
+}
+header{
+ background:linear-gradient(120deg,#061725 0%,#0c2a40 54%,#123c54 100%)!important;
+ border-bottom:1px solid rgba(99,230,255,.46)!important;
+ box-shadow:0 8px 30px rgba(0,0,0,.28),0 1px 18px rgba(55,199,240,.08)!important;
+}
+header h1{text-shadow:0 0 18px rgba(99,230,255,.22)}
+#nav{
+ background:linear-gradient(110deg,rgba(5,19,31,.97),rgba(9,34,52,.96))!important;
+ border:1px solid rgba(99,230,255,.25)!important;
+ border-bottom-color:rgba(237,203,126,.45)!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+#nav>button{
+ color:#c7e0ec!important;border-color:rgba(99,230,255,.08)!important;
+ text-shadow:0 0 10px rgba(99,230,255,.12);
+ transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease!important;
+}
+#nav>button.active{
+ color:#f0fcff!important;
+ background:linear-gradient(135deg,rgba(27,130,166,.32),rgba(84,86,168,.24))!important;
+ border-color:rgba(99,230,255,.52)!important;
+ box-shadow:inset 0 0 16px rgba(66,204,242,.12),0 0 18px rgba(61,190,228,.16),inset 0 -2px 0 var(--hud-gold)!important;
+}
+#nav>button:not(.active):hover{
+ color:#fff!important;background:rgba(68,194,226,.10)!important;
+ border-color:rgba(99,230,255,.28)!important;
+}
+.nav-author-engraving{filter:drop-shadow(0 0 10px rgba(99,230,255,.12))}
+.page-context-bar{
+ background:rgba(7,25,40,.94)!important;color:#e7f5fb!important;
+ border:1px solid rgba(99,230,255,.24)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.2)!important;
+}
+.page-context-copy strong,.page-context-copy small{color:#e7f5fb!important}
+#home .home-heading.panel{
+ position:relative;isolation:isolate;overflow:hidden;min-height:146px;
+ display:flex;align-items:center;justify-content:space-between;gap:18px;
+ border:1px solid rgba(99,230,255,.48)!important;border-radius:20px!important;
+ background:
+  radial-gradient(circle at 85% 48%,rgba(36,181,216,.17),transparent 28%),
+  linear-gradient(118deg,rgba(7,25,41,.98),rgba(11,43,64,.96) 58%,rgba(18,44,78,.96))!important;
+ box-shadow:0 14px 34px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 26px rgba(68,195,231,.07)!important;
+}
+#home .home-heading.panel::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:220px;height:220px;right:-68px;top:-88px;border-radius:50%;
+ border:1px solid rgba(99,230,255,.25);
+ box-shadow:0 0 0 13px rgba(99,230,255,.035),0 0 0 27px rgba(99,230,255,.025),0 0 42px rgba(45,196,239,.12);
+ animation:mushrifi-hud-orbit 26s linear infinite;
+}
+#home .home-heading.panel::after{
+ content:"MUSHRIFI  /  DIGITAL SCHOOL COMMAND";
+ position:absolute;left:15px;bottom:10px;direction:ltr;
+ color:rgba(134,218,241,.62);font:700 9px/1.4 ui-monospace,Consolas,monospace;
+ letter-spacing:1.5px;pointer-events:none;
+}
+#home .home-heading>div{position:relative;z-index:1;min-width:0}
+#home .home-heading h2{color:#effbff!important;text-shadow:0 0 20px rgba(77,211,243,.16)}
+#home .home-heading .muted{color:#b5d1df!important}
+#home .home-eyebrow{
+ color:var(--hud-cyan)!important;text-shadow:0 0 12px rgba(99,230,255,.36);
+ letter-spacing:1px;
+}
+#voiceAssistant.voice-launch{position:relative;z-index:2}
+#voiceAssistant .voice-mic-button{
+ position:relative;isolation:isolate;overflow:visible;
+ border:1px solid rgba(133,237,255,.9)!important;
+ background:radial-gradient(circle at 35% 25%,#278eb1 0%,#155273 44%,#101f5a 100%)!important;
+ color:#fff!important;
+ box-shadow:0 0 0 5px rgba(99,230,255,.07),0 0 24px rgba(52,199,238,.3),inset 0 0 17px rgba(198,247,255,.18)!important;
+}
+#voiceAssistant .voice-mic-button::before,#voiceAssistant .voice-mic-button::after{
+ content:"";position:absolute;inset:-9px;border:1px solid rgba(99,230,255,.58);
+ border-radius:50%;pointer-events:none;animation:mushrifi-hud-pulse 3s ease-in-out infinite;
+}
+#voiceAssistant .voice-mic-button::after{
+ inset:-16px;border-color:rgba(157,145,255,.43);border-style:dashed;
+ animation:mushrifi-hud-orbit 14s linear infinite;
+}
+#voiceAssistant .voice-status{color:#b9d8e5!important}
+#home .global-student-search,#home .home-quick-actions{
+ background:linear-gradient(145deg,rgba(8,29,46,.96),rgba(12,39,58,.94))!important;
+ border:1px solid rgba(99,230,255,.22)!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.05)!important;
+ color:#e7f5fb!important;
+}
+#home .global-student-search h2,#home .home-quick-actions h2{color:#eaf9ff!important}
+#home .global-student-search .muted,#home .home-quick-actions small,
+#home .global-student-search-status{color:#a9c5d4!important}
+#home .global-student-search input{
+ color:#ecf9ff!important;background:rgba(3,17,29,.72)!important;
+ border-color:rgba(99,230,255,.28)!important;
+}
+#home .global-student-search input::placeholder{color:#8eacbb!important}
+#home .global-student-search input:focus{
+ border-color:var(--hud-cyan)!important;box-shadow:0 0 0 3px rgba(99,230,255,.13),0 0 18px rgba(99,230,255,.1)!important;
+}
+#home .home-quick-actions .tile{
+ position:relative;overflow:hidden;
+ border:1px solid rgba(99,230,255,.23)!important;border-radius:14px!important;
+ background:linear-gradient(145deg,rgba(19,57,79,.95),rgba(13,35,57,.98))!important;
+ color:#e9f9ff!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.055),inset 0 -12px 22px rgba(0,0,0,.12)!important;
+}
+#home .home-quick-actions .tile b{color:#effbff!important}
+#home .home-quick-actions .tile small{color:#a9cbd9!important}
+#home .home-quick-actions .tile:hover{
+ border-color:rgba(99,230,255,.66)!important;
+ box-shadow:inset 0 0 22px rgba(64,199,232,.10),0 0 19px rgba(58,192,228,.13)!important;
+ transform:translateY(-3px);
+}
+#home .home-leadership-pulse{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(99,230,255,.42)!important;
+ background:linear-gradient(122deg,#061a2a 0%,#0b3048 58%,#182d61 100%)!important;
+ box-shadow:0 15px 36px rgba(0,0,0,.27),inset 0 0 28px rgba(64,190,233,.08)!important;
+}
+#home .home-leadership-pulse::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+ background-image:linear-gradient(rgba(99,230,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(99,230,255,.10) 1px,transparent 1px);
+ background-size:27px 27px;
+}
+#home .home-leadership-pulse::after{
+ content:"";position:absolute;z-index:0;top:-45%;bottom:-45%;left:-28%;width:20%;
+ pointer-events:none;opacity:.28;transform:skewX(-22deg);
+ background:linear-gradient(90deg,transparent,rgba(110,230,255,.28),transparent);
+ animation:mushrifi-hud-scan 11s ease-in-out infinite;
+}
+#home .home-pulse-main,#home .home-pulse-side{position:relative;z-index:1}
+#home .home-pulse-side{
+ border-color:rgba(99,230,255,.24)!important;
+ background:rgba(5,22,39,.50)!important;
+ box-shadow:inset 0 0 22px rgba(99,230,255,.045);
+}
+#home .home-pulse-status{box-shadow:0 0 13px rgba(99,230,255,.08)}
+#home .home-pulse-metrics>div{
+ border:1px solid rgba(99,230,255,.17);
+ background:rgba(2,18,31,.38)!important;
+}
+#home .home-pulse-metrics strong{text-shadow:0 0 13px rgba(99,230,255,.20)}
+#home .home-kpis .stat,#home .home-monthly-summary .stat,#home .dashboard-today .stat{
+ border-color:rgba(99,230,255,.22)!important;
+ background:linear-gradient(145deg,rgba(10,34,52,.97),rgba(14,46,66,.95))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 19px rgba(0,0,0,.16)!important;
+}
+#home .home-kpis .stat small,#home .home-monthly-summary .stat small,
+#home .dashboard-today .stat small{color:#a8c7d6!important}
+#home .home-kpis .stat strong,#home .home-monthly-summary .stat strong,
+#home .dashboard-today .stat strong{color:#e9fbff!important;text-shadow:0 0 14px rgba(99,230,255,.18)}
+#home .upcoming-item{
+ border-color:rgba(99,230,255,.2)!important;
+ background:rgba(7,28,45,.78)!important;color:#e6f6fc!important;
+}
+#home .upcoming-item strong{color:#e8faff!important}
+#home .upcoming-item small{color:#aac6d5!important}
+#home .home-secondary-disclosure>summary{color:#c7e5f0!important}
+#home .home-monthly-summary h2{color:#eaf8fd!important}
+#home .home-monthly-summary .smart-trend{color:#9ebdcd!important}
+@keyframes mushrifi-hud-orbit{to{transform:rotate(360deg)}}
+@keyframes mushrifi-hud-pulse{0%,100%{transform:scale(.94);opacity:.58}50%{transform:scale(1.06);opacity:1}}
+@keyframes mushrifi-hud-scan{0%,12%{transform:translateX(0) skewX(-22deg)}82%,100%{transform:translateX(720%) skewX(-22deg)}}
+@media(max-width:700px){
+ body::after{background-size:28px 28px;opacity:.11}
+ #home .home-heading.panel{min-height:126px;padding:13px!important;gap:10px}
+ #home .home-heading.panel::before{width:170px;height:170px;right:-66px;top:-60px}
+ #home .home-heading.panel::after{font-size:7px;left:10px;bottom:7px;letter-spacing:1px}
+ #home .home-heading h2{font-size:18px}
+ #voiceAssistant .voice-mic-button{width:46px;height:46px;min-height:46px}
+ #voiceAssistant .voice-mic-button::after{inset:-12px}
+ #home .home-quick-actions .tile{min-height:82px;padding:12px 8px}
+ #home .home-pulse-side{background:rgba(5,22,39,.62)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ #home .home-heading.panel::before,#voiceAssistant .voice-mic-button::before,
+ #voiceAssistant .voice-mic-button::after,#home .home-leadership-pulse::after{
+  animation:none!important;
+ }
+}
+</style>
+
 </head>
 <body>
 <header><div><h1 class="app-title">مُشرفي</h1><p class="school-info" id="schoolHeaderName">ثانوية الشيخ بوعمامة</p><p class="school-info school-location" id="schoolHeaderLocation">بوسكن – ولاية المدية</p><div class="credit-wrap"><span class="credit-name-wrap"><p class="credit" dir="ltr">ABDOUCHE HACENE</p><svg class="credit-name-glint" viewBox="0 0 360 48" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="mushrifi-glint-glow" x="-180%" y="-180%" width="460%" height="460%"><feGaussianBlur stdDeviation="2.4" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-name-trace" d="M 5 27 C 22 19 40 20 57 26 S 91 33 111 26 S 145 19 165 25 S 199 33 220 26 S 255 19 276 25 S 316 32 337 25 S 350 23 356 25" fill="none"/><g class="glint-point"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-name-trace"/></animateMotion><path d="M0-7 L2-2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2-2 Z"/><circle class="glint-core" r="2.1"/></g></svg></span><span class="credit-rule" aria-hidden="true"></span><span class="credit-signature-wrap"><img class="credit-signature" src="./signature-color.png" alt="إمضاء Abdouche Hacene"><svg class="credit-signature-glint" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="mushrifi-signature-halo"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".18" stop-color="#fff9d9" stop-opacity=".98"/><stop offset=".46" stop-color="#ffd36a" stop-opacity=".72"/><stop offset="1" stop-color="#ffc247" stop-opacity="0"/></radialGradient><filter id="mushrifi-signature-glow" x="-300%" y="-300%" width="700%" height="700%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="soft"/><feGaussianBlur in="SourceGraphic" stdDeviation="5.2" result="wide"/><feMerge><feMergeNode in="wide"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-signature-upper" d="M 12 144 C 55 144 109 146 162 150 S 278 159 332 145 C 386 133 438 111 449 79 C 461 45 440 20 405 17 C 362 14 339 43 331 81 C 325 107 325 130 325 151" fill="none"/><path id="mushrifi-signature-left" d="M 55 314 C 40 306 43 268 55 235 C 78 183 111 115 140 58 C 155 28 170 18 183 34 C 203 60 214 120 215 170 C 216 196 217 213 218 224" fill="none"/><path id="mushrifi-signature-middle" d="M 118 305 C 136 268 159 242 177 248 C 196 253 211 294 229 310 C 245 287 258 250 277 249 C 295 247 315 286 333 310 C 344 327 357 339 370 342 C 358 300 352 249 348 198 C 345 175 344 158 344 148" fill="none"/><path id="mushrifi-signature-sweep" d="M 42 309 C 100 308 164 309 224 310 C 302 311 383 306 454 302 C 471 301 477 306 463 319 C 430 344 382 364 332 385 C 264 415 195 445 131 468 C 108 478 91 469 92 449 C 94 417 108 369 128 311" fill="none"/><g class="glint-point signature-glint-point" data-glint="1"><animateMotion dur="6.6s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="2"><animateMotion dur="6.6s" begin="-2.2s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="3"><animateMotion dur="6.6s" begin="-4.4s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="4"><animateMotion dur="7.1s" begin="-0.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="5"><animateMotion dur="7.1s" begin="-4.35s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="6"><animateMotion dur="6.4s" begin="-0.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="7"><animateMotion dur="6.4s" begin="-3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="8"><animateMotion dur="7.4s" begin="-0.7s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="9"><animateMotion dur="7.4s" begin="-3.15s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="10"><animateMotion dur="7.4s" begin="-5.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g></svg></span></div>
