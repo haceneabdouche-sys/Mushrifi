@@ -77,5 +77,5 @@ assert.match(html,/AndroidBridge.getLastVerifiedBackupTime/,'the shield reads th
 assert.match(html,/لا يصلحها أو يحذفها أو يستبدلها/,'the shield explicitly promises no automatic repair or deletion');
 assert.match(html,/window\.onMushrifiDatabaseHealth=\(callbackId,result\)=>/,'native health completion is routed into the unified shield');
 assert.match(html,/results.replaceChildren()/,'shield output uses DOM nodes and replaces only its own report');
-assert.match(html,/if(pendingDatabaseHealthId)return/,'overlapping diagnostics are prevented');
+assert.match(html,/if\(pendingDatabaseHealthId\)\{/,'overlapping diagnostics are prevented while a native callback is pending');
 console.log('PASS: unified read-only data shield, ID-based checks, non-critical legacy warnings, backup verification, and no automatic mutations.');
