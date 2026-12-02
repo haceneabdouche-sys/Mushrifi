@@ -1119,6 +1119,10 @@ footer{max-width:760px;margin:14px auto 0;padding:12px 8px 18px;color:var(--mute
 .student-profile-kpis .stat{padding:10px;min-width:0}
 .student-profile-kpis .stat strong{display:block;font-size:clamp(20px,3vw,25px)}
 .student-profile-kpis .stat span{display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.5}
+.student-profile-kpis .stat[data-profile-target]{cursor:pointer;transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;outline-offset:2px}
+.student-profile-kpis .stat[data-profile-target]:hover{border-color:#b8ccd9;box-shadow:0 3px 12px rgba(20,47,73,.09)}
+.student-profile-kpis .stat[data-profile-target]:focus-visible{outline:3px solid rgba(40,107,145,.35)}
+.student-profile-kpis .stat[data-profile-target]:active{transform:scale(.99)}
 .student-profile-actions{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 5px}
 .student-profile-actions .btn{flex:1 1 130px}
 .student-profile-actions .btn:disabled{opacity:.48;cursor:not-allowed}
@@ -6856,12 +6860,12 @@ window.studentHistory=(id,focusFollowupId)=>{
     <div class="student-profile-private-flags-head"><strong>علامات الخصوصية</strong><small>تظهر داخل ملف التلميذ فقط</small></div>
     <div class="student-profile-private-flags-list">${privacyFlagMarkup}</div>
    </div>
-   <div class="student-profile-kpis" aria-label="ملخص سجلات التلميذ">
-    <div class="stat"><small>الغيابات</small><strong>${abs.length.toLocaleString('ar-DZ')}</strong><span>${absHours.toLocaleString('ar-DZ')} ساعة معروفة</span></div>
-    <div class="stat"><small>التأخرات</small><strong>${late.length.toLocaleString('ar-DZ')}</strong><span>${lateMinutes.toLocaleString('ar-DZ')} دقيقة معروفة</span></div>
-    <div class="stat"><small>المخالفات</small><strong>${v.length.toLocaleString('ar-DZ')}</strong><span>سجلات مرتبطة بالملف</span></div>
-    <div class="stat"><small>الوثائق</small><strong>${d.length.toLocaleString('ar-DZ')}</strong><span>${summons.length.toLocaleString('ar-DZ')} استدعاء</span></div>
-    <div class="stat"><small>متابعات قيد العمل</small><strong>${followupView.pending.toLocaleString('ar-DZ')}</strong><span>من أصل ${followupView.total.toLocaleString('ar-DZ')}</span></div>
+   <div class="student-profile-kpis" id="studentProfileKpis" aria-label="ملخص سجلات التلميذ">
+    <div class="stat" data-profile-target="studentProfileAbsences" role="button" tabindex="0" aria-label="عرض تفاصيل الغيابات"><small>الغيابات</small><strong>${abs.length.toLocaleString('ar-DZ')}</strong><span>${absHours.toLocaleString('ar-DZ')} ساعة معروفة</span></div>
+    <div class="stat" data-profile-target="studentProfileLateness" role="button" tabindex="0" aria-label="عرض تفاصيل التأخرات"><small>التأخرات</small><strong>${late.length.toLocaleString('ar-DZ')}</strong><span>${lateMinutes.toLocaleString('ar-DZ')} دقيقة معروفة</span></div>
+    <div class="stat" data-profile-target="studentProfileViolations" role="button" tabindex="0" aria-label="عرض تفاصيل المخالفات"><small>المخالفات</small><strong>${v.length.toLocaleString('ar-DZ')}</strong><span>سجلات مرتبطة بالملف</span></div>
+    <div class="stat" data-profile-target="studentProfileDocuments" role="button" tabindex="0" aria-label="عرض تفاصيل الوثائق والاستدعاءات"><small>الوثائق</small><strong>${d.length.toLocaleString('ar-DZ')}</strong><span>${summons.length.toLocaleString('ar-DZ')} استدعاء</span></div>
+    <div class="stat" data-profile-target="studentProfileFollowups" role="button" tabindex="0" aria-label="عرض تفاصيل المتابعات التربوية"><small>متابعات قيد العمل</small><strong>${followupView.pending.toLocaleString('ar-DZ')}</strong><span>من أصل ${followupView.total.toLocaleString('ar-DZ')}</span></div>
    </div>
    <div class="student-profile-actions no-print" id="studentProfileActions" aria-label="الإجراءات السريعة">
     <button type="button" class="btn primary" data-profile-action="absence"${licenseReadOnly?' disabled aria-disabled="true"':''}>تسجيل غياب</button>
@@ -6967,6 +6971,28 @@ window.studentHistory=(id,focusFollowupId)=>{
    profileNav.querySelectorAll('[data-profile-target]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',active?'true':'false');});
    if(target.tagName==='DETAILS')target.open=true;
    target.scrollIntoView?.({behavior:'smooth',block:'start'});
+  });
+  const profileKpis=$('#studentProfileKpis');
+  const openProfileKpiSection=targetId=>{
+   const target=String(targetId||'').trim();
+   if(!target)return false;
+   const destination=Array.from(profileNav.querySelectorAll('[data-profile-target]'))
+    .find(item=>String(item.dataset.profileTarget||'')===target);
+   if(!destination)return false;
+   destination.click();
+   return true;
+  };
+  profileKpis?.addEventListener('click',event=>{
+   const tile=event.target.closest('[data-profile-target]');
+   if(!tile||!profileKpis.contains(tile))return;
+   openProfileKpiSection(tile.dataset.profileTarget);
+  });
+  profileKpis?.addEventListener('keydown',event=>{
+   const tile=event.target.closest('[data-profile-target]');
+   if(!tile||!profileKpis.contains(tile))return;
+   if(event.key!=='Enter'&&event.key!==' ')return;
+   event.preventDefault();
+   openProfileKpiSection(tile.dataset.profileTarget);
   });
   const profileActions=$('#studentProfileActions');
   profileActions.addEventListener('click',event=>{
