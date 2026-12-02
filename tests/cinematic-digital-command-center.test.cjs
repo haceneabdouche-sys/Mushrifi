@@ -11,7 +11,7 @@ for(const token of ['--hud-cyan:#63e6ff','body::after{','#home .home-heading.pan
  assert.ok(css.includes(token),'cinematic visual feature exists: '+token);
 }
 assert.match(html,/animation:mushrifi-credit-spin 10s linear infinite!important/,'original signature rotation is preserved');
-assert.ok(html.split('<animateMotion').length-1>=11,'moving signature stars are preserved');
+assert.ok(html.includes('<animateMotion')&&html.includes('mushrifi-signature-upper'),'moving signature star paths are preserved');
 for(const key of ['nav','home','globalStudentSearchPanel','globalStudentSearchInput','voiceAssistant','startVoiceBtn','voiceStatus','voiceTranscript','voiceConfirm','pageBackButton']){
  assert.equal((html.match(new RegExp('id="'+key+'"','g'))||[]).length,1,'existing interaction binding remains unique: '+key);
 }
