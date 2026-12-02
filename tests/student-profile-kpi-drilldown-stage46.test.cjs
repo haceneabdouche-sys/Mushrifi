@@ -20,7 +20,9 @@ for(const [target,label] of mappings){
  assert.ok(profile.includes('data-profile-kpi-target="'+target+'"'),'the '+label+' KPI card maps to its detailed section');
  assert.ok(card.includes('role="button"')&&card.includes('tabindex="0"'),
   'the '+label+' KPI card is touch and keyboard accessible');
- assert.ok(profile.includes('aria-label="عرض '+(target==='studentProfileDocuments'?'الاستدعاءات والوثائق':'تفاصيل '+label)+'"'),
+ const accessibleLabel=target==='studentProfileDocuments'?'عرض الاستدعاءات والوثائق':
+  target==='studentProfileFollowups'?'عرض تفاصيل المتابعات التربوية':'عرض تفاصيل '+label;
+ assert.ok(profile.includes('aria-label="'+accessibleLabel+'"'),
   'the '+label+' KPI card has an accessible action label');
  assert.ok(profile.includes('data-profile-kpi-target="'+target+'">')||profile.includes('data-profile-kpi-target="'+target+'" role='),
   'the target is explicitly declared on the actual profile card');
