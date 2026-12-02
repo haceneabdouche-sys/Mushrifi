@@ -91,7 +91,7 @@ const notificationSettings=html.slice(settingsStart,settingsEnd);
 for(const id of ['requestNotificationPermission','requestExactAlarmAccess','agendaNotificationStatus','agendaOpenNotificationSettings','testSummonsNotification','agendaTestNotification'])assert.ok(notificationSettings.includes('id="'+id+'"'),'central settings retains notification control '+id);
 const diagnosticsStart=notificationSettings.indexOf('<details class="notification-diagnostics">'),diagnosticsEnd=notificationSettings.indexOf('</details>',diagnosticsStart);
 assert.ok(diagnosticsStart>=0&&diagnosticsEnd>diagnosticsStart,'notification tests are tucked into an optional diagnostics disclosure');
-assert.ok(!/<details[^>]*\\sopen(?:\\s|>)/.test(notificationSettings.slice(diagnosticsStart,diagnosticsEnd)),'notification diagnostics start collapsed');
+assert.ok(!/<details[^>]*\sopen(?:\\s|>)/.test(notificationSettings.slice(diagnosticsStart,diagnosticsEnd)),'notification diagnostics start collapsed');
 for(const id of ['requestNotificationPermission','requestExactAlarmAccess','agendaOpenNotificationSettings','testSummonsNotification','agendaTestNotification'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,'notification control ID remains unique: '+id);
 assert.ok(html.includes('window.openAgendaFromNotification=(id,date)=>'),'notification tap can deep-link back to the selected agenda day');
 assert.ok(html.includes('reminderEnabled',''),'reminder setting persists as part of the agenda record');
