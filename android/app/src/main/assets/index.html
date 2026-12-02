@@ -921,6 +921,65 @@ window.studentHistory=id=>{
   <h3>تفصيل الغيابات (${abs.length})</h3>${statusSummary(abs)}${attendanceList(abs)}
   <h3>تفصيل التأخرات (${late.length})</h3>${statusSummary(late)}${attendanceList(late)}
   <h3>المخالفات (${v.length})</h3>${v.length?`<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>نوع المخالفة</th><th>الوصف</th><th>الإجراء والمتابعة</th><th>الصورة</th></tr></thead><tbody>${v.slice().sort((x,y)=>String(y.date).localeCompare(String(x.date))).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.description||'—')}</td><td>${esc(x.action||'—')}</td><td>${x.photo?`<img class="record-photo" src="${esc(x.photo)}" alt="صورة تقرير السلوك">`:'—'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">لا توجد مخالفات.</p>'}<h3>الإشعارات والاستدعاءات (${d.length})</h3>${documentList(d)}`;
+
+  // جعل بطاقات الحصيلة التفاعلية تعرض سجلات التلميذ المرتبطة بها.
+  const historyHeading=Array.from($('#reportOutput').querySelectorAll('h3')).find(el=>el.textContent.includes('الحصيلة الإجمالية'));
+  const historyGrid=historyHeading?.nextElementSibling;
+  if(historyGrid){
+    const detailPanel=document.createElement('section');
+    detailPanel.className='panel hidden';
+    detailPanel.id='studentHistoryDetail';
+    historyGrid.insertAdjacentElement('afterend',detailPanel);
+    const detailMarkup=(label)=>{
+      let items=[],body='';
+      if(label.includes('غياب')){
+        items=abs;
+        if(label.includes('مبررة'))items=abs.filter(x=>statusOf(x)==='مبرر');
+        else if(label.includes('غير مبررة'))items=abs.filter(x=>statusOf(x)==='غير مبرر'||statusOf(x)==='');
+        else if(label.includes('قيد التبرير'))items=abs.filter(x=>statusOf(x)==='قيد التبرير');
+        body=statusSummary(items)+attendanceList(items);
+      }else if(label.includes('تأخر')){
+        items=late;
+        if(label.includes('مبررة'))items=late.filter(x=>statusOf(x)==='مبرر');
+        else if(label.includes('غير مبررة'))items=late.filter(x=>statusOf(x)==='غير مبرر'||statusOf(x)==='');
+        else if(label.includes('قيد التبرير'))items=late.filter(x=>statusOf(x)==='قيد التبرير');
+        body=statusSummary(items)+attendanceList(items);
+      }else if(label.includes('مخالفة')){
+        items=v;
+        body=items.length?'<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>الوصف</th><th>الإجراء والمتابعة</th></tr></thead><tbody>'+items.slice().sort((x,y)=>String(y.date).localeCompare(String(x.date))).map(x=>'<tr><td>'+esc(x.date||'—')+'</td><td>'+esc(x.type||'—')+'</td><td>'+esc(x.description||'—')+'</td><td>'+esc(x.action||'—')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="empty">لا توجد مخالفات مسجلة.</p>';
+      }else if(label.includes('إشعار')||label.includes('استدعاء')||label.includes('تنبيه')||label.includes('وثائق')){
+        items=d;
+        if(label.includes('إشعار'))items=d.filter(x=>String(x.type||'').includes('إشعار غياب'));
+        else if(label.includes('استدعاء'))items=d.filter(x=>String(x.type||'').includes('استدعاء'));
+        else if(label.includes('تنبيه'))items=d.filter(x=>String(x.type||'').includes('تنبيه'));
+        body=documentList(items);
+      }else if(label.includes('ساعة')||label.includes('الساعات')){
+        items=a;
+        body=attendanceList(items);
+      }else{
+        body='<p class="empty">لا توجد تفاصيل إضافية لهذا المؤشر.</p>';
+      }
+      return '<div class="row" style="align-items:center;justify-content:space-between"><h3>'+esc(label)+' · '+items.length+' سجل</h3><button type="button" class="btn small closeHistoryDetail">إغلاق التفاصيل</button></div>'+body;
+    };
+    historyGrid.querySelectorAll('.stat').forEach(tile=>{
+      const small=tile.querySelector('small');
+      if(!small)return;
+      const label=small.textContent.trim();
+      tile.classList.add('history-clickable');
+      tile.setAttribute('role','button');
+      tile.setAttribute('tabindex','0');
+      tile.setAttribute('aria-label','عرض تفاصيل '+label);
+      const open=()=>{
+        detailPanel.innerHTML=detailMarkup(label);
+        detailPanel.classList.remove('hidden');
+        detailPanel.querySelector('.closeHistoryDetail')?.addEventListener('click',()=>detailPanel.classList.add('hidden'));
+        detailPanel.scrollIntoView({behavior:'smooth',block:'start'});
+      };
+      tile.addEventListener('click',open);
+      tile.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
+    });
+  }
+
 };
 window.printDoc=id=>{let d=db.documents.find(x=>x.id===id),s=student(d.student);let w=window.open('','_blank');w.document.write(`<html lang="ar" dir="rtl"><meta charset="utf-8"><title>${esc(d.type)}</title><style>body{font-family:Tahoma,Arial;padding:35px;line-height:2}h2{text-align:center} .sig{display:flex;justify-content:space-between;margin-top:80px}</style><h3>${esc(db.settings.school||'ثانوية الشيخ بوعمامة')}</h3><p>${esc(db.settings.location||'بوسكن – ولاية المدية')}</p><h2>${esc(d.type)}</h2><p>إلى ولي التلميذ: ${esc(s?.guardian||'ولي التلميذ المحترم')}</p><p>التلميذ(ة): <b>${esc(s?.last||'')} ${esc(s?.first||'')}</b></p><p>القسم: ${esc(s?.class||'')}</p><p>التاريخ: ${esc(d.date)}</p><p>الموضوع: ${esc(d.reason)}</p>${d.appointment?`<p>موعد الحضور: ${esc(d.appointment)}</p>`:''}${d.photo?`<h3>صورة الوثيقة المرفقة</h3><img src="${esc(d.photo)}" style="max-width:100%;max-height:420px;object-fit:contain">`:''}<p>يرجى الاطلاع واتخاذ ما يلزم.</p><div class="sig"><span>إمضاء الولي</span><span>إمضاء وختم الإدارة</span></div><script>window.onload=()=>window.print()<\/script></html>`);w.document.close()};
 const reportStudentMatches=()=>{const q=$('#reportStudentSearch').value.trim().toLocaleLowerCase('ar');return q?db.students.filter(st=>[st.first,st.last,st.class,st.schoolYear,st.branch].join(' ').toLocaleLowerCase('ar').includes(q)):db.students;};
