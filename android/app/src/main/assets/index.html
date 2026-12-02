@@ -7171,6 +7171,8 @@ function collectDataShieldContext(){
 window.onMushrifiDatabaseHealth=(callbackId,result)=>{
  if(!callbackId||callbackId!==pendingDatabaseHealthId)return;
  pendingDatabaseHealthId='';
+ const shieldButton=$('#runDataShield');
+ if(shieldButton){shieldButton.disabled=false;shieldButton.textContent='فحص شامل الآن';}
  const button=$('#inspectDatabaseHealth'),box=$('#databaseIntegrityStatus');
  if(button){button.disabled=false;button.textContent='فحص سلامة قاعدة بيانات الهاتف';}
  if(box){
@@ -7229,7 +7231,6 @@ $('#runDataShield')?.addEventListener('click',()=>{
    {label:'قاعدة بيانات الهاتف',state:'critical',detail:'تعذّر بدء الفحص الأصلي. لم تُجرَ أي كتابة أو عملية إصلاح.'}
   ]});
  }
- if(button)button.disabled=false;
 });
 $('#exportData').onclick=async()=>{
  if(!licenseReadOnly&&!save()){alert('تعذر تجهيز النسخة الاحتياطية لأن حفظ البيانات لم يكتمل. لم يتم إنشاء ملف فارغ.');return;}

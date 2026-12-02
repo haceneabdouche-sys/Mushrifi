@@ -75,7 +75,7 @@ assert.match(activity,/SQLiteDatabase\.OPEN_READONLY/,'the shield reuses the exi
 assert.match(html,/AndroidBridge.readProtectedBackupSnapshot/,'the shield verifies its newest protected snapshot through the existing verified reader');
 assert.match(html,/AndroidBridge.getLastVerifiedBackupTime/,'the shield reads the verified external backup timestamp');
 assert.match(html,/لا يصلحها أو يحذفها أو يستبدلها/,'the shield explicitly promises no automatic repair or deletion');
-assert.match(html,/window.onMushrifiDatabaseHealth=(callbackId,result)=>/,'native health completion is routed into the unified shield');
+assert.match(html,/window\.onMushrifiDatabaseHealth=\(callbackId,result\)=>/,'native health completion is routed into the unified shield');
 assert.match(html,/results.replaceChildren()/,'shield output uses DOM nodes and replaces only its own report');
 assert.match(html,/if(pendingDatabaseHealthId)return/,'overlapping diagnostics are prevented');
 console.log('PASS: unified read-only data shield, ID-based checks, non-critical legacy warnings, backup verification, and no automatic mutations.');
