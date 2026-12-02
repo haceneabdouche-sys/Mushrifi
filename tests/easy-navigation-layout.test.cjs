@@ -54,4 +54,19 @@ assert.match(html,/\.section-setup>summary:focus-visible/,
 assert.match(html,/\.individual-attendance>summary:focus-visible/,
   'individual form disclosure must expose a visible keyboard focus state');
 
+
+const undoPanelStart=html.indexOf('<div class="panel" id="undoLastDeletePanel" hidden>');
+assert.ok(undoPanelStart>=0,'recovery controls start hidden unless a valid recovery snapshot exists');
+const undoPanelEnd=html.indexOf('</div>',undoPanelStart);
+assert.ok(undoPanelEnd>undoPanelStart&&html.slice(undoPanelStart,undoPanelEnd).includes('id="undoLastDelete"'),'the recovery action remains available inside its panel');
+assert.match(html,/function refreshUndoPanel\(knownEmpty=false\)[\\s\\S]*?const hidePanel=\(\)=>\{if\(panel\)panel\.hidden=true;button\.disabled=true;\}/,'missing recovery snapshots hide the unused undo panel');
+assert.match(html,/if\(panel\)panel\.hidden=false/,'a valid recovery snapshot reveals the undo panel');
+const deletePanelStart=html.indexOf('<details class="panel attendance-log destructive-data-tools">');
+const deletePanelEnd=html.indexOf('</details>',deletePanelStart);
+assert.ok(deletePanelStart>=0&&deletePanelEnd>deletePanelStart,'bulk student deletion is grouped as an advanced operation');
+const deletePanel=html.slice(deletePanelStart,deletePanelEnd);
+assert.ok(deletePanel.includes('<summary>')&&deletePanel.includes('id="clearStudents"'),'the original bulk-delete action remains available behind a clear summary');
+assert.ok(!/<details[^>]*\\sopen(?:\\s|>)/.test(deletePanel),'bulk deletion starts collapsed to prevent accidental access');
+assert.equal((html.match(/id="clearStudents"/g)||[]).length,1,'bulk-delete control ID stays unique');
+
 console.log('PASS: everyday workflow stays visible; advanced and long-form sections are organized as accessible, collapsed panels without changing control IDs.');
