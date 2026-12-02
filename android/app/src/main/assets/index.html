@@ -7084,9 +7084,12 @@ function assessDataShield(databaseHealth,identity,archive,externalBackupAt,now){
  if(!archive||!archive.available){
   warning=true;
   checks.push({label:'أرشيف الحماية المشفّر',state:'warning',detail:'تعذّر الوصول إلى أرشيف الحماية المحلي.'});
+ }else if(archive.error){
+  warning=true;
+  checks.push({label:'أرشيف الحماية المشفّر',state:'warning',detail:'تعذر التحقق من الأرشيف الموجود: '+String(archive.error)});
  }else if(!archive.count){
   warning=true;
-  checks.push({label:'أرشيف الحماية المشفّر',state:'warning',detail:'لا توجد نقاط حماية محلية؛ أنشئ نسخة خارجية محفوظة أيضاً.'});
+  checks.push({label:'أرشيف الحماية المشفّر',state:'warning',detail:'لا توجد نقاط حماية محلية؛ لم ينشئ الفحص ملفاً جديداً.'});
  }else if(!archive.latestValid){
   warning=true;
   checks.push({label:'أرشيف الحماية المشفّر',state:'warning',detail:'تعذّر التحقق من أحدث نقطة حماية. بقيت النسخ الأخرى دون تغيير.'});
@@ -7139,27 +7142,21 @@ function renderDataShield(report){
 
 function collectDataShieldContext(){
  const identity=typeof inspectBackupIdentityIntegrity==='function'?inspectBackupIdentityIntegrity(db):null;
- const archive={available:false,count:0,latestValid:false,latestAt:0,latestIdentity:null};
+ const archive={available:false,count:0,latestValid:false,latestAt:0,latestIdentity:null,error:''};
  let externalBackupAt=0;
  try{
-  if(window.AndroidBridge&&typeof AndroidBridge.listProtectedBackupSnapshots==='function'){
-   const snapshots=JSON.parse(String(AndroidBridge.listProtectedBackupSnapshots()||'[]'));
-   if(!Array.isArray(snapshots))throw new Error('صيغة أرشيف غير صالحة');
-   archive.available=true;archive.count=snapshots.length;
-   if(snapshots.length){
-    const latest=snapshots[0];archive.latestAt=Number(latest.createdAt||0);
-    if(typeof AndroidBridge.readProtectedBackupSnapshot==='function'){
-     const raw=AndroidBridge.readProtectedBackupSnapshot(String(latest.id||''));
-     if(raw){
-      const payload=JSON.parse(String(raw));
-      archive.latestIdentity=typeof inspectBackupIdentityIntegrity==='function'?inspectBackupIdentityIntegrity(payload):null;
-      archive.latestValid=true;
-     }
-    }
-   }
+  if(window.AndroidBridge&&typeof AndroidBridge.inspectProtectedBackupArchive==='function'){
+   const inspected=JSON.parse(String(AndroidBridge.inspectProtectedBackupArchive()||'{}'));
+   archive.available=inspected.available===true;
+   archive.count=Math.max(0,Number(inspected.count||0));
+   archive.latestValid=inspected.latestValid===true;
+   archive.latestAt=Number(inspected.latestCreatedAt||0);
+   archive.error=String(inspected.error||'');
+  }else{
+   archive.error='فحص أرشيف الحماية للقراءة فقط غير متاح في هذا الإصدار.';
   }
  }catch(error){
-  archive.available=true;archive.error=String(error&&error.message||'تعذر قراءة الأرشيف');
+  archive.available=true;archive.error=String(error&&error.message||'تعذر قراءة أرشيف الحماية.');
  }
  try{
   if(window.AndroidBridge&&typeof AndroidBridge.getLastVerifiedBackupTime==='function')

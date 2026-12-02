@@ -757,6 +757,9 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String listProtectedBackupSnapshots() {
             return protectedBackupStore.list();
         }
+        @JavascriptInterface public String inspectProtectedBackupArchive() {
+            return protectedBackupStore.inspectReadOnly();
+        }
         @JavascriptInterface public String readProtectedBackupSnapshot(String id) {
             return protectedBackupStore.read(id);
         }
@@ -1320,8 +1323,10 @@ public class MainActivity extends Activity {
      */
     private static class ProtectedBackupStore extends SQLiteOpenHelper {
         private static final int KEEP_COUNT = 7;
+        private final Context appContext;
         ProtectedBackupStore(Context context) {
             super(context, "mushrifi_backup_archive.db", null, 1);
+            this.appContext = context.getApplicationContext();
         }
         @Override public void onCreate(SQLiteDatabase db) { ensureTable(db); }
         @Override public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) { ensureTable(db); }
@@ -1357,6 +1362,71 @@ public class MainActivity extends Activity {
         private boolean validId(String id) {
             return id != null && id.matches("[A-Za-z0-9_-]{1,120}");
         }
+        /**
+         * A strictly read-only archive diagnostic. It never calls SQLiteOpenHelper
+         * getReadableDatabase(), because that method may create a missing database.
+         */
+        synchronized String inspectReadOnly() {
+            org.json.JSONObject result = new org.json.JSONObject();
+            SQLiteDatabase database = null;
+            java.io.File archiveFile = null;
+            try {
+                result.put("readOnly", true);
+                archiveFile = appContext.getDatabasePath("mushrifi_backup_archive.db");
+                if (archiveFile == null || !archiveFile.isFile() || archiveFile.length() == 0) {
+                    result.put("available", false).put("count", 0).put("latestValid", false)
+                        .put("state", "missing");
+                    return result.toString();
+                }
+                database = SQLiteDatabase.openDatabase(
+                    archiveFile.getAbsolutePath(), null, SQLiteDatabase.OPEN_READONLY
+                );
+                result.put("available", true);
+                if (!hasTable(database)) {
+                    result.put("count", 0).put("latestValid", false).put("state", "table_missing");
+                    return result.toString();
+                }
+                int count = 0;
+                try (Cursor cursor = database.rawQuery("SELECT COUNT(*) FROM protected_snapshots", null)) {
+                    if (cursor.moveToFirst()) count = cursor.getInt(0);
+                }
+                result.put("count", count);
+                if (count == 0) {
+                    result.put("latestValid", false).put("state", "empty");
+                    return result.toString();
+                }
+                try (Cursor cursor = database.rawQuery(
+                    "SELECT created_at, payload, payload_sha256 FROM protected_snapshots "
+                        + "ORDER BY created_at DESC, id DESC LIMIT 1", null)) {
+                    if (!cursor.moveToFirst()) throw new IOException("تعذر قراءة أحدث نقطة حماية.");
+                    long createdAt = cursor.getLong(0);
+                    String json = decryptData(cursor.getString(1));
+                    String checksum = cursor.getString(2);
+                    validatePayload(json);
+                    if (checksum == null || !checksum.equals(BackupIntegrity.sha256Hex(json))) {
+                        throw new IOException("فشل التحقق من بصمة أحدث نقطة حماية.");
+                    }
+                    result.put("latestValid", true).put("latestCreatedAt", createdAt)
+                        .put("state", "verified");
+                }
+            } catch (Exception error) {
+                android.util.Log.e("MushrifiBackup", "Read-only archive inspection failed", error);
+                try {
+                    result.put("available", archiveFile != null && archiveFile.isFile())
+                        .put("latestValid", false).put("state", "error")
+                        .put("error", error.getMessage() == null ? "تعذر التحقق من أرشيف الحماية." : error.getMessage());
+                } catch (org.json.JSONException ignored) {}
+            } finally {
+                if (database != null && database.isOpen()) {
+                    try { database.close(); }
+                    catch (Exception closeError) {
+                        android.util.Log.w("MushrifiBackup", "Read-only archive close failed", closeError);
+                    }
+                }
+            }
+            return result.toString();
+        }
+
         synchronized String create(String json, String reason, String id) {
             org.json.JSONObject result = new org.json.JSONObject();
             SQLiteDatabase database = null;

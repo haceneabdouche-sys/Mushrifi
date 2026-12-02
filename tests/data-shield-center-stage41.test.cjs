@@ -72,6 +72,20 @@ const noArchiveWarning=assess({status:'healthy'},{ok:true,unresolvedStudentRefer
 assert.equal(noArchiveWarning.level,'warning','a missing local snapshot is a warning, not a critical database failure');
 
 assert.match(activity,/SQLiteDatabase\.OPEN_READONLY/,'the shield reuses the existing read-only native database diagnostic');
+const archiveInspectStart=activity.indexOf('synchronized String inspectReadOnly()');
+const archiveInspectEnd=activity.indexOf('synchronized String create(String json, String reason, String id)',archiveInspectStart);
+assert.ok(archiveInspectStart>=0&&archiveInspectEnd>archiveInspectStart,'native protected-archive inspector exists');
+const archiveInspect=activity.slice(archiveInspectStart,archiveInspectEnd);
+assert.match(archiveInspect,/getDatabasePath\("mushrifi_backup_archive\.db"\)/,'archive presence is checked without creating a database');
+assert.match(archiveInspect,/SQLiteDatabase\.openDatabase[\s\S]*?SQLiteDatabase\.OPEN_READONLY/,'existing protected archive is opened strictly read-only');
+assert.match(archiveInspect,/validatePayload\(json\)[\s\S]*?BackupIntegrity\.sha256Hex\(json\)/,'latest archive item is decrypted, structurally checked and digest verified');
+assert.doesNotMatch(archiveInspect,/getReadableDatabase|getWritableDatabase|execSQL|\.insert\s*\(|\.delete\s*\(/,'read-only archive inspection cannot create, mutate or prune snapshots');
+assert.match(activity,/@JavascriptInterface public String inspectProtectedBackupArchive\(\)[\s\S]*?protectedBackupStore\.inspectReadOnly\(\)/,'WebView bridge exposes the read-only archive inspection');
+const collectStart=html.indexOf('function collectDataShieldContext(){');
+const collectEnd=html.indexOf('window.onMushrifiDatabaseHealth=',collectStart);
+const collection=html.slice(collectStart,collectEnd);
+assert.match(collection,/AndroidBridge\.inspectProtectedBackupArchive\(\)/,'the shield uses the dedicated read-only archive diagnostic');
+assert.doesNotMatch(collection,/listProtectedBackupSnapshots|readProtectedBackupSnapshot/,'the shield avoids the legacy archive APIs that can initialize an absent archive');
 assert.match(html,/AndroidBridge.readProtectedBackupSnapshot/,'the shield verifies its newest protected snapshot through the existing verified reader');
 assert.match(html,/AndroidBridge.getLastVerifiedBackupTime/,'the shield reads the verified external backup timestamp');
 assert.match(html,/لا يصلحها أو يحذفها أو يستبدلها/,'the shield explicitly promises no automatic repair or deletion');
