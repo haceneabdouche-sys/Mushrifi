@@ -9,6 +9,13 @@ on:
       - 'android/**'
       - 'tests/**'
       - '.github/workflows/build-apk.yml'
+  pull_request:
+    branches:
+      - fix/backup-student-roster-recovery
+    paths:
+      - 'android/**'
+      - 'tests/**'
+      - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 concurrency:
   group: mushrifi-android-debug-${{ github.ref }}
@@ -17,7 +24,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || github.ref == 'refs/heads/feature/voice-supervisor-assistant-stage50'
+    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || github.ref == 'refs/heads/feature/voice-supervisor-assistant-stage50' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
