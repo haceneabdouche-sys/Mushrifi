@@ -100,7 +100,7 @@ for(const id of ['globalStudentSearchPanel','globalStudentSearchInput','globalSt
 assert.match(html,/function buildGlobalStudentSearchCardModel\(target,database\)/,'the card summary model is isolated and testable');
 assert.match(html,/const report=buildStudentReportData\(target,database\)/,'profile records are aggregated by the pre-existing trusted report builder');
 assert.match(html,/recentActions:timeline\.slice\(0,3\)/,'the search card displays at most three recent events');
-assert.match(gradle,/versionCode\s+79/,'build 72 can be installed as a patch update over build 71');
+assert.match(gradle,/versionCode\s+80/,'build 72 can be installed as a patch update over build 71');
 assert.ok(gradle.includes("versionName '2.6'"),'the public app version remains 2.6');
 
 console.log('PASS: Stage 34 Arabic-aware global student search, ambiguous-name selection, identity-safe summary reuse, recent action and no-write behavior.');
