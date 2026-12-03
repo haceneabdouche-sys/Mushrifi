@@ -54,3 +54,43 @@ assert.ok(html.includes('color:#c9b385')&&html.includes('-webkit-text-stroke:.38
 assert.ok(html.includes('filter:grayscale(1) sepia(.78) saturate(1.08) brightness(.74) contrast(1.42)'),'the original signature is toned to match the charcoal plaque');
 assert.ok(html.includes('grid-row:2!important'),'buttons occupy the lower row over the same integrated navigation plaque');
 console.log('PASS: Stage 14 unified design tokens, mobile layout, accessible controls and workflow preservation.');
+
+/* Stage 51 — premium polish must retain the current Mushrifi identity and improve readability. */
+const polishId='mushrifi-visual-polish-stage51';
+const polishStart=html.indexOf('<style id="'+polishId+'">');
+assert.ok(polishStart>=0,'Stage 51 visual polish is loaded in the document head');
+assert.equal((html.match(new RegExp('id="'+polishId+'"','g'))||[]).length,1,'Stage 51 polish is defined exactly once');
+const polishEnd=html.indexOf('</style>',polishStart);
+assert.ok(polishEnd>polishStart,'Stage 51 polish style block closes');
+const polish=html.slice(polishStart,polishEnd);
+for(const token of [
+ '--mushrifi-text-primary:#effaff',
+ '--mushrifi-text-secondary:#bfd5e0',
+ '--mushrifi-card-radius:16px',
+ 'font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif',
+ 'line-height:1.7',
+ '.page:not(#home) .panel label',
+ '.page:not(#home) input::placeholder',
+ '.page:not(#home) select option',
+ '.page:not(#home) .panel table thead th',
+ '.page:not(#home) .panel table tbody tr:nth-child(even) td',
+ '.page:not(#home) .panel .status-ok',
+ '.page:not(#home) .panel .status-warn',
+ '.page:not(#home) .panel .status-danger',
+ ':focus-visible',
+ '#nav>button.active',
+ '@media(prefers-reduced-motion:reduce)',
+ '@media print'
+]){
+ assert.ok(polish.includes(token),'Stage 51 visual polish includes '+token);
+}
+assert.ok(polish.includes('min-height:44px!important'),'touch-friendly form controls retain a 44px minimum');
+assert.ok(polish.includes('background:var(--mushrifi-control-bg)!important'),'dark control surfaces match the established sci-fi theme');
+assert.ok(polish.includes('#46ef9a'),'the existing Matrix-green success accent remains available');
+assert.ok(polish.includes('#63e6ff'),'the existing cyan interaction accent remains available');
+assert.ok(polish.includes('inset 0 -3px 0 #46ef9a'),'active navigation receives a clear green indicator');
+assert.ok(html.includes('mushrifi-student-profile-contrast-stage50'),'Stage 50 student-card contrast fix remains in place');
+assert.ok(html.includes('mushrifi-sci-fi-command-deck'),'the original dark science-fiction identity is preserved');
+assert.ok(html.includes('mushrifi-programming-green-accent')&&html.includes('mushrifi-fire-matrix-neon-stage43'),'the original green and orange accents are preserved');
+assert.ok(html.includes('mushrifi-credit-spin')&&html.includes('signature-glint-point'),'the rotating author signature and animated glints are preserved');
+console.log('PASS: Stage 51 typography, form/table contrast, touch targets, state colors and the original Mushrifi identity.');
