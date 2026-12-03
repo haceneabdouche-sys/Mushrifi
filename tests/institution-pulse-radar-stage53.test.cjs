@@ -5,13 +5,14 @@ const html = fs.readFileSync('android/app/src/main/assets/index.html', 'utf8');
 const gradle = fs.readFileSync('android/app/build.gradle', 'utf8');
 const dateStart = html.indexOf('function smartDashboardDateShift(');
 const dateEnd = html.indexOf('function smartDashboardMonthWindows(', dateStart);
+const sectionStart = html.indexOf('function institutionPulseRecordSectionLabel(record){');
 const modelStart = html.indexOf('function buildInstitutionPulseModel(records,today){');
 const modelEnd = html.indexOf('function renderInstitutionPulseRadar(today){', modelStart);
 assert.ok(dateStart >= 0 && dateEnd > dateStart);
 assert.ok(modelStart >= 0 && modelEnd > modelStart);
 const sandbox = {Array, Date, Intl, Map, Math, Number, Object, String};
 vm.createContext(sandbox);
-vm.runInContext(html.slice(dateStart, dateEnd) + '\n' + html.slice(modelStart, modelEnd), sandbox);
+vm.runInContext(html.slice(dateStart, dateEnd) + String.fromCharCode(10) + html.slice(sectionStart, modelStart) + String.fromCharCode(10) + html.slice(modelStart, modelEnd), sandbox);
 const rows = [
  {id:'p1',date:'2026-11-21',type:'غياب'},
  {id:'p2',date:'2026-11-21',type:'تأخر'},
