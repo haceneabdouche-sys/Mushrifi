@@ -27,7 +27,9 @@ for(const label of ['البحث عن تلميذ','تسجيل الغياب','إش
 
 assert.match(html,/<details class="home-secondary-disclosure home-today-stats" id="homeTodayStats">/,'daily counts are collapsed by default');
 assert.match(html,/<details class="home-pulse-details">\s*<summary>تفاصيل المتابعة<\/summary>/,'leadership metrics are behind a clear disclosure');
-assert.match(html,/<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails">/,'upcoming agenda is collapsed by default');
+assert.match(html,/<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails" open>/,'upcoming agenda is visible in the Stage 51 daily command center');
+assert.match(html,/<details class="panel daily-tasks-panel" id="dailyTasksDetails"[^>]*\bopen(?:\s|>)/,'priority tasks are expanded on the home screen');
+assert.match(html,/<section class="home-daily-command" id="homeDailyCommandCenter"/,'the Stage 51 command center is first on Home');
 const mobileBrandOverride=html.slice(html.lastIndexOf('/* Final Android motion settings:'));
 assert.match(mobileBrandOverride,/header \.credit-name-glint,header \.credit-signature-glint\{\s*display:block!important;visibility:visible!important/,'name and signature star overlays remain visible on phones');
 assert.match(mobileBrandOverride,/header \.glint-point,header \.signature-glint-point\{\s*display:inline!important;visibility:visible!important/,'individual star glints remain visible on phones');

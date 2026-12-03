@@ -36,15 +36,16 @@ const quick=home.slice(quickStart,quickEnd);
 for(const [label,route] of [['البحث عن تلميذ','students'],['تسجيل الغياب','attendance'],['إشعار أو استدعاء','documents'],['موعد أو استقبال','agenda']]){
  assert.ok(quick.includes(label)&&quick.includes('data-go="'+route+'"'),'quick action is preserved and routed: '+label);
 }
-assert.ok(home.indexOf('home-quick-actions')<home.indexOf('home-leadership-pulse'),'quick actions appear before secondary analysis panels');
+assert.ok(home.indexOf('id="homeDailyCommandCenter"')<home.indexOf('home-quick-actions'),'the unified daily command center takes priority over lower-level shortcuts');
+assert.ok(home.indexOf('home-quick-actions')<home.indexOf('id="absenceStageDetails"'),'quick actions remain ahead of secondary analysis panels');
 assert.ok(home.indexOf('id="absenceStageDetails"')>0&&home.indexOf('id="absenceStageDashboard"')>home.indexOf('id="absenceStageDetails"'),
  'official absence notices remain available inside a collapsed disclosure');
 assert.ok(home.indexOf('id="homeMonthlyDetails"')>0&&home.indexOf('class="panel home-monthly-summary"')>home.indexOf('id="homeMonthlyDetails"'),
  'monthly analytics remain available inside a collapsed disclosure');
-assert.ok(home.includes('<details class="panel daily-tasks-panel" id="dailyTasksDetails"'),
+assert.ok(home.includes('<details class="panel daily-tasks-panel" id="dailyTasksDetails" open'),
  'daily task analytics remain available as an expandable section');
-assert.ok(home.includes('<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails">')&&home.includes('<section class="panel agenda-home-panel"'),
- 'upcoming appointments remain available behind a collapsed disclosure');
+assert.ok(home.includes('<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails" open>')&&home.includes('<section class="panel agenda-home-panel"'),
+ 'upcoming appointments are visible in the Stage 51 home command center');
 assert.ok(home.includes('<details class="panel attendance-log home-advanced-panel"'),
  'secondary home shortcuts are retained behind the existing expandable section');
 assert.ok(home.includes('<details class="panel attendance-log home-stat-details"'),

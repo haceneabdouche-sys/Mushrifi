@@ -584,6 +584,10 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 #voiceAssistant.voice-launch{display:flex;flex:0 0 auto;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:auto;max-width:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 #voiceAssistant .voice-mic-button{display:grid;place-items:center;width:48px;height:48px;min-height:48px;padding:0;border:2px solid rgba(214,180,107,.75);border-radius:50%;font-size:25px;line-height:1;background:linear-gradient(135deg,#173b58,#286b91);box-shadow:0 4px 12px rgba(23,59,88,.19)}
 #voiceAssistant .voice-mic-button:disabled{opacity:.62;cursor:wait;transform:none}
+#voiceAssistant .voice-hint{flex:1 0 100%;max-width:430px;margin:0;text-align:center;color:var(--muted);font-size:10px;line-height:1.5}
+.voice-query-item{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0;padding:10px;border:1px solid var(--line);border-radius:11px;background:#f8fafb}
+.voice-query-item>div{min-width:0;flex:1}.voice-query-item strong,.voice-query-item small{display:block;line-height:1.6}.voice-query-item small{color:var(--muted);font-size:10px}.voice-query-item p{margin:4px 0;font-size:12px}.voice-query-item .btn{flex:0 0 auto}
+.voice-query-summary{display:flex;align-items:center;gap:12px;margin:8px 0;padding:10px;border-radius:11px;background:#eef4f7}.voice-query-summary b{font-size:25px;color:var(--navy)}.voice-query-summary span{font-size:11px;line-height:1.6}
 #voiceAssistant .voice-status{flex:1 0 100%;margin:3px 0 0;text-align:center;font-size:11px;line-height:1.55}
 #voiceAssistant .voice-transcript,#voiceAssistant .voice-confirm{flex:1 0 100%;width:100%;min-width:0;margin:4px 0 0;padding:10px;border-radius:11px;box-shadow:none}
 #voiceAssistant .voice-confirm h3{font-size:15px;margin:0 0 8px}#voiceAssistant .voice-confirm .actions{gap:6px}#voiceAssistant .voice-confirm .btn{font-size:12px}
@@ -1377,6 +1381,38 @@ header .credit-wrap .credit-signature{transform:translateZ(18px)!important;backf
 @media print{#nav{display:none!important}}
 
 /* Stage 7 — executive leadership pulse and readable daily command center */
+.home-daily-command{margin:12px 0 18px;padding:14px;border:1px solid #244a66;border-radius:22px;background:linear-gradient(145deg,#071725 0%,#0d2639 54%,#102e43 100%);box-shadow:0 14px 32px rgba(3,15,27,.22);color:#f2f7fb;overflow:hidden}
+.home-daily-command-heading{display:grid;gap:4px;padding:2px 3px 12px}
+.home-daily-command-heading .home-eyebrow{color:#86d7f5;letter-spacing:1.2px;font-size:10px;font-weight:800}
+.home-daily-command-heading h2{margin:0;color:#fff;font-size:clamp(19px,3vw,25px);line-height:1.5}
+.home-daily-command-heading p{margin:0;color:#bfd0dc;font-size:12px;line-height:1.8;max-width:900px}
+.home-command-glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 13px}
+.home-command-card{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0;min-height:76px;padding:10px;border:1px solid rgba(132,192,222,.25);border-radius:14px;background:linear-gradient(145deg,rgba(27,66,91,.82),rgba(12,37,57,.9));color:#f3f8fb;text-align:start;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+.home-command-card:focus-visible{outline:2px solid #79ddff;outline-offset:2px}
+.home-command-card:active{transform:scale(.985)}
+.home-command-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:rgba(71,190,232,.14);color:#85e4ff;font-size:21px;font-weight:800}
+.home-command-copy{display:grid;gap:3px;min-width:0}
+.home-command-copy b{font-size:12px;line-height:1.5;white-space:normal}
+.home-command-copy small{color:#b7cad7;font-size:10px;line-height:1.5}
+.home-command-card>strong{min-width:26px;color:#a5edff;font-size:25px;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}
+.home-daily-command .home-leadership-pulse{margin:0 0 12px;box-shadow:none}
+.home-daily-command .yesterday-absence-review,.home-daily-command .daily-tasks-panel,.home-daily-command .home-agenda-disclosure{margin:10px 0;border-color:rgba(135,187,214,.2);background:rgba(7,25,39,.72);color:#eff6fa}
+.home-daily-command .daily-tasks-panel>summary,.home-daily-command .home-agenda-disclosure>summary{color:#f3f8fb}
+.home-daily-command .daily-tasks-panel .muted,.home-daily-command .home-agenda-disclosure .muted{color:#b8cad5}
+.home-daily-command .daily-tasks-panel .stat,.home-daily-command .home-agenda-disclosure .agenda-home-panel{background:rgba(18,48,68,.82);border-color:rgba(130,190,218,.18)}
+.home-daily-command .yesterday-absence-item,.home-daily-command .daily-task-item,.home-daily-command .agenda-home-item{border-color:rgba(125,181,208,.18)}
+@media(max-width:760px){
+ .home-daily-command{padding:11px;border-radius:17px}
+ .home-command-glance{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .home-command-card{grid-template-columns:27px minmax(0,1fr) auto;min-height:72px;padding:8px;gap:6px;border-radius:12px}
+ .home-command-icon{width:27px;height:27px;font-size:18px}
+ .home-command-copy b{font-size:11px}
+ .home-command-copy small{font-size:9px}
+ .home-command-card>strong{font-size:22px}
+ .home-daily-command-heading p{font-size:11px}
+}
+@media(max-width:360px){.home-command-card{grid-template-columns:23px minmax(0,1fr) auto;padding:7px}.home-command-icon{width:23px;height:23px;font-size:16px}.home-command-card>strong{font-size:19px}}
+
 .home-leadership-pulse{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(245px,.75fr);gap:16px;margin:12px 0 13px;padding:17px;border:1px solid #274b65;border-radius:18px;background:linear-gradient(125deg,#0d263b 0%,#163b55 58%,#214e68 100%);color:#fff;box-shadow:0 9px 24px rgba(12,35,54,.14);overflow:hidden}
 .home-pulse-main,.home-pulse-side{min-width:0}.home-pulse-eyebrow{display:inline-block;color:#e7ca82;font-size:11px;font-weight:800;letter-spacing:.15px}.home-pulse-main h2{margin:5px 0 2px;color:#fff;font-size:clamp(19px,3vw,25px);line-height:1.45}.home-pulse-date{margin:0;color:#c7d8e3;font-size:11px}.home-pulse-message{margin:11px 0 12px;color:#f3f7fa;font-size:14px;line-height:1.8;max-width:600px}.home-pulse-actions{display:flex;gap:8px;flex-wrap:wrap}.home-pulse-actions .btn{min-height:39px;padding:8px 12px;font-size:12px}.home-pulse-primary{border:1px solid #e3c779;background:linear-gradient(135deg,#d4b56d,#ead99d);color:#17354c}.home-pulse-secondary{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff}.home-pulse-side{display:grid;align-content:center;gap:10px;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.07)}.home-pulse-status{justify-self:start;padding:5px 10px;border:1px solid rgba(255,255,255,.22);border-radius:30px;background:rgba(255,255,255,.09);color:#e8f2f7;font-size:11px;font-weight:800}.home-pulse-status[data-level="urgent"]{border-color:#e9aaa0;background:rgba(153,57,49,.27);color:#ffe0da}.home-pulse-status[data-level="attention"]{border-color:#e5cb88;background:rgba(178,131,44,.2);color:#ffedc0}.home-pulse-status[data-level="upcoming"]{border-color:#91b7cd;color:#d9effb}.home-pulse-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.home-pulse-metrics>div{min-width:0;padding:8px 7px;border-radius:10px;background:rgba(255,255,255,.08)}.home-pulse-metrics small{display:block;color:#c8d9e4;font-size:9px;line-height:1.5}.home-pulse-metrics strong{display:block;margin-top:3px;color:#fff;font-size:22px;line-height:1.3}.home-pulse-next{padding-top:8px;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:3px}.home-pulse-next small{color:#d7c58f;font-size:10px}.home-pulse-next strong{color:#fff;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.home-pulse-next span{color:#c8d9e4;font-size:10px;line-height:1.5;overflow-wrap:anywhere}.home-leadership-pulse[data-level="clear"] .home-pulse-status{color:#c6ecd9;border-color:rgba(136,205,168,.4)}
 .daily-tasks-panel{display:block}.daily-tasks-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;min-height:44px}.daily-tasks-summary::-webkit-details-marker{display:none}.daily-tasks-summary>span:first-child{display:grid;gap:2px;min-width:0}.daily-tasks-summary strong{color:var(--navy);font-size:15px}.daily-tasks-summary small{color:var(--muted);font-size:11px;line-height:1.5}.daily-tasks-summary:after{content:"＋";flex:0 0 auto;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--surface-soft);color:var(--blue);font-weight:900}.daily-tasks-panel[open]>.daily-tasks-summary:after{content:"−"}.daily-tasks-content{padding-top:10px;border-top:1px solid var(--line);margin-top:8px}.daily-tasks-panel[open]{border-color:#cbdbe5;box-shadow:0 5px 17px rgba(16,42,67,.055)}
@@ -2807,12 +2843,99 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
   </div>
   <section id="voiceAssistant" class="voice-launch no-print" aria-label="التحدث إلى مُشرِفي">
     <button type="button" class="btn primary voice-mic-button" id="startVoiceBtn" aria-label="التحدث إلى مُشرِفي" title="التحدث إلى مُشرِفي">🎙️</button>
+    <span class="voice-hint">قل: «اعرض كثيري الغياب هذا الشهر» أو «ما الحالات التي تنتظر المعالجة؟»</span>
     <p id="voiceStatus" class="muted voice-status hidden" aria-live="polite">اضغط على رمز الميكروفون ثم تحدث بالعربية.</p>
     <div id="voiceTranscript" class="voice-transcript panel hidden" aria-live="polite"></div>
     <div id="voiceConfirm" class="voice-confirm panel hidden"></div>
   </section>
 </div>
 
+<section class="home-daily-command" id="homeDailyCommandCenter" aria-labelledby="homeDailyCommandHeading">
+ <div class="home-daily-command-heading">
+  <span class="home-eyebrow">DAILY COMMAND · مركز المتابعة</span>
+  <h2 id="homeDailyCommandHeading">مركز القيادة اليومي</h2>
+  <p id="homeDailyCommandDescription" class="muted">كل ما يحتاج انتباهك اليوم في مكان واحد: غيابات الأمس، استدعاءات الأولياء، التلاميذ الذين تستحق ملفاتهم المراجعة، وأهم إجراءات اليوم. تُقرأ المؤشرات من سجلاتك المحفوظة ولا تغيّرها اللوحة.</p>
+ </div>
+ <div class="home-command-glance" id="homeCommandGlance" aria-label="ملخص إجراءات اليوم">
+  <button type="button" class="home-command-card" data-home-command-target="yesterday" aria-controls="yesterdayAbsenceReview">
+   <span class="home-command-icon" aria-hidden="true">◷</span><span class="home-command-copy"><b>غيابات الأمس</b><small>تنتظر المراجعة اليوم</small></span><strong id="homeCommandYesterdayCount">0</strong>
+  </button>
+  <button type="button" class="home-command-card" data-home-command-target="appointments" aria-controls="homeAgendaDetails">
+   <span class="home-command-icon" aria-hidden="true">▣</span><span class="home-command-copy"><b>استدعاءات قريبة</b><small>خلال 24 ساعة</small></span><strong id="homeCommandSummonsCount">0</strong>
+  </button>
+  <button type="button" class="home-command-card" data-home-command-target="students" aria-controls="dailyFollowupReviewGrid">
+   <span class="home-command-icon" aria-hidden="true">◎</span><span class="home-command-copy"><b>تلاميذ للمتابعة</b><small>حسب سجلات المراجعة</small></span><strong id="homeCommandStudentsCount">0</strong>
+  </button>
+  <button type="button" class="home-command-card" data-home-command-target="tasks" aria-controls="dailyTasksDetails">
+   <span class="home-command-icon" aria-hidden="true">⌁</span><span class="home-command-copy"><b>إجراءات اليوم</b><small>مهام تحتاج تدخلك</small></span><strong id="homeCommandTasksCount">0</strong>
+  </button>
+ </div>
+ <section class="home-leadership-pulse" id="homeLeadershipPulse" data-level="clear" aria-labelledby="homePulseHeading" aria-live="polite">
+ <div class="home-pulse-main">
+  <span class="home-pulse-eyebrow">ملخص اليوم</span>
+  <h2 id="homePulseHeading"><span id="homePulseGreeting">مرحبًا بك</span></h2>
+  <p class="home-pulse-date" id="homePulseDate">—</p>
+  <p class="home-pulse-message" id="homePulseMessage">جارٍ تحليل الأولويات من السجلات المحفوظة...</p>
+  <div class="home-pulse-actions no-print">
+   <button type="button" class="btn home-pulse-primary" id="homePulseOpenTasks">مراجعة الأولويات</button>
+   <button type="button" class="btn home-pulse-secondary" data-go="agenda">عرض الأجندة</button>
+  </div>
+ </div>
+ <div class="home-pulse-side">
+  <div class="home-pulse-status" id="homePulseStatus" data-level="clear">لا توجد أولوية عاجلة</div>
+  <details class="home-pulse-details">
+   <summary>تفاصيل المتابعة</summary>
+   <div class="home-pulse-details-content">
+    <div class="home-pulse-metrics">
+     <div><small>إجمالي المتابعات</small><strong id="homePulseTaskCount">0</strong></div>
+     <div><small>أولويات عاجلة</small><strong id="homePulseUrgentCount">0</strong></div>
+     <div><small>مواعيد قريبة</small><strong id="homePulseAppointmentCount">0</strong></div>
+    </div>
+    <div class="home-pulse-next" id="homePulseNext"><small>الأولوية التالية</small><strong>لا توجد مهمة تحتاج إجراءً الآن.</strong></div>
+   </div>
+  </details>
+ </div>
+</section>
+ <section class="panel yesterday-absence-review" id="yesterdayAbsenceReview" aria-labelledby="yesterdayAbsenceHeading">
+ <div class="yesterday-absence-head">
+  <div><span class="home-eyebrow">متابعة يومية</span><h2 id="yesterdayAbsenceHeading">غيابات الأمس — للمراجعة اليوم</h2>
+   <p class="muted" id="yesterdayAbsenceDate">تظهر هنا غيابات اليوم السابق لتسوية التبرير ومراجعة السجل.</p></div>
+  <span class="pill" id="yesterdayAbsenceCount">0 غياب</span>
+ </div>
+ <div id="yesterdayAbsenceQueue" class="yesterday-absence-queue" aria-live="polite"><p class="empty">جارٍ تحميل غيابات الأمس...</p></div>
+</section>
+
+<details class="panel daily-tasks-panel" id="dailyTasksDetails" open aria-labelledby="dailyTasksHeading">
+<summary class="daily-tasks-summary"><span><strong id="dailyTasksHeading">لوحة المتابعة اليومية الذكية</strong><small>المؤشرات والمهام التي تحتاج إلى إجراء</small></span><span class="pill" id="dailyTasksCount">0 متابعة</span></summary>
+<div class="daily-tasks-content">
+<p class="muted">ملخص حيّ لعمل اليوم: الغياب والتأخر، التبريرات المنتظرة، الاستدعاءات القريبة، ومهام الأجندة. الأرقام تُحسب من السجلات ولا تغيّرها هذه اللوحة.</p>
+<div class="daily-today-grid" aria-label="مؤشرات اليوم">
+<div class="stat"><small>غيابات اليوم</small><strong id="dailyTodayAbsences">0</strong></div>
+<div class="stat"><small>تأخرات اليوم</small><strong id="dailyTodayLateness">0</strong></div>
+<div class="stat"><small>غير مبرر اليوم</small><strong id="dailyTodayUnjustified">0</strong></div>
+<div class="stat"><small>قيد التبرير</small><strong id="dailyPendingReasons">0</strong></div>
+<div class="stat"><small>مخالفات اليوم</small><strong id="dailyTodayViolations">0</strong></div>
+</div>
+<div class="daily-followup-review-grid" id="dailyFollowupReviewGrid" aria-label="مواعيد المراجعة التربوية">
+<div class="stat"><small>متابعات تربوية متأخرة</small><strong id="dailyFollowupOverdue">0</strong></div>
+<div class="stat"><small>مراجعات مستحقة اليوم</small><strong id="dailyFollowupDueToday">0</strong></div>
+<div class="stat"><small>مراجعات خلال 7 أيام</small><strong id="dailyFollowupUpcoming">0</strong></div>
+</div>
+<div class="daily-section-summary"><strong>ملخص الأقسام اليوم</strong><div id="dailySectionBreakdown" class="daily-section-chips"><span class="muted">لا توجد حركة مسجلة اليوم.</span></div></div>
+<div class="smart-followup-head"><h3>المهام التي تحتاج إجراءً</h3><span class="muted" id="dailyTasksSubCount">—</span></div>
+<div id="dailyTasksList" class="daily-tasks-list" aria-live="polite"><p class="empty">جارٍ تحديث المهام...</p></div>
+
+</div>
+</details>
+<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails" open>
+ <summary><span><strong>مواعيدي ومهامي القادمة</strong><small>عرض المواعيد المسجلة خلال الأيام السبعة القادمة</small></span></summary>
+ <section class="panel agenda-home-panel" aria-labelledby="upcomingAgendaHeading">
+  <div class="panel-title-row"><h2 id="upcomingAgendaHeading">مواعيدي ومهامي القادمة</h2><button type="button" class="btn small" data-go="agenda">فتح الأجندة</button></div>
+  <p class="muted">مواعيد الأيام السبعة القادمة، بما فيها استدعاءات الأولياء المحفوظة في الوثائق.</p>
+  <div id="upcomingAgenda"><p class="empty">جارٍ تحديث المواعيد...</p></div>
+ </section>
+</details>
+</section>
 
 <section class="panel global-student-search" id="globalStudentSearchPanel" aria-labelledby="globalStudentSearchHeading">
  <div class="global-student-search-head">
@@ -2880,32 +3003,6 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
   <div class="stat"><small>استدعاءات اليوم</small><strong id="todaySummons">0</strong></div>
  </div>
 </details>
-<section class="home-leadership-pulse" id="homeLeadershipPulse" data-level="clear" aria-labelledby="homePulseHeading" aria-live="polite">
- <div class="home-pulse-main">
-  <span class="home-pulse-eyebrow">ملخص اليوم</span>
-  <h2 id="homePulseHeading"><span id="homePulseGreeting">مرحبًا بك</span></h2>
-  <p class="home-pulse-date" id="homePulseDate">—</p>
-  <p class="home-pulse-message" id="homePulseMessage">جارٍ تحليل الأولويات من السجلات المحفوظة...</p>
-  <div class="home-pulse-actions no-print">
-   <button type="button" class="btn home-pulse-primary" id="homePulseOpenTasks">مراجعة الأولويات</button>
-   <button type="button" class="btn home-pulse-secondary" data-go="agenda">عرض الأجندة</button>
-  </div>
- </div>
- <div class="home-pulse-side">
-  <div class="home-pulse-status" id="homePulseStatus" data-level="clear">لا توجد أولوية عاجلة</div>
-  <details class="home-pulse-details">
-   <summary>تفاصيل المتابعة</summary>
-   <div class="home-pulse-details-content">
-    <div class="home-pulse-metrics">
-     <div><small>إجمالي المتابعات</small><strong id="homePulseTaskCount">0</strong></div>
-     <div><small>أولويات عاجلة</small><strong id="homePulseUrgentCount">0</strong></div>
-     <div><small>مواعيد قريبة</small><strong id="homePulseAppointmentCount">0</strong></div>
-    </div>
-    <div class="home-pulse-next" id="homePulseNext"><small>الأولوية التالية</small><strong>لا توجد مهمة تحتاج إجراءً الآن.</strong></div>
-   </div>
-  </details>
- </div>
-</section>
 <section class="panel data-shield-panel" id="dataShieldPanel" data-level="unknown" aria-labelledby="dataShieldHeading">
  <div class="data-shield-head">
   <div class="data-shield-emblem" aria-hidden="true">⬡</div>
@@ -2932,46 +3029,6 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
  <div id="absenceStageDashboardList" class="followup-list" aria-live="polite"><p class="empty">جارٍ فحص سجلات الغياب...</p></div>
  <button type="button" class="btn small primary" onclick="go('documents')">إدارة التبليغ وتسوية الملفات</button>
  <button type="button" class="btn small" onclick="go('settings');setSettingsTab('followup')">فتح متابعة الغيابات وإعداداتها</button>
- </section>
-</details>
-
-<section class="panel yesterday-absence-review" id="yesterdayAbsenceReview" aria-labelledby="yesterdayAbsenceHeading">
- <div class="yesterday-absence-head">
-  <div><span class="home-eyebrow">متابعة يومية</span><h2 id="yesterdayAbsenceHeading">غيابات الأمس — للمراجعة اليوم</h2>
-   <p class="muted" id="yesterdayAbsenceDate">تظهر هنا غيابات اليوم السابق لتسوية التبرير ومراجعة السجل.</p></div>
-  <span class="pill" id="yesterdayAbsenceCount">0 غياب</span>
- </div>
- <div id="yesterdayAbsenceQueue" class="yesterday-absence-queue" aria-live="polite"><p class="empty">جارٍ تحميل غيابات الأمس...</p></div>
-</section>
-
-<details class="panel daily-tasks-panel" id="dailyTasksDetails" aria-labelledby="dailyTasksHeading">
-<summary class="daily-tasks-summary"><span><strong id="dailyTasksHeading">لوحة المتابعة اليومية الذكية</strong><small>المؤشرات والمهام التي تحتاج إلى إجراء</small></span><span class="pill" id="dailyTasksCount">0 متابعة</span></summary>
-<div class="daily-tasks-content">
-<p class="muted">ملخص حيّ لعمل اليوم: الغياب والتأخر، التبريرات المنتظرة، الاستدعاءات القريبة، ومهام الأجندة. الأرقام تُحسب من السجلات ولا تغيّرها هذه اللوحة.</p>
-<div class="daily-today-grid" aria-label="مؤشرات اليوم">
-<div class="stat"><small>غيابات اليوم</small><strong id="dailyTodayAbsences">0</strong></div>
-<div class="stat"><small>تأخرات اليوم</small><strong id="dailyTodayLateness">0</strong></div>
-<div class="stat"><small>غير مبرر اليوم</small><strong id="dailyTodayUnjustified">0</strong></div>
-<div class="stat"><small>قيد التبرير</small><strong id="dailyPendingReasons">0</strong></div>
-<div class="stat"><small>مخالفات اليوم</small><strong id="dailyTodayViolations">0</strong></div>
-</div>
-<div class="daily-followup-review-grid" aria-label="مواعيد المراجعة التربوية">
-<div class="stat"><small>متابعات تربوية متأخرة</small><strong id="dailyFollowupOverdue">0</strong></div>
-<div class="stat"><small>مراجعات مستحقة اليوم</small><strong id="dailyFollowupDueToday">0</strong></div>
-<div class="stat"><small>مراجعات خلال 7 أيام</small><strong id="dailyFollowupUpcoming">0</strong></div>
-</div>
-<div class="daily-section-summary"><strong>ملخص الأقسام اليوم</strong><div id="dailySectionBreakdown" class="daily-section-chips"><span class="muted">لا توجد حركة مسجلة اليوم.</span></div></div>
-<div class="smart-followup-head"><h3>المهام التي تحتاج إجراءً</h3><span class="muted" id="dailyTasksSubCount">—</span></div>
-<div id="dailyTasksList" class="daily-tasks-list" aria-live="polite"><p class="empty">جارٍ تحديث المهام...</p></div>
-
-</div>
-</details>
-<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails">
- <summary><span><strong>مواعيدي ومهامي القادمة</strong><small>عرض المواعيد المسجلة خلال الأيام السبعة القادمة</small></span></summary>
- <section class="panel agenda-home-panel" aria-labelledby="upcomingAgendaHeading">
-  <div class="panel-title-row"><h2 id="upcomingAgendaHeading">مواعيدي ومهامي القادمة</h2><button type="button" class="btn small" data-go="agenda">فتح الأجندة</button></div>
-  <p class="muted">مواعيد الأيام السبعة القادمة، بما فيها استدعاءات الأولياء المحفوظة في الوثائق.</p>
-  <div id="upcomingAgenda"><p class="empty">جارٍ تحديث المواعيد...</p></div>
  </section>
 </details>
 
@@ -5232,9 +5289,27 @@ function openDailyDashboardTask(button){
  if(page==='attendance'){go('attendance');if(recordId){const row=[...document.querySelectorAll('[data-att-id]')].find(x=>String(x.getAttribute('data-att-id'))===recordId);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('daily-task-focus');}}return;}
  if(page)go(page);
 }
+function buildHomeCommandCenterMetrics(snapshot,yesterdayAbsences){
+ const s=snapshot&&typeof snapshot==='object'?snapshot:{},tasks=Array.isArray(s.tasks)?s.tasks:[],studentIds=new Set();
+ tasks.forEach(task=>{
+  if(!task||!task.studentId)return;
+  const kind=String(task.kind||'');
+  if(kind==='pending'||kind==='today'||kind.startsWith('followup-'))studentIds.add(String(task.studentId));
+ });
+ const total=Number(s.totalTasks);
+ return {
+  yesterdayAbsences:Math.max(0,Number(yesterdayAbsences)||0),
+  guardianSummons:Math.max(0,Number(s.summonsNext24h)||0),
+  studentsNeedingFollowup:studentIds.size,
+  dailyActions:Number.isFinite(total)?Math.max(0,total):tasks.length
+ };
+}
+
 function renderDailyFollowupDashboard(today,nowValue,snapshot){
  const s=snapshot||buildDailyFollowupSnapshot(db.attendance,db.documents,db.agenda,db.violations,today,nowValue,id=>student(id),db.followups,db.students);
  const put=(id,value)=>{const el=$('#'+id);if(el)el.textContent=Number(value||0).toLocaleString('ar-DZ');};
+ const command=buildHomeCommandCenterMetrics(s,getYesterdayAbsenceRecords(db.attendance,today).items.length);
+ put('homeCommandYesterdayCount',command.yesterdayAbsences);put('homeCommandSummonsCount',command.guardianSummons);put('homeCommandStudentsCount',command.studentsNeedingFollowup);put('homeCommandTasksCount',command.dailyActions);
  put('dailyTodayAbsences',s.today.absences);put('dailyTodayLateness',s.today.lateness);put('dailyTodayUnjustified',s.today.unjustified);put('dailyPendingReasons',s.today.pending);put('dailyTodayViolations',s.today.violations);
  put('dailyFollowupOverdue',s.followupReviews.overdue);put('dailyFollowupDueToday',s.followupReviews.dueToday);put('dailyFollowupUpcoming',s.followupReviews.upcoming7Days);
  $('#dailyTasksCount').textContent=s.totalTasks.toLocaleString('ar-DZ')+' متابعة';
@@ -5279,6 +5354,21 @@ function renderHomeLeadershipPulse(snapshot,today,nowValue){
 function openHomePulseTasks(){
  const panel=$('#dailyTasksDetails');if(!panel)return;panel.open=true;panel.scrollIntoView?.({behavior:'smooth',block:'start'});
 }
+function openHomeCommandTarget(target){
+ let panel=null;
+ if(target==='yesterday')panel=$('#yesterdayAbsenceReview');
+ else if(target==='appointments')panel=$('#homeAgendaDetails');
+ else if(target==='students')panel=$('#dailyFollowupReviewGrid');
+ else if(target==='tasks')panel=$('#dailyTasksDetails');
+ if(panel){
+  const details=panel.closest('details');if(details)details.open=true;
+  panel.scrollIntoView?.({behavior:'smooth',block:'start'});
+ }
+}
+$('#homeCommandGlance')?.addEventListener('click',event=>{
+ const button=event.target&&event.target.closest?event.target.closest('[data-home-command-target]'):null;
+ if(button)openHomeCommandTarget(String(button.dataset.homeCommandTarget||''));
+});
 
 function renderAttendancePatternInsights(snapshot){
  const result=snapshot&&Array.isArray(snapshot.items)?snapshot:{items:[],studentCount:0};
@@ -5610,6 +5700,48 @@ function showVoiceStudentChoices(matches,title,choose){
  $('#voiceConfirm').innerHTML='<h3>اختر التلميذ الصحيح</h3>'+matches.map(x=>{const st=x.student||x;return '<button type="button" class="btn small voiceStudentChoice" data-student-id="'+esc(st.id)+'">'+esc((st.last+' '+st.first).trim()+' – '+st.class)+'</button>';}).join(' ');
  $$('.voiceStudentChoice').forEach(btn=>btn.onclick=()=>{const st=db.students.find(x=>String(x.id)===btn.dataset.studentId);if(st)choose(st);});
 }
+function buildVoiceFrequentAbsenceSummary(records,resolveStudent,month,today,hoursResolver){
+ const targetMonth=String(month||''),currentDate=String(today||'');
+ if(!/^\d{4}-\d{2}$/.test(targetMonth)||!smartDashboardValidDate(currentDate))return [];
+ const grouped=new Map();
+ (Array.isArray(records)?records:[]).forEach(record=>{
+  if(!record||String(record.type||'').trim().replace(/\s+/g,'')!=='غياب')return;
+  const date=String(record.date||'');
+  if(!smartDashboardValidDate(date)||date.slice(0,7)!==targetMonth||date>currentDate)return;
+  let st=null;try{st=typeof resolveStudent==='function'?resolveStudent(record.student,record):null;}catch(_){st=null;}
+  if(!st||st.id===undefined||st.id===null||String(st.id).trim()==='')return;
+  const key=String(st.id);
+  if(!grouped.has(key))grouped.set(key,{student:st,dates:new Set(),records:0,hours:0,justified:0,unjustified:0,pending:0});
+  const item=grouped.get(key);item.dates.add(date);item.records++;
+  let hours=null;try{hours=typeof hoursResolver==='function'?hoursResolver(record):Number(record.hours);}catch(_){hours=null;}
+  if(typeof hours==='number'&&Number.isFinite(hours)&&hours>=0)item.hours+=hours;
+  const reason=String(record.justified||'غير مبرر').trim();
+  if(reason==='مبرر')item.justified++;else if(reason==='قيد التبرير')item.pending++;else item.unjustified++;
+ });
+ return [...grouped.values()].map(item=>({student:item.student,days:item.dates.size,dates:[...item.dates].sort(),records:item.records,hours:item.hours,justified:item.justified,unjustified:item.unjustified,pending:item.pending}))
+  .filter(item=>item.days>=2)
+  .sort((a,b)=>b.days-a.days||b.hours-a.hours||b.records-a.records||String(a.student.last||'').localeCompare(String(b.student.last||''),'ar'));
+}
+function buildVoicePendingAbsenceSummary(records,reviews,resolveStudent){
+ const grouped=new Map(),all=Array.isArray(records)?records:[],reviewList=Array.isArray(reviews)?reviews:[];
+ all.forEach(record=>{
+  if(!record||String(record.type||'').trim().replace(/\s+/g,'')!=='غياب')return;
+  const review=absenceReviewForAttendance(reviewList,record.id),state=absenceReviewState(review);
+  if(state==='تمت المعالجة')return;
+  let st=null;try{st=typeof resolveStudent==='function'?resolveStudent(record.student,record):null;}catch(_){st=null;}
+  const sid=st&&st.id!==undefined&&st.id!==null?String(st.id):'';
+  const key=sid?'student:'+sid:'unlinked:'+(String(record.id||'')||String(record.date||'')+'|'+String(record.studentName||''));
+  if(!grouped.has(key))grouped.set(key,{student:st,studentName:st?((String(st.last||'')+' '+String(st.first||'')).trim()||st.name||st.fullName||'تلميذ'):String(record.studentName||'سجل غير مرتبط بملف مؤكد'),className:st?(st.class||'قسم غير محدد'):String(record.class||record.studentClass||record.sectionLabel||'قسم غير محدد'),records:0,oldestDate:String(record.date||''),latestDate:String(record.date||''),justified:0,unjustified:0,pendingReason:0,notified:0,recordIds:[]});
+  const item=grouped.get(key);item.records++;item.recordIds.push(String(record.id||''));
+  const date=String(record.date||'');if(date&&(!item.oldestDate||date<item.oldestDate))item.oldestDate=date;if(date&&date>item.latestDate)item.latestDate=date;
+  const reason=String(record.justified||'غير مبرر').trim();
+  if(reason==='مبرر')item.justified++;else if(reason==='قيد التبرير')item.pendingReason++;else item.unjustified++;
+  if(state==='تم إشعار الولي')item.notified++;
+ });
+ const items=[...grouped.values()].sort((a,b)=>b.records-a.records||String(a.oldestDate||'').localeCompare(String(b.oldestDate||''),'ar'));
+ return {pendingRecords:items.reduce((sum,item)=>sum+item.records,0),studentCount:items.length,items};
+}
+
 function showVoiceSuggestedActions(st){
  const fullName=(st.last+' '+st.first).trim()||st.name||st.fullName||'التلميذ';
  $('#voiceStatus').textContent='تم التعرف على '+fullName+' – '+(st.class||'القسم غير محدد')+'. اختر الإجراء المناسب:';
@@ -5629,25 +5761,82 @@ function showVoiceSuggestedActions(st){
  }));
 }
 function handleVoiceOpenStudent(raw){
- let requested=normalizeArabic(raw);
+ const normalized=normalizeArabic(raw);let requested=normalized;
  if(!requested)return false;
+ const directProfile=/^(?:افتح|اعرض|ارني|وريني)\s+(?:لي\s+)?(?:ملف|بطاقة)(?:\s|$)/.test(normalized);
  requested=requested
   .replace(/^(?:من فضلك |لو سمحت )?/,'')
   .replace(/^(?:افتح|اعرض|ارني|وريني|اذهب الى|انتقل الى|هات|جيب لي)\s+/,'')
-  .replace(/^(?:(?:صفحة|ملف|سجل)\s+)?(?:(?:التلميذ|التلميذة|الطالب|الطالبة)\s+)?/,'')
+  .replace(/^(?:لي\s+)?(?:(?:صفحة|ملف|بطاقة|سجل)\s+)?(?:(?:التلميذ|التلميذة|الطالب|الطالبة)\s+)?/,'')
   .replace(/\s+(?:مباشرة|الان|من فضلك|لو سمحت)$/,'')
   .trim();
  if(!requested)return false;
  const ranked=voiceStudentRanked(requested),matches=ranked.map(x=>x.student);
- if(ranked.length===1&&ranked[0].score>=0.94){showVoiceSuggestedActions(matches[0]);return true;}
- if(matches.length){showVoiceStudentChoices(ranked,'الاسم قريب من أكثر من احتمال. اختر التلميذ لعرض الإجراءات المقترحة:',st=>showVoiceSuggestedActions(st));return true;}
+ const open=st=>{
+  if(directProfile){window.studentHistory(st.id);$('#voiceConfirm').classList.add('hidden');$('#voiceStatus').textContent='تم فتح الملف الفردي لـ '+(st.last||'')+' '+(st.first||'')+'.';}
+  else showVoiceSuggestedActions(st);
+ };
+ if(ranked.length===1&&ranked[0].score>=0.94){open(matches[0]);return true;}
+ if(matches.length){showVoiceStudentChoices(ranked,directProfile?'الاسم قريب من أكثر من احتمال. اختر التلميذ لفتح ملفه الفردي:':'الاسم قريب من أكثر من احتمال. اختر التلميذ لعرض الإجراءات المقترحة:',open);return true;}
  $('#voiceStatus').textContent='لم أجد التلميذ "'+requested+'" في القائمة. تأكد من أن الاسم مسجل، أو أعد نطقه بوضوح.';
  return true;
 }
+function openVoicePendingReviewCenter(){
+ absenceReviewFilters={query:'',state:'بانتظار المعالجة',justification:'all',from:'',to:''};
+ absenceReviewPage=0;go('attendance');setFollowupView('attendance');
+ const search=$('#absenceReviewSearch'),state=$('#absenceReviewStateFilter'),justification=$('#absenceReviewJustificationFilter'),from=$('#absenceReviewFrom'),to=$('#absenceReviewTo');
+ if(search)search.value='';if(state)state.value='بانتظار المعالجة';if(justification)justification.value='all';if(from)from.value='';if(to)to.value='';
+ renderAbsenceReviewCenter();
+ requestAnimationFrame(()=>$('#absenceReviewCenter')?.scrollIntoView({behavior:'smooth',block:'start'}));
+ return true;
+}
+window.openVoicePendingReviewCenter=openVoicePendingReviewCenter;
+function handleVoiceSupervisorQuery(raw){
+ const t=normalizeArabic(raw);if(!t)return false;
+ if(/كثيري الغياب|كثير الغياب|الاكثر غيابا|اكثر.*غياب|غياب.*اكثر/.test(t)){
+  const month=dateISO().slice(0,7),items=buildVoiceFrequentAbsenceSummary(db.attendance,id=>student(id),month,dateISO(),profileKnownAbsenceHours);
+  $('#voiceConfirm').classList.remove('hidden');
+  $('#voiceConfirm').innerHTML='<h3>التلاميذ الأكثر غياباً هذا الشهر</h3><p class="muted">الفترة: '+esc(month)+' · قراءة من سجلات الغياب المحفوظة، دون تعديلها.</p>'+
+   (items.length?items.slice(0,8).map((item,index)=>'<article class="voice-query-item"><div><strong>'+Number(index+1).toLocaleString('ar-DZ')+'. '+esc((item.student.last||'')+' '+(item.student.first||''))+'</strong><small>'+esc(attendanceGroupLabel(item.student))+'</small><p>'+item.days.toLocaleString('ar-DZ')+' أيام غياب مختلفة · '+item.records.toLocaleString('ar-DZ')+' سجلات · '+item.hours.toLocaleString('ar-DZ')+' ساعة</p><small>مبرر: '+item.justified+' · غير مبرر: '+item.unjustified+' · قيد التبرير: '+item.pending+'</small></div><button type="button" class="btn small primary" data-voice-student-id="'+esc(item.student.id)+'">فتح الملف</button></article>').join(''):'<p class="empty">لا توجد حالات غياب متكرر مسجلة لهذا الشهر ضمن الملفات المرتبطة بتلاميذ معروفين.</p>')+
+   '<p class="muted">تم ترتيب النتائج حسب أيام الغياب المختلفة، لا حسب عدد السجلات المكررة في اليوم نفسه.</p>';
+  $$('#voiceConfirm [data-voice-student-id]').forEach(button=>button.addEventListener('click',()=>window.studentHistory(button.dataset.voiceStudentId)));
+  $('#voiceStatus').textContent='تم إعداد تقرير موجز لأكثر التلاميذ غياباً. لم تتغير أي بيانات.';return true;
+ }
+ if(/تنتظر/.test(t)&&/معالج/.test(t)&&/(الحالات|الغياب|غيابات|السجلات|التلاميذ)/.test(t)){
+  const summary=buildVoicePendingAbsenceSummary(db.attendance,db.absenceReviews,id=>student(id));
+  $('#voiceConfirm').classList.remove('hidden');
+  $('#voiceConfirm').innerHTML='<h3>الحالات التي تنتظر المعالجة</h3><p class="muted">سجلات الغياب التي لم تُغلق متابعتها بعد، بما فيها الحالات التي تم إشعار الولي فيها ولم تُعتمد معالجتها نهائياً.</p>'+
+   '<div class="voice-query-summary"><b>'+summary.pendingRecords.toLocaleString('ar-DZ')+'</b><span>سجل غياب ينتظر الإغلاق · '+summary.studentCount.toLocaleString('ar-DZ')+' ملفات أو سجلات تحتاج متابعة</span></div>'+
+   (summary.items.length?summary.items.slice(0,10).map(item=>'<article class="voice-query-item"><div><strong>'+esc(item.studentName)+'</strong><small>'+esc(item.className)+'</small><p>'+item.records.toLocaleString('ar-DZ')+' حالات · أقدم تاريخ: '+esc(item.oldestDate||'—')+'</p><small>مبرر: '+item.justified+' · غير مبرر: '+item.unjustified+' · قيد التبرير: '+item.pendingReason+' · تم إشعار الولي: '+item.notified+'</small></div>'+(item.student?'<button type="button" class="btn small" data-voice-student-id="'+esc(item.student.id)+'">فتح الملف</button>':'<span class="pill">تحقق من الهوية</span>')+'</article>').join(''):'<p class="empty">لا توجد سجلات غياب مفتوحة حالياً.</p>')+
+   '<button type="button" class="btn primary" id="voiceOpenPendingCenter">فتح مركز معالجة الغيابات</button>';
+  $$('#voiceConfirm [data-voice-student-id]').forEach(button=>button.addEventListener('click',()=>window.studentHistory(button.dataset.voiceStudentId)));
+  $('#voiceOpenPendingCenter').onclick=openVoicePendingReviewCenter;
+  $('#voiceStatus').textContent='هذه قائمة قراءة فقط؛ اعتماد التبرير أو إشعار الولي يتم من مركز المعالجة بعد مراجعة السجل.';return true;
+ }
+ if(/غيابات الامس|قائمة الغيابات للامس|الغيابات المسجلة امس/.test(t)){
+  const result=getYesterdayAbsenceRecords(db.attendance,dateISO());
+  $('#voiceConfirm').classList.remove('hidden');
+  $('#voiceConfirm').innerHTML='<h3>غيابات الأمس — للمراجعة اليوم</h3><p class="muted">التاريخ الأصلي: '+esc(result.date||'—')+' · '+result.items.length.toLocaleString('ar-DZ')+' سجل. لا يتغير تاريخ أي سجل عند فتحه.</p>'+
+   (result.items.length?result.items.slice(0,10).map(record=>{
+    const st=student(record.student),studentName=st?((st.last||'')+' '+(st.first||'')).trim():String(record.studentName||'تلميذ غير مرتبط بملف مؤكد');
+    const group=st?attendanceGroupLabel(st):String(record.class||record.studentClass||record.sectionLabel||'قسم غير محدد');
+    return '<article class="voice-query-item"><div><strong>'+esc(studentName)+'</strong><small>'+esc(group)+'</small><p>'+esc(record.period||'الفترة غير محددة')+' · '+esc(record.hours!==undefined&&record.hours!==null&&record.hours!==''?record.hours+' ساعة':'المدة غير مسجلة')+'</p><small>التبرير: '+esc(record.justified||'غير مبرر')+'</small></div><button type="button" class="btn small primary" data-voice-yesterday-id="'+esc(record.id)+'">معالجة</button></article>';
+   }).join(''):'<p class="empty">لا توجد غيابات مسجلة بالأمس.</p>');
+  $('#voiceConfirm [data-voice-yesterday-id]').forEach(button=>button.addEventListener('click',()=>{if(typeof window.openYesterdayAbsenceForProcessing==='function')window.openYesterdayAbsenceForProcessing(button.dataset.voiceYesterdayId);}));
+  $('#voiceStatus').textContent='عُرضت سجلات الأمس من دون تغيير تاريخها أو تفاصيلها.';return true;
+ }
+ return false;
+}
+
 function onArabicSpeechResult(raw){
  if(Array.isArray(raw)){
   const alternatives=raw.map(v=>String(v||'').trim()).filter(Boolean);
-  const scored=alternatives.map(text=>{const abs=text.match(/(?:غياب|غيابا)\s+(.+?)\s+(?:ليوم|يوم)\b/i);let q=abs?abs[1]:normalizeArabic(text).replace(/^(?:من فضلك |لو سمحت )?/,'').replace(/^(?:افتح|اعرض|ارني|وريني|اذهب الى|انتقل الى|هات|جيب لي)\s+/,'').replace(/^(?:(?:صفحة|ملف|سجل)\s+)?(?:(?:التلميذ|التلميذة|الطالب|الطالبة)\s+)?/,'');const best=voiceStudentRanked(q)[0];return {text,score:best?best.score:0};}).sort((x,y)=>y.score-x.score);
+  const scored=alternatives.map(text=>{
+   const normalized=normalizeArabic(text),abs=text.match(/(?:غياب|غيابا)\s+(.+?)\s+(?:ليوم|يوم)\b/i);
+   let q=abs?abs[1]:normalized.replace(/^(?:من فضلك |لو سمحت )?/,'').replace(/^(?:افتح|اعرض|ارني|وريني|اذهب الى|انتقل الى|هات|جيب لي)\s+/,'').replace(/^(?:(?:صفحة|ملف|بطاقة|سجل)\s+)?(?:(?:التلميذ|التلميذة|الطالب|الطالبة)\s+)?/,'');
+   const best=voiceStudentRanked(q)[0],isSupervisorQuery=/(كثيري الغياب|كثير الغياب|الاكثر غيابا|اكثر.*غياب|غياب.*اكثر)/.test(normalized)||(/تنتظر/.test(normalized)&&/معالج/.test(normalized))||/غيابات الامس|قائمة الغيابات للامس|الغيابات المسجلة امس/.test(normalized);
+   return {text,score:isSupervisorQuery?2:(best?best.score:0)};
+  }).sort((x,y)=>y.score-x.score);
   raw=(scored[0]&&scored[0].score>0?scored[0].text:alternatives[0])||'';
  }
  $('#startVoiceBtn').disabled=false;
@@ -5656,6 +5845,7 @@ function onArabicSpeechResult(raw){
  $('#voiceStatus').textContent='تم التعرف على الكلام. جارٍ تحليل الأمر...';
  $('#voiceTranscript').classList.remove('hidden');$('#voiceTranscript').textContent='سمعت: '+raw;
  const t=normalizeArabic(raw);
+ if(handleVoiceSupervisorQuery(raw))return;
  const isAbsenceCommand=/(?:سجل|تسجيل)/.test(t)&&/غياب/.test(t);
  // افحص أوامر تسجيل الغياب أولاً؛ وإلا سيُفسَّر الأمر كله على أنه اسم تلميذ.
  if(!isAbsenceCommand){
