@@ -27,6 +27,6 @@ assert.equal((html.match(/id="dailyTasksDetails"/g)||[]).length,1);
 assert.ok(html.indexOf('id="homeDailyCommandCenter"')<html.indexOf('id="globalStudentSearchPanel"'));
 assert.ok(html.includes('.home-command-glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))'));
 assert.ok(html.includes('.home-command-glance{grid-template-columns:repeat(2,minmax(0,1fr))'));
-assert.match(gradle,/versionCode\s+80/);
+assert.match(gradle,/versionCode\s+81/);
 assert.ok(gradle.includes("versionName '2.6'"));
 console.log('PASS: Stage 51 daily command center, drill-down cards, read-only summaries, responsive layout and existing queue reuse.');
