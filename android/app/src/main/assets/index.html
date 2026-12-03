@@ -2540,6 +2540,186 @@ footer{color:#8facbd!important}
 }
 </style>
 
+<style id="mushrifi-visual-polish-stage51">
+/* Stage 51 — premium visual polish: preserve Mushrifi's navy/cyan/gold identity */
+:root{
+ --mushrifi-text-primary:#effaff;
+ --mushrifi-text-secondary:#bfd5e0;
+ --mushrifi-text-muted:#a9c5d3;
+ --mushrifi-control-bg:#041725;
+ --mushrifi-control-edge:rgba(99,230,255,.34);
+ --mushrifi-card-radius:16px;
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+ font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif;
+ line-height:1.7;
+}
+button,input,select,textarea{font-family:inherit;letter-spacing:normal}
+h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
+.page:not(.hidden) .panel,.page:not(.hidden) .stat{
+ border-radius:var(--mushrifi-card-radius);
+}
+.page:not(#home) .panel h2,
+.page:not(#home) .panel h3,
+.page:not(#home) .panel h4{
+ line-height:1.6!important;
+ letter-spacing:0!important;
+}
+.page:not(#home) .panel p,
+.page:not(#home) .panel .muted{
+ color:var(--mushrifi-text-secondary)!important;
+ line-height:1.75!important;
+}
+.page:not(#home) .panel label{
+ color:#d4e7f0!important;
+ font-size:13px!important;
+ font-weight:800!important;
+ line-height:1.65!important;
+}
+.page:not(#home) .panel small{
+ color:var(--mushrifi-text-muted)!important;
+ line-height:1.6!important;
+}
+.page:not(#home) .stat small{
+ color:#c6dce7!important;
+ font-size:12px!important;
+ font-weight:700!important;
+}
+.page:not(#home) .stat span{
+ color:#b5cedb!important;
+ font-size:11px!important;
+ line-height:1.6!important;
+}
+.page:not(#home) .stat strong{
+ color:#f0fbff!important;
+ font-weight:900!important;
+ line-height:1.35!important;
+}
+.page:not(#home) input:not([type=checkbox]):not([type=radio]),
+.page:not(#home) select,
+.page:not(#home) textarea{
+ min-height:44px!important;
+ color:var(--mushrifi-text-primary)!important;
+ background:var(--mushrifi-control-bg)!important;
+ border:1px solid var(--mushrifi-control-edge)!important;
+ border-radius:11px!important;
+ font-size:15px!important;
+ font-weight:600!important;
+ line-height:1.6!important;
+ caret-color:#63e6ff;
+}
+.page:not(#home) input::placeholder,
+.page:not(#home) textarea::placeholder{
+ color:#a9c5d3!important;
+ opacity:1!important;
+ font-weight:500!important;
+}
+.page:not(#home) select option{
+ color:#effaff!important;
+ background:#061a29!important;
+}
+.page:not(#home) input:focus-visible,
+.page:not(#home) select:focus-visible,
+.page:not(#home) textarea:focus-visible{
+ outline:2px solid #63e6ff!important;
+ outline-offset:2px!important;
+ border-color:#63e6ff!important;
+ box-shadow:0 0 0 4px rgba(99,230,255,.12),0 0 17px rgba(99,230,255,.12)!important;
+}
+.page:not(#home) .panel table{
+ border-collapse:separate;
+ border-spacing:0;
+}
+.page:not(#home) .panel table thead th{
+ color:#dff5ff!important;
+ background:rgba(22,70,94,.72)!important;
+ border-bottom:1px solid rgba(99,230,255,.3)!important;
+ font-size:12px!important;
+ font-weight:900!important;
+ line-height:1.6!important;
+}
+.page:not(#home) .panel table tbody td{
+ color:#e7f5fb!important;
+ border-bottom:1px solid rgba(164,205,222,.13)!important;
+ font-size:13px!important;
+ line-height:1.7!important;
+}
+.page:not(#home) .panel table tbody tr:nth-child(even) td{
+ background:rgba(99,230,255,.035)!important;
+}
+.page:not(#home) .panel table tbody tr:hover td{
+ background:rgba(99,230,255,.075)!important;
+}
+.page:not(#home) .panel .pill{
+ color:#e1f7ff!important;
+ background:rgba(99,230,255,.1)!important;
+ border:1px solid rgba(99,230,255,.2)!important;
+ font-weight:800!important;
+}
+.page:not(#home) .panel .status-ok{color:#8fffc0!important}
+.page:not(#home) .panel .status-warn{color:#ffd09a!important}
+.page:not(#home) .panel .status-danger{color:#ffb4bb!important}
+.page:not(#home) .btn{
+ min-height:42px;
+ border-radius:11px;
+ font-family:inherit;
+ font-weight:800;
+ transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.page:not(#home) .btn:active{transform:scale(.985)}
+.page:not(#home) .btn:focus-visible,
+#nav>button:focus-visible,
+.student-profile-nav button:focus-visible{
+ outline:2px solid #63e6ff!important;
+ outline-offset:3px!important;
+}
+#home .home-heading h2,
+#home .global-student-search h2,
+#home .home-quick-actions h2{
+ line-height:1.6!important;
+ letter-spacing:0!important;
+}
+#home .home-heading .muted,
+#home .global-student-search .muted,
+#home .home-quick-actions .muted{
+ color:#c0d7e2!important;
+ line-height:1.75!important;
+}
+#home .home-kpis .stat small,
+#home .home-stat-grid .stat small{
+ color:#c5dbe5!important;
+ font-size:12px!important;
+ font-weight:700!important;
+}
+#home .home-kpis .stat strong,
+#home .home-stat-grid .stat strong{
+ font-weight:900!important;
+ line-height:1.35!important;
+}
+#nav>button{
+ transition:color .16s ease,background .16s ease,box-shadow .16s ease;
+}
+#nav>button.active{
+ box-shadow:inset 0 -3px 0 #46ef9a,0 0 13px rgba(99,230,255,.13)!important;
+}
+@media(max-width:700px){
+ .page:not(.hidden) .panel{padding:13px}
+ .page:not(#home) .panel label{font-size:13px!important}
+ .page:not(#home) .panel table tbody td{font-size:13px!important}
+ #nav>button{min-height:52px}
+}
+@media(prefers-reduced-motion:reduce){
+ .page:not(#home) .btn,#nav>button{transition:none!important}
+}
+@media print{
+ .page:not(#home) .panel table thead th,
+ .page:not(#home) .panel table tbody td{
+  color:#111!important;background:#fff!important;border-color:#bbb!important;
+ }
+}
+</style>
+
 </head>
 <body>
 <header><div><h1 class="app-title">مُشرفي</h1><p class="school-info" id="schoolHeaderName">ثانوية الشيخ بوعمامة</p><p class="school-info school-location" id="schoolHeaderLocation">بوسكن – ولاية المدية</p><div class="credit-wrap"><span class="credit-name-wrap"><p class="credit" dir="ltr">ABDOUCHE HACENE</p><svg class="credit-name-glint" viewBox="0 0 360 48" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="mushrifi-glint-glow" x="-180%" y="-180%" width="460%" height="460%"><feGaussianBlur stdDeviation="2.4" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-name-trace" d="M 5 27 C 22 19 40 20 57 26 S 91 33 111 26 S 145 19 165 25 S 199 33 220 26 S 255 19 276 25 S 316 32 337 25 S 350 23 356 25" fill="none"/><g class="glint-point"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-name-trace"/></animateMotion><path d="M0-7 L2-2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2-2 Z"/><circle class="glint-core" r="2.1"/></g></svg></span><span class="credit-rule" aria-hidden="true"></span><span class="credit-signature-wrap"><img class="credit-signature" src="./signature-color.png" alt="إمضاء Abdouche Hacene"><svg class="credit-signature-glint" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="mushrifi-signature-halo"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".18" stop-color="#fff9d9" stop-opacity=".98"/><stop offset=".46" stop-color="#ffd36a" stop-opacity=".72"/><stop offset="1" stop-color="#ffc247" stop-opacity="0"/></radialGradient><filter id="mushrifi-signature-glow" x="-300%" y="-300%" width="700%" height="700%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="soft"/><feGaussianBlur in="SourceGraphic" stdDeviation="5.2" result="wide"/><feMerge><feMergeNode in="wide"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-signature-upper" d="M 12 144 C 55 144 109 146 162 150 S 278 159 332 145 C 386 133 438 111 449 79 C 461 45 440 20 405 17 C 362 14 339 43 331 81 C 325 107 325 130 325 151" fill="none"/><path id="mushrifi-signature-left" d="M 55 314 C 40 306 43 268 55 235 C 78 183 111 115 140 58 C 155 28 170 18 183 34 C 203 60 214 120 215 170 C 216 196 217 213 218 224" fill="none"/><path id="mushrifi-signature-middle" d="M 118 305 C 136 268 159 242 177 248 C 196 253 211 294 229 310 C 245 287 258 250 277 249 C 295 247 315 286 333 310 C 344 327 357 339 370 342 C 358 300 352 249 348 198 C 345 175 344 158 344 148" fill="none"/><path id="mushrifi-signature-sweep" d="M 42 309 C 100 308 164 309 224 310 C 302 311 383 306 454 302 C 471 301 477 306 463 319 C 430 344 382 364 332 385 C 264 415 195 445 131 468 C 108 478 91 469 92 449 C 94 417 108 369 128 311" fill="none"/><g class="glint-point signature-glint-point" data-glint="1"><animateMotion dur="6.6s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="2"><animateMotion dur="6.6s" begin="-2.2s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="3"><animateMotion dur="6.6s" begin="-4.4s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="4"><animateMotion dur="7.1s" begin="-0.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="5"><animateMotion dur="7.1s" begin="-4.35s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="6"><animateMotion dur="6.4s" begin="-0.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="7"><animateMotion dur="6.4s" begin="-3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="8"><animateMotion dur="7.4s" begin="-0.7s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="9"><animateMotion dur="7.4s" begin="-3.15s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="10"><animateMotion dur="7.4s" begin="-5.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g></svg></span></div>
