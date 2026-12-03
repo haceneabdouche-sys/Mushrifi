@@ -49,7 +49,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(sandbox.buildVoiceFrequentAbsenceSumm
 assert.deepEqual(JSON.parse(JSON.stringify(sandbox.buildVoiceFrequentAbsenceSummary(attendance,resolve,'2026-99','2026-12-03',record=>Number(record.hours)))),[],'an invalid month safely returns no rows');
 const reviews=[{id:'r1',attendanceId:'a1',state:'تم إشعار الولي'},{id:'r2',attendanceId:'a3',state:'تمت المعالجة'}];
 const pending=sandbox.buildVoicePendingAbsenceSummary(attendance,reviews,resolve);
-assert.equal(pending.pendingRecords,6,'open reviews are counted, completed rows and lateness are excluded');
+assert.equal(pending.pendingRecords,7,'all open historical records are counted, completed rows and lateness are excluded');
 assert.equal(pending.studentCount,3,'unlinked identities remain separate rather than being guessed');
 assert.equal(pending.items[0].student.id,'s1','pending groups are ranked by open case count');
 assert.equal(pending.items[0].records,3);
