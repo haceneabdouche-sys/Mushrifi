@@ -137,7 +137,7 @@ assert.equal(context.go('not-a-real-page'),false,'unknown destinations are rejec
 context.go('students');
 listeners.popstate({state:null});
 assert.equal(context.currentAppRoute(),'home','a non-Mushrifi browser history entry safely returns to Home');
-assert.deepEqual(Array.from(context.appPageStack),['home']);
+assert.deepEqual(Array.from(vm.runInContext('appPageStack.slice()',context)),['home']);
 
 assert.ok(renderCount>=12,'the route controller refreshes content on real route changes');
 assert.ok(navSource.includes('function renderAppRoute(route)'),'page rendering is shared by all navigation sources');
