@@ -10,7 +10,7 @@ assert.ok(sectionStart>=0&&sectionEnd>sectionStart,'section summary helpers exis
 const roster={s1:{id:'s1',group:'أولى ثانوي · جذع مشترك علوم 1'},s2:{id:'s2',group:'ثانية ثانوي · آداب 2'}};
 const sandbox={Array,Date,Intl,Map,Math,Number,Object,String,Set,student:id=>roster[String(id)]||null,attendanceGroupLabel:item=>item.group};
 vm.createContext(sandbox);
-vm.runInContext(html.slice(dateStart,dateEnd)+'\\n'+html.slice(sectionStart,sectionEnd),sandbox);
+vm.runInContext(html.slice(dateStart,dateEnd)+String.fromCharCode(10)+html.slice(sectionStart,sectionEnd),sandbox);
 const rows=[
  {id:'previous',date:'2026-11-21',type:'غياب',student:'s1'},
  {id:'a1',date:'2026-11-28',type:'غياب',student:'s1'},
