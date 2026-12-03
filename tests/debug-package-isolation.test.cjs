@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const gradle=fs.readFileSync('android/app/build.gradle','utf8');
 const manifest=fs.readFileSync('android/app/src/main/AndroidManifest.xml','utf8');
 assert.ok(gradle.includes("applicationId 'dz.mushrifi.app.offline'"),'production package ID remains unchanged');
-assert.ok(gradle.includes('versionCode 76'),'production version code remains unchanged');
+assert.ok(gradle.includes('versionCode 77'),'production and isolated test package share the incremented 2.6 build code');
 assert.ok(gradle.includes("versionName '2.6'"),'production version name remains 2.6');
 assert.ok(gradle.includes("manifestPlaceholders = [appLabel: 'مُشرِفي']"),'production launcher label remains unchanged');
 const debugStart=gradle.indexOf('        debug {');
