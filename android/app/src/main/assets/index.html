@@ -4918,6 +4918,110 @@ function initAgendaControls(){
 initAgendaControls();
 
 
+let institutionPulseSelectedDate='';
+function buildInstitutionPulseModel(records,today){
+ const empty={ok:false,days:[],currentAbsences:0,currentLateness:0,currentTotal:0,previousTotal:0,trendLabel:'—',trendLevel:'steady',peakLabel:'لا توجد حركة مسجلة',rangeLabel:'—'};
+ if(typeof smartDashboardValidDate!=='function'||!smartDashboardValidDate(today))return empty;
+ const rows=Array.isArray(records)?records:[],start=smartDashboardDateShift(today,-6),previousStart=smartDashboardDateShift(today,-13),previousEnd=smartDashboardDateShift(today,-7),byDate=new Map();
+ let previousTotal=0,currentAbsences=0,currentLateness=0;
+ for(let offset=-6;offset<=0;offset++){
+  const date=smartDashboardDateShift(today,offset);
+  byDate.set(date,{date,absences:0,lateness:0,total:0,records:[]});
+ }
+ rows.forEach(record=>{
+  if(!record||typeof record!=='object')return;
+  const date=String(record.date||''),type=String(record.type||'').trim().replace(/\s+/g,'');
+  if(!smartDashboardValidDate(date)||(type!=='غياب'&&type!=='تأخر'))return;
+  if(date>=previousStart&&date<=previousEnd){previousTotal++;return;}
+  if(date<start||date>today)return;
+  const day=byDate.get(date);if(!day)return;
+  if(type==='غياب'){day.absences++;currentAbsences++;}else{day.lateness++;currentLateness++;}
+  day.total++;day.records.push(record);
+ });
+ const days=[...byDate.values()];
+ days.forEach(day=>day.records.sort((a,b)=>String(a.studentName||'').localeCompare(String(b.studentName||''),'ar',{numeric:true})||String(a.id||'').localeCompare(String(b.id||''))));
+ const currentTotal=currentAbsences+currentLateness;
+ let trendLabel='لا تغيير',trendLevel='steady';
+ if(currentTotal>previousTotal){
+  trendLevel='more';trendLabel=previousTotal===0?'ظهرت سجلات هذا الأسبوع':('زيادة '+(currentTotal-previousTotal)+' سجل');
+ }else if(currentTotal<previousTotal){
+  trendLevel='less';trendLabel='انخفاض '+(previousTotal-currentTotal)+' سجل';
+ }
+ const peak=days.reduce((best,day)=>day.total>best.total?day:best,{total:0});
+ const labelDate=value=>{
+  const parts=String(value||'').split('-').map(Number),date=new Date(parts[0],parts[1]-1,parts[2],12);
+  return Number.isFinite(date.getTime())?new Intl.DateTimeFormat('ar-DZ',{weekday:'long',day:'numeric',month:'long'}).format(date):String(value||'');
+ };
+ return {ok:true,days,currentAbsences,currentLateness,currentTotal,previousTotal,trendLabel,trendLevel,peakLabel:peak.total?labelDate(peak.date):'لا توجد حركة مسجلة',rangeLabel:days.length?labelDate(start)+' – '+labelDate(today):'—'};
+}
+function renderInstitutionPulseRadar(today){
+ const root=$('#institutionPulseRadar');if(!root)return;
+ const model=buildInstitutionPulseModel(db.attendance,today);if(!model.ok)return;
+ const put=(id,value)=>{const node=$('#'+id);if(node)node.textContent=String(value);};
+ put('institutionPulseWeeklyTotal',model.currentTotal.toLocaleString('ar-DZ'));
+ put('institutionPulseAbsenceTotal',model.currentAbsences.toLocaleString('ar-DZ'));
+ put('institutionPulseLateTotal',model.currentLateness.toLocaleString('ar-DZ'));
+ put('institutionPulseTrend',model.trendLabel);
+ put('institutionPulseRange',model.rangeLabel);
+ const trendMetric=$('#institutionPulseTrendMetric');if(trendMetric)trendMetric.dataset.trend=model.trendLevel;
+ const max=Math.max(1,...model.days.map(day=>day.total));
+ if(!model.days.some(day=>day.date===institutionPulseSelectedDate)){
+  const latest=[...model.days].reverse().find(day=>day.total>0);
+  institutionPulseSelectedDate=latest?latest.date:today;
+ }
+ const dayLabel=value=>{const p=String(value||'').split('-').map(Number),date=new Date(p[0],p[1]-1,p[2],12);return Number.isFinite(date.getTime())?new Intl.DateTimeFormat('ar-DZ',{weekday:'short'}).format(date):String(value||'');};
+ const daysNode=$('#institutionPulseDays');
+ if(daysNode)daysNode.innerHTML=model.days.map(day=>{
+  const height=day.total?Math.max(7,Math.round(day.total/max*100)):0;
+  const absenceShare=day.absences,lateShare=day.lateness;
+  const parts=day.date.split('-');
+  const dayNumber=String(Number(parts[2]));
+  const label=dayLabel(day.date);
+  const pressed=day.date===institutionPulseSelectedDate;
+  return '<button type="button" class="institution-pulse-day" data-pulse-date="'+esc(day.date)+'" aria-pressed="'+(pressed?'true':'false')+'" aria-label="'+esc(day.date+' · '+day.total+' سجل · '+day.absences+' غياب · '+day.lateness+' تأخر')+'"><span class="institution-pulse-day-name">'+esc(label)+'</span><span class="institution-pulse-track"><span class="institution-pulse-stack" style="height:'+height+'%;--absence-share:'+absenceShare+';--lateness-share:'+lateShare+'"><span class="pulse-bar-absence"></span><span class="pulse-bar-late"></span></span></span><span class="institution-pulse-day-number">'+esc(dayNumber)+'</span><span class="institution-pulse-day-total">'+day.total.toLocaleString('ar-DZ')+'</span></button>';
+ }).join('');
+ const selected=model.days.find(day=>day.date===institutionPulseSelectedDate)||model.days[model.days.length-1];
+ const detail=$('#institutionPulseDetail');if(!detail||!selected)return;
+ const selectedLabel=selected.date;
+ const records=selected.records;
+ const items=records.length?records.map(record=>{
+  const id=String(record.id||''),studentId=String(record.student||'');
+  const linked=studentId?student(studentId):null;
+  const studentLabel=linked?name(linked.id):String(record.studentName||'تلميذ غير مرتبط بملف مؤكد');
+  const group=linked?attendanceGroupLabel(linked):String(record.class||record.studentClass||record.sectionLabel||'قسم غير محدد');
+  const type=String(record.type||'').trim()==='تأخر'?'تأخر':'غياب';
+  const state=String(record.justified||'غير مبرر');
+  const duration=type==='تأخر'?(record.minutes!==undefined&&record.minutes!==''?String(record.minutes)+' دقيقة':(record.hours!==undefined&&record.hours!==''?String(record.hours)+' ساعة':'المدة غير مسجلة')):(record.hours!==undefined&&record.hours!==''?String(record.hours)+' ساعة':(record.fullDay?'اليوم كاملاً':'المدة غير مسجلة'));
+  const studentAction=linked?'<button type="button" class="btn small" data-pulse-student-id="'+esc(linked.id)+'">فتح ملف التلميذ</button>':'';
+  const recordAction=id?'<button type="button" class="btn small primary" data-pulse-record-id="'+esc(id)+'">عرض السجل الأصلي</button>':'';
+  return '<article class="institution-pulse-record"><div class="institution-pulse-record-copy"><strong>'+esc(studentLabel)+' · '+esc(type)+'</strong><small>'+esc(group)+' · '+esc(record.period||'فترة غير محددة')+' · '+esc(duration)+'</small><small>حالة التبرير: '+esc(state)+'</small></div><div class="institution-pulse-record-actions">'+studentAction+recordAction+'</div></article>';
+ }).join(''):'<p class="empty">لا توجد سجلات غياب أو تأخر في هذا اليوم. اختر يوماً آخر من الرسم.</p>';
+ detail.innerHTML='<div class="institution-pulse-detail-head"><div><strong>'+esc(selectedLabel)+'</strong><small> · '+selected.total.toLocaleString('ar-DZ')+' سجل</small></div><small>المصدر: سجلات المتابعة المحفوظة</small></div><div class="institution-pulse-records">'+items+'</div>';
+}
+function openInstitutionPulseAttendanceRecord(recordId){
+ const id=String(recordId||''),record=db.attendance.find(item=>item&&String(item.id||'')===id);
+ if(!record){alert('لم يعد السجل موجوداً في قاعدة البيانات. حدّث المرصد وحاول مجدداً.');return false;}
+ const rows=orderedRecords('attendance','date-desc'),index=rows.findIndex(item=>String(item.id||'')===id);
+ if(index<0){alert('تعذر تحديد موضع السجل في القائمة. لم تتغير أي بيانات.');return false;}
+ attendanceLogPage=Math.floor(index/ATTENDANCE_LOG_PAGE_SIZE);
+ showMushrifiWorkspace('attendance','history');
+ go('attendance');
+ const row=document.querySelector('tr[data-att-id="'+CSS.escape(id)+'"]');
+ if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('daily-task-focus');}
+ return true;
+}
+$('#institutionPulseDays')?.addEventListener('click',event=>{
+ const button=event.target&&event.target.closest?event.target.closest('[data-pulse-date]'):null;if(!button)return;
+ institutionPulseSelectedDate=String(button.dataset.pulseDate||'');renderInstitutionPulseRadar(dateISO());
+});
+$('#institutionPulseDetail')?.addEventListener('click',event=>{
+ const profile=event.target&&event.target.closest?event.target.closest('[data-pulse-student-id]'):null;
+ if(profile){window.studentHistory(String(profile.dataset.pulseStudentId||''));return;}
+ const record=event.target&&event.target.closest?event.target.closest('[data-pulse-record-id]'):null;
+ if(record)openInstitutionPulseAttendanceRecord(record.dataset.pulseRecordId||'');
+});
+
+
 function smartDashboardDateShift(value,offset){const m=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return '';const y=Number(m[1]),mo=Number(m[2]),d=Number(m[3]),date=new Date(y,mo-1,d,12);if(date.getFullYear()!==y||date.getMonth()!==mo-1||date.getDate()!==d)return '';date.setDate(date.getDate()+Number(offset||0));return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');}
 function smartDashboardValidDate(v){const s=String(v||'');return /^\d{4}-\d{2}-\d{2}$/.test(s)&&smartDashboardDateShift(s,0)===s;}
 function smartDashboardMonthWindows(today){
@@ -5400,109 +5504,6 @@ function openDailyDashboardTask(button){
  if(page==='attendance'){go('attendance');if(recordId){const row=[...document.querySelectorAll('[data-att-id]')].find(x=>String(x.getAttribute('data-att-id'))===recordId);if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('daily-task-focus');}}return;}
  if(page)go(page);
 }
-let institutionPulseSelectedDate='';
-function buildInstitutionPulseModel(records,today){
- const empty={ok:false,days:[],currentAbsences:0,currentLateness:0,currentTotal:0,previousTotal:0,trendLabel:'—',trendLevel:'steady',peakLabel:'لا توجد حركة مسجلة',rangeLabel:'—'};
- if(typeof smartDashboardValidDate!=='function'||!smartDashboardValidDate(today))return empty;
- const rows=Array.isArray(records)?records:[],start=smartDashboardDateShift(today,-6),previousStart=smartDashboardDateShift(today,-13),previousEnd=smartDashboardDateShift(today,-7),byDate=new Map();
- let previousTotal=0,currentAbsences=0,currentLateness=0;
- for(let offset=-6;offset<=0;offset++){
-  const date=smartDashboardDateShift(today,offset);
-  byDate.set(date,{date,absences:0,lateness:0,total:0,records:[]});
- }
- rows.forEach(record=>{
-  if(!record||typeof record!=='object')return;
-  const date=String(record.date||''),type=String(record.type||'').trim().replace(/\s+/g,'');
-  if(!smartDashboardValidDate(date)||(type!=='غياب'&&type!=='تأخر'))return;
-  if(date>=previousStart&&date<=previousEnd){previousTotal++;return;}
-  if(date<start||date>today)return;
-  const day=byDate.get(date);if(!day)return;
-  if(type==='غياب'){day.absences++;currentAbsences++;}else{day.lateness++;currentLateness++;}
-  day.total++;day.records.push(record);
- });
- const days=[...byDate.values()];
- days.forEach(day=>day.records.sort((a,b)=>String(a.studentName||'').localeCompare(String(b.studentName||''),'ar',{numeric:true})||String(a.id||'').localeCompare(String(b.id||''))));
- const currentTotal=currentAbsences+currentLateness;
- let trendLabel='لا تغيير',trendLevel='steady';
- if(currentTotal>previousTotal){
-  trendLevel='more';trendLabel=previousTotal===0?'ظهرت سجلات هذا الأسبوع':('زيادة '+(currentTotal-previousTotal)+' سجل');
- }else if(currentTotal<previousTotal){
-  trendLevel='less';trendLabel='انخفاض '+(previousTotal-currentTotal)+' سجل';
- }
- const peak=days.reduce((best,day)=>day.total>best.total?day:best,{total:0});
- const labelDate=value=>{
-  const parts=String(value||'').split('-').map(Number),date=new Date(parts[0],parts[1]-1,parts[2],12);
-  return Number.isFinite(date.getTime())?new Intl.DateTimeFormat('ar-DZ',{weekday:'long',day:'numeric',month:'long'}).format(date):String(value||'');
- };
- return {ok:true,days,currentAbsences,currentLateness,currentTotal,previousTotal,trendLabel,trendLevel,peakLabel:peak.total?labelDate(peak.date):'لا توجد حركة مسجلة',rangeLabel:days.length?labelDate(start)+' – '+labelDate(today):'—'};
-}
-function renderInstitutionPulseRadar(today){
- const root=$('#institutionPulseRadar');if(!root)return;
- const model=buildInstitutionPulseModel(db.attendance,today);if(!model.ok)return;
- const put=(id,value)=>{const node=$('#'+id);if(node)node.textContent=String(value);};
- put('institutionPulseWeeklyTotal',model.currentTotal.toLocaleString('ar-DZ'));
- put('institutionPulseAbsenceTotal',model.currentAbsences.toLocaleString('ar-DZ'));
- put('institutionPulseLateTotal',model.currentLateness.toLocaleString('ar-DZ'));
- put('institutionPulseTrend',model.trendLabel);
- put('institutionPulseRange',model.rangeLabel);
- const trendMetric=$('#institutionPulseTrendMetric');if(trendMetric)trendMetric.dataset.trend=model.trendLevel;
- const max=Math.max(1,...model.days.map(day=>day.total));
- if(!model.days.some(day=>day.date===institutionPulseSelectedDate)){
-  const latest=[...model.days].reverse().find(day=>day.total>0);
-  institutionPulseSelectedDate=latest?latest.date:today;
- }
- const dayLabel=value=>{const p=String(value||'').split('-').map(Number),date=new Date(p[0],p[1]-1,p[2],12);return Number.isFinite(date.getTime())?new Intl.DateTimeFormat('ar-DZ',{weekday:'short'}).format(date):String(value||'');};
- const daysNode=$('#institutionPulseDays');
- if(daysNode)daysNode.innerHTML=model.days.map(day=>{
-  const height=day.total?Math.max(7,Math.round(day.total/max*100)):0;
-  const absenceShare=day.absences,lateShare=day.lateness;
-  const parts=day.date.split('-');
-  const dayNumber=String(Number(parts[2]));
-  const label=dayLabel(day.date);
-  const pressed=day.date===institutionPulseSelectedDate;
-  return '<button type="button" class="institution-pulse-day" data-pulse-date="'+esc(day.date)+'" aria-pressed="'+(pressed?'true':'false')+'" aria-label="'+esc(day.date+' · '+day.total+' سجل · '+day.absences+' غياب · '+day.lateness+' تأخر')+'"><span class="institution-pulse-day-name">'+esc(label)+'</span><span class="institution-pulse-track"><span class="institution-pulse-stack" style="height:'+height+'%;--absence-share:'+absenceShare+';--lateness-share:'+lateShare+'"><span class="pulse-bar-absence"></span><span class="pulse-bar-late"></span></span></span><span class="institution-pulse-day-number">'+esc(dayNumber)+'</span><span class="institution-pulse-day-total">'+day.total.toLocaleString('ar-DZ')+'</span></button>';
- }).join('');
- const selected=model.days.find(day=>day.date===institutionPulseSelectedDate)||model.days[model.days.length-1];
- const detail=$('#institutionPulseDetail');if(!detail||!selected)return;
- const selectedLabel=selected.date;
- const records=selected.records;
- const items=records.length?records.map(record=>{
-  const id=String(record.id||''),studentId=String(record.student||'');
-  const linked=studentId?student(studentId):null;
-  const studentLabel=linked?name(linked.id):String(record.studentName||'تلميذ غير مرتبط بملف مؤكد');
-  const group=linked?attendanceGroupLabel(linked):String(record.class||record.studentClass||record.sectionLabel||'قسم غير محدد');
-  const type=String(record.type||'').trim()==='تأخر'?'تأخر':'غياب';
-  const state=String(record.justified||'غير مبرر');
-  const duration=type==='تأخر'?(record.minutes!==undefined&&record.minutes!==''?String(record.minutes)+' دقيقة':(record.hours!==undefined&&record.hours!==''?String(record.hours)+' ساعة':'المدة غير مسجلة')):(record.hours!==undefined&&record.hours!==''?String(record.hours)+' ساعة':(record.fullDay?'اليوم كاملاً':'المدة غير مسجلة'));
-  const studentAction=linked?'<button type="button" class="btn small" data-pulse-student-id="'+esc(linked.id)+'">فتح ملف التلميذ</button>':'';
-  const recordAction=id?'<button type="button" class="btn small primary" data-pulse-record-id="'+esc(id)+'">عرض السجل الأصلي</button>':'';
-  return '<article class="institution-pulse-record"><div class="institution-pulse-record-copy"><strong>'+esc(studentLabel)+' · '+esc(type)+'</strong><small>'+esc(group)+' · '+esc(record.period||'فترة غير محددة')+' · '+esc(duration)+'</small><small>حالة التبرير: '+esc(state)+'</small></div><div class="institution-pulse-record-actions">'+studentAction+recordAction+'</div></article>';
- }).join(''):'<p class="empty">لا توجد سجلات غياب أو تأخر في هذا اليوم. اختر يوماً آخر من الرسم.</p>';
- detail.innerHTML='<div class="institution-pulse-detail-head"><div><strong>'+esc(selectedLabel)+'</strong><small> · '+selected.total.toLocaleString('ar-DZ')+' سجل</small></div><small>المصدر: سجلات المتابعة المحفوظة</small></div><div class="institution-pulse-records">'+items+'</div>';
-}
-function openInstitutionPulseAttendanceRecord(recordId){
- const id=String(recordId||''),record=db.attendance.find(item=>item&&String(item.id||'')===id);
- if(!record){alert('لم يعد السجل موجوداً في قاعدة البيانات. حدّث المرصد وحاول مجدداً.');return false;}
- const rows=orderedRecords('attendance','date-desc'),index=rows.findIndex(item=>String(item.id||'')===id);
- if(index<0){alert('تعذر تحديد موضع السجل في القائمة. لم تتغير أي بيانات.');return false;}
- attendanceLogPage=Math.floor(index/ATTENDANCE_LOG_PAGE_SIZE);
- showMushrifiWorkspace('attendance','history');
- go('attendance');
- const row=document.querySelector('tr[data-att-id="'+CSS.escape(id)+'"]');
- if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('daily-task-focus');}
- return true;
-}
-$('#institutionPulseDays')?.addEventListener('click',event=>{
- const button=event.target&&event.target.closest?event.target.closest('[data-pulse-date]'):null;if(!button)return;
- institutionPulseSelectedDate=String(button.dataset.pulseDate||'');renderInstitutionPulseRadar(dateISO());
-});
-$('#institutionPulseDetail')?.addEventListener('click',event=>{
- const profile=event.target&&event.target.closest?event.target.closest('[data-pulse-student-id]'):null;
- if(profile){window.studentHistory(String(profile.dataset.pulseStudentId||''));return;}
- const record=event.target&&event.target.closest?event.target.closest('[data-pulse-record-id]'):null;
- if(record)openInstitutionPulseAttendanceRecord(record.dataset.pulseRecordId||'');
-});
-
 function buildHomeCommandCenterMetrics(snapshot,yesterdayAbsences){
  const s=snapshot&&typeof snapshot==='object'?snapshot:{},tasks=Array.isArray(s.tasks)?s.tasks:[],studentIds=new Set();
  tasks.forEach(task=>{
