@@ -82,6 +82,14 @@ const restoreContext = {
   db: { students: [{ id: 'old' }], attendance: [], documents: [], violations: [], agenda: [], followups: [], settings: {} },
   AUDIT_LOG_LIMIT: 500,
   restoreInProgress: false,
+  buildBackupRestoreComparison: (before, after) => ({
+    losses: [],
+    studentsBefore: (before.students || []).length,
+    studentsAfter: (after.students || []).length,
+    recordsBefore: (before.attendance || []).length + (before.documents || []).length + (before.violations || []).length,
+    recordsAfter: (after.attendance || []).length + (after.documents || []).length + (after.violations || []).length
+  }),
+  verifyPersistedBackupCounts: () => ({ok: true, mismatches: []}),
   $: () => null,
   confirm: () => true,
   saveUndoSnapshot: () => true,
@@ -114,6 +122,18 @@ const successContext = {
   db: { students: [{ id: 'old' }], attendance: [], documents: [], violations: [], agenda: [], followups: [], settings: {} },
   AUDIT_LOG_LIMIT: 500,
   restoreInProgress: false,
+  isAndroidApp: false,
+  DBKEY: 'mushrifi_v1',
+  buildBackupRestoreComparison: (before, after) => ({
+    losses: [],
+    studentsBefore: (before.students || []).length,
+    studentsAfter: (after.students || []).length,
+    recordsBefore: (before.attendance || []).length + (before.documents || []).length + (before.violations || []).length,
+    recordsAfter: (after.attendance || []).length + (after.documents || []).length + (after.violations || []).length
+  }),
+  verifyPersistedBackupCounts: () => ({ok: true, mismatches: []}),
+  parseMushrifiDatabase: raw => JSON.parse(raw),
+  localStorage: {getItem: () => JSON.stringify(successContext.db)},
   $: selector => selector === '#backupPreview' ? previewElement : null,
   confirm: () => true,
   saveUndoSnapshot: () => true,
@@ -130,6 +150,6 @@ assert.equal(observedSaveOptions.restore, true, 'restore uses the transaction-on
 assert.equal(successContext.db.students[0].id, 'new', 'successful restore adopts the staged backup');
 assert.equal(successContext.pendingBackupData, null, 'successful restore clears staged import data');
 assert.equal(successContext.restoreInProgress, false, 'successful restore releases its in-progress guard');
-assert.match(successContext.alertMessage, /تمت استعادة النسخة الاحتياطية بنجاح/);
+assert.match(successContext.alertMessage, /تمت استعادة النسخة الاحتياطية والتحقق من القراءة بعد الحفظ بنجاح/);
 
 console.log('PASS: duplicate/missing stable identities are blocked, orphan history is disclosed by collection, and restore selects transaction mode while preserving rollback behavior.');

@@ -964,6 +964,24 @@ header .glint-core{fill:#fff;filter:url(#mushrifi-glint-glow)}
 @media(max-width:560px){.csv-import-preview .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Independent absence-processing center */
+.protected-backup-latest{display:grid;gap:8px;margin:10px 0;padding:11px;border:1px solid #bfd6e4;border-radius:11px;background:#f1f7fb;color:#203d51}
+.backup-latest-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;flex-wrap:wrap}
+.backup-latest-heading strong{display:block;font-size:13px}
+.backup-latest-heading small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.backup-latest-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px}
+.backup-latest-counts span{font-size:11px;line-height:1.7}
+.backup-latest-counts b{color:#1e526f}
+.backup-count-table{display:grid;gap:0;margin:10px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.backup-count-row{display:grid;grid-template-columns:minmax(110px,1.5fr) repeat(3,minmax(54px,.7fr));gap:6px;align-items:center;padding:8px 9px;border-bottom:1px solid var(--line);font-size:11px;text-align:center}
+.backup-count-row:last-child{border-bottom:0}
+.backup-count-row strong{text-align:start}
+.backup-count-row[data-count-change="loss"]{background:#fff4f1;color:#8b3228}
+.backup-count-row[data-count-change="gain"]{background:#f0f8f3;color:#276247}
+.backup-count-head{background:#edf3f7;font-weight:800;color:#29485c}
+.backup-count-total{margin:8px 0;padding:9px;border-radius:9px;background:#edf4f8;font-size:12px;line-height:1.8}
+.backup-count-ok{margin:8px 0;padding:8px;border-radius:9px;background:#edf7f0;color:#276247;font-size:11px}
+.backup-loss-notice{border-right:3px solid #bb5a48;background:#fff4f1}
+@media(max-width:520px){.backup-count-row{grid-template-columns:minmax(90px,1.2fr) repeat(3,minmax(45px,.6fr));gap:4px;padding:7px 5px;font-size:10px}.backup-latest-counts{grid-template-columns:1fr}}
 .protected-backup-panel{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.protected-backup-panel h3{margin:0 0 6px;color:var(--navy);font-size:15px}.protected-backup-list{display:grid;gap:7px;margin-top:10px}.protected-backup-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px}.protected-backup-item strong{display:block;font-size:13px}.protected-backup-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.protected-backup-item .btn{margin:0}.absence-review-center{border:1px solid var(--line);background:#fff}
 .absence-review-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .absence-review-heading h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
@@ -2811,6 +2829,198 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
 }
 </style>
 
+<style id="mushrifi-neural-interface-stage53">
+/* Stage 53 — Neural Command Bridge: a distinctive, low-noise control room for daily work */
+:root{
+ --m53-cyan:#68e9ff;--m53-blue:#339fe0;--m53-gold:#efd18a;
+ --m53-green:#58f0a5;--m53-orange:#ffad72;--m53-violet:#a99cff;
+ --m53-edge:rgba(104,233,255,.28);
+}
+#home .home-daily-command{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(104,233,255,.38)!important;
+ border-radius:23px!important;
+ background:
+  radial-gradient(ellipse at 6% 3%,rgba(70,190,238,.17),transparent 42%),
+  radial-gradient(ellipse at 97% 94%,rgba(111,92,232,.13),transparent 38%),
+  linear-gradient(145deg,#041522 0%,#071e30 53%,#0a2639 100%)!important;
+ box-shadow:0 18px 46px rgba(0,0,0,.34),inset 0 1px 0 rgba(226,250,255,.07),inset 0 0 42px rgba(69,194,233,.045)!important;
+}
+#home .home-daily-command::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.34;
+ background:
+  linear-gradient(rgba(104,233,255,.07) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(104,233,255,.07) 1px,transparent 1px),
+  radial-gradient(circle at 14% 18%,rgba(203,247,255,.75) .7px,transparent 1px);
+ background-size:30px 30px,30px 30px,74px 74px;
+ -webkit-mask-image:linear-gradient(180deg,#000,transparent 92%);
+ mask-image:linear-gradient(180deg,#000,transparent 92%);
+}
+#home .home-daily-command-heading{
+ position:relative;isolation:isolate;overflow:hidden;
+ min-height:158px;display:grid;align-content:center;gap:6px;
+ margin:0 0 13px;padding:18px 18px 18px 162px;
+ border:1px solid rgba(104,233,255,.28);border-radius:18px;
+ background:
+  radial-gradient(ellipse at 8% 50%,rgba(68,190,234,.14),transparent 48%),
+  linear-gradient(112deg,rgba(7,30,47,.96),rgba(10,43,62,.94) 65%,rgba(10,34,54,.96));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 9px 24px rgba(0,0,0,.16);
+}
+#home .home-daily-command-heading .home-eyebrow{
+ width:max-content;max-width:100%;padding:4px 9px;border:1px solid rgba(104,233,255,.28);
+ border-radius:999px;background:rgba(16,69,91,.35);color:#a5efff!important;
+ font:800 10px/1.5 ui-monospace,Consolas,monospace;letter-spacing:1px;
+}
+#home .home-daily-command-heading h2{
+ color:#f2fcff!important;font-size:clamp(21px,3.2vw,29px)!important;
+ font-weight:900;letter-spacing:.2px;text-shadow:0 0 22px rgba(104,233,255,.2);
+}
+#home .home-daily-command-heading p{
+ max-width:760px;margin:0;color:#c3dce8!important;font-size:12px;line-height:1.85;
+}
+.mushrifi-core-caption{
+ display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:max-content;max-width:100%;
+ margin-top:2px;color:#9ab9ca;font:800 9px/1.5 ui-monospace,Consolas,monospace;
+ letter-spacing:1.1px;direction:ltr;
+}
+.mushrifi-core-caption .core-signal{
+ width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--m53-green);
+ box-shadow:0 0 8px rgba(88,240,165,.9),0 0 18px rgba(88,240,165,.42);
+}
+.mushrifi-core-caption b{color:#e5c982;font-weight:800}
+.mushrifi-core-caption em{font-style:normal;color:#dceefa}
+.mushrifi-neural-orb{
+ position:absolute;left:16px;top:50%;z-index:-0;transform:translateY(-50%);
+ display:grid;place-items:center;width:128px;height:128px;pointer-events:none;
+ filter:drop-shadow(0 0 18px rgba(55,185,236,.16));
+}
+.mushrifi-neural-orb .orbital-ring{
+ position:absolute;display:block;border:1px solid rgba(104,233,255,.48);border-radius:50%;
+ box-shadow:inset 0 0 12px rgba(104,233,255,.08),0 0 12px rgba(104,233,255,.09);
+}
+.mushrifi-neural-orb .orbital-ring-a{
+ inset:5px;border-right-color:transparent;border-left-color:rgba(239,209,138,.8);
+ transform:rotateX(67deg) rotateZ(-24deg);animation:m53-orbit-a 13s linear infinite;
+}
+.mushrifi-neural-orb .orbital-ring-b{
+ inset:16px;border-top-color:rgba(239,209,138,.72);border-bottom-color:transparent;
+ transform:rotateY(67deg) rotateZ(38deg);animation:m53-orbit-b 16s linear infinite;
+}
+.mushrifi-neural-orb .orbital-ring-c{
+ inset:27px;border-style:dashed;border-color:rgba(104,233,255,.35);
+ transform:rotateX(68deg);animation:m53-orbit-c 23s linear infinite;
+}
+.mushrifi-neural-orb .orbital-satellite{
+ position:absolute;top:9px;left:50%;width:8px;height:8px;border-radius:50%;
+ background:#ffe2a0;box-shadow:0 0 8px #ffe2a0,0 0 18px rgba(239,209,138,.75);
+ transform-origin:0 55px;animation:m53-satellite 8s linear infinite;
+}
+.mushrifi-neural-orb .orbital-core{
+ position:relative;display:grid;place-content:center;justify-items:center;gap:0;
+ width:55px;height:55px;border:1px solid rgba(166,242,255,.8);border-radius:17px;
+ background:radial-gradient(circle at 50% 14%,rgba(127,235,255,.35),transparent 48%),linear-gradient(145deg,#155171,#071e34 78%);
+ box-shadow:0 0 0 5px rgba(104,233,255,.055),0 0 0 10px rgba(104,233,255,.035),0 0 28px rgba(71,197,240,.3),inset 0 1px 0 rgba(255,255,255,.24);
+ transform:rotate(45deg);
+}
+.mushrifi-neural-orb .orbital-core b,.mushrifi-neural-orb .orbital-core small{transform:rotate(-45deg)}
+.mushrifi-neural-orb .orbital-core b{color:#effcff;font:900 22px/1 Tahoma,Arial,sans-serif;text-shadow:0 0 12px rgba(104,233,255,.72)}
+.mushrifi-neural-orb .orbital-core small{margin-top:3px;color:#a9eafa;font:800 6px/1 ui-monospace,Consolas,monospace;letter-spacing:1px}
+#home .home-command-glance{gap:10px;margin-bottom:15px}
+#home .home-command-card{
+ position:relative;isolation:isolate;overflow:hidden;min-height:82px;
+ border:1px solid rgba(128,199,225,.27)!important;border-radius:15px!important;
+ background:linear-gradient(145deg,rgba(13,48,69,.96),rgba(5,24,40,.98))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 7px 18px rgba(0,0,0,.16)!important;
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease!important;
+}
+#home .home-command-card::before{
+ content:"";position:absolute;inset:0 0 auto;height:2px;z-index:-1;
+ background:linear-gradient(90deg,transparent,var(--card-accent,#68e9ff),transparent);
+ opacity:.95;
+}
+#home .home-command-card:nth-child(1){--card-accent:var(--m53-cyan)}
+#home .home-command-card:nth-child(2){--card-accent:var(--m53-gold)}
+#home .home-command-card:nth-child(3){--card-accent:var(--m53-green)}
+#home .home-command-card:nth-child(4){--card-accent:var(--m53-violet)}
+#home .home-command-card .home-command-icon{
+ width:34px;height:34px;border:1px solid color-mix(in srgb,var(--card-accent) 45%,transparent);
+ background:color-mix(in srgb,var(--card-accent) 12%,transparent)!important;
+ color:var(--card-accent)!important;box-shadow:0 0 16px color-mix(in srgb,var(--card-accent) 13%,transparent);
+}
+#home .home-command-card>strong{
+ color:var(--card-accent)!important;font-size:27px;
+ text-shadow:0 0 16px color-mix(in srgb,var(--card-accent) 38%,transparent);
+}
+#home .home-command-card:hover{
+ transform:translateY(-3px);border-color:color-mix(in srgb,var(--card-accent) 62%,transparent)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 25px rgba(0,0,0,.23),0 0 18px color-mix(in srgb,var(--card-accent) 12%,transparent)!important;
+}
+#home .home-command-card:focus-visible{
+ outline:2px solid var(--card-accent)!important;outline-offset:3px!important;
+}
+#home .home-command-card:active{transform:scale(.985)}
+#home .home-leadership-pulse{
+ border:1px solid rgba(104,233,255,.26)!important;border-radius:18px!important;
+ background:linear-gradient(115deg,rgba(6,25,42,.97),rgba(12,47,66,.96))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 25px rgba(0,0,0,.16)!important;
+}
+#home .home-pulse-eyebrow{color:var(--m53-gold)!important;font:800 10px/1.5 ui-monospace,Consolas,monospace;letter-spacing:1px}
+#home .home-pulse-status{display:inline-flex;align-items:center;gap:8px}
+#home .home-pulse-status::before{
+ content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;
+ background:currentColor;box-shadow:0 0 10px currentColor;animation:m53-status-beacon 2.6s ease-in-out infinite;
+}
+#home .home-pulse-status[data-level="urgent"]::before,
+#home .home-pulse-status[data-level="attention"]::before{background:var(--m53-orange);color:var(--m53-orange)}
+#home .daily-tasks-panel>summary,.home-daily-command .home-agenda-disclosure>summary{
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+@keyframes m53-orbit-a{to{transform:rotateX(67deg) rotateZ(336deg)}}
+@keyframes m53-orbit-b{to{transform:rotateY(67deg) rotateZ(-322deg)}}
+@keyframes m53-orbit-c{to{transform:rotateX(68deg) rotateZ(360deg)}}
+@keyframes m53-satellite{to{transform:rotate(360deg)}}
+@keyframes m53-status-beacon{0%,100%{opacity:.72;transform:scale(.82)}50%{opacity:1;transform:scale(1.22)}}
+@media(max-width:560px){
+ #home .home-daily-command{padding:10px!important;border-radius:18px!important}
+ #home .home-daily-command-heading{min-height:148px;padding:15px 12px 15px 112px;border-radius:15px}
+ .mushrifi-neural-orb{left:3px;width:96px;height:96px}
+ .mushrifi-neural-orb .orbital-core{width:45px;height:45px;border-radius:14px}
+ .mushrifi-neural-orb .orbital-core b{font-size:19px}
+ .mushrifi-neural-orb .orbital-ring-b{inset:13px}
+ .mushrifi-neural-orb .orbital-ring-c{inset:22px}
+ .mushrifi-neural-orb .orbital-satellite{transform-origin:0 43px}
+ #home .home-command-card{min-height:77px}
+ #home .home-command-card>strong{font-size:23px}
+}
+@media(max-width:380px){
+ #home .home-daily-command-heading{min-height:138px;padding-left:89px}
+ .mushrifi-neural-orb{left:0;width:78px;height:78px}
+ .mushrifi-neural-orb .orbital-core{width:38px;height:38px;border-radius:12px}
+ .mushrifi-neural-orb .orbital-core b{font-size:16px}
+ .mushrifi-neural-orb .orbital-core small{font-size:5px}
+ .mushrifi-neural-orb .orbital-ring-a{inset:3px}
+ .mushrifi-neural-orb .orbital-ring-b{inset:10px}
+ .mushrifi-neural-orb .orbital-ring-c{inset:17px}
+ .mushrifi-neural-orb .orbital-satellite{transform-origin:0 35px}
+ #home .home-daily-command-heading h2{font-size:18px!important}
+ .mushrifi-core-caption{font-size:8px;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mushrifi-neural-orb .orbital-ring,.mushrifi-neural-orb .orbital-satellite,
+ #home .home-pulse-status::before{animation:none!important}
+ #home .home-command-card{transition:none!important}
+}
+@media print{
+ #home .home-daily-command,#home .home-daily-command-heading,#home .home-leadership-pulse{
+  color:#111!important;background:#fff!important;border:1px solid #bbb!important;box-shadow:none!important;
+ }
+ #home .home-daily-command-heading h2,#home .home-daily-command-heading p,
+ #home .home-command-card,#home .home-command-copy b,#home .home-command-copy small,
+ #home .home-pulse-message,#home .home-pulse-date,#home .home-pulse-status{color:#111!important;text-shadow:none!important}
+ .mushrifi-neural-orb,.mushrifi-core-caption{display:none!important}
+}
+</style>
+
 </head>
 <body>
 <header><div><h1 class="app-title">مُشرفي</h1><p class="school-info" id="schoolHeaderName">ثانوية الشيخ بوعمامة</p><p class="school-info school-location" id="schoolHeaderLocation">بوسكن – ولاية المدية</p><div class="credit-wrap"><span class="credit-name-wrap"><p class="credit" dir="ltr">ABDOUCHE HACENE</p><svg class="credit-name-glint" viewBox="0 0 360 48" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="mushrifi-glint-glow" x="-180%" y="-180%" width="460%" height="460%"><feGaussianBlur stdDeviation="2.4" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-name-trace" d="M 5 27 C 22 19 40 20 57 26 S 91 33 111 26 S 145 19 165 25 S 199 33 220 26 S 255 19 276 25 S 316 32 337 25 S 350 23 356 25" fill="none"/><g class="glint-point"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-name-trace"/></animateMotion><path d="M0-7 L2-2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2-2 Z"/><circle class="glint-core" r="2.1"/></g></svg></span><span class="credit-rule" aria-hidden="true"></span><span class="credit-signature-wrap"><img class="credit-signature" src="./signature-color.png" alt="إمضاء Abdouche Hacene"><svg class="credit-signature-glint" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="mushrifi-signature-halo"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".18" stop-color="#fff9d9" stop-opacity=".98"/><stop offset=".46" stop-color="#ffd36a" stop-opacity=".72"/><stop offset="1" stop-color="#ffc247" stop-opacity="0"/></radialGradient><filter id="mushrifi-signature-glow" x="-300%" y="-300%" width="700%" height="700%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="soft"/><feGaussianBlur in="SourceGraphic" stdDeviation="5.2" result="wide"/><feMerge><feMergeNode in="wide"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-signature-upper" d="M 12 144 C 55 144 109 146 162 150 S 278 159 332 145 C 386 133 438 111 449 79 C 461 45 440 20 405 17 C 362 14 339 43 331 81 C 325 107 325 130 325 151" fill="none"/><path id="mushrifi-signature-left" d="M 55 314 C 40 306 43 268 55 235 C 78 183 111 115 140 58 C 155 28 170 18 183 34 C 203 60 214 120 215 170 C 216 196 217 213 218 224" fill="none"/><path id="mushrifi-signature-middle" d="M 118 305 C 136 268 159 242 177 248 C 196 253 211 294 229 310 C 245 287 258 250 277 249 C 295 247 315 286 333 310 C 344 327 357 339 370 342 C 358 300 352 249 348 198 C 345 175 344 158 344 148" fill="none"/><path id="mushrifi-signature-sweep" d="M 42 309 C 100 308 164 309 224 310 C 302 311 383 306 454 302 C 471 301 477 306 463 319 C 430 344 382 364 332 385 C 264 415 195 445 131 468 C 108 478 91 469 92 449 C 94 417 108 369 128 311" fill="none"/><g class="glint-point signature-glint-point" data-glint="1"><animateMotion dur="6.6s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="2"><animateMotion dur="6.6s" begin="-2.2s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="3"><animateMotion dur="6.6s" begin="-4.4s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="4"><animateMotion dur="7.1s" begin="-0.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="5"><animateMotion dur="7.1s" begin="-4.35s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="6"><animateMotion dur="6.4s" begin="-0.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="7"><animateMotion dur="6.4s" begin="-3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="8"><animateMotion dur="7.4s" begin="-0.7s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="9"><animateMotion dur="7.4s" begin="-3.15s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="10"><animateMotion dur="7.4s" begin="-5.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g></svg></span></div>
@@ -2855,6 +3065,8 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
   <span class="home-eyebrow">DAILY COMMAND · مركز المتابعة</span>
   <h2 id="homeDailyCommandHeading">مركز القيادة اليومي</h2>
   <p id="homeDailyCommandDescription" class="muted">كل ما يحتاج انتباهك اليوم في مكان واحد: غيابات الأمس، استدعاءات الأولياء، التلاميذ الذين تستحق ملفاتهم المراجعة، وأهم إجراءات اليوم. تُقرأ المؤشرات من سجلاتك المحفوظة ولا تغيّرها اللوحة.</p>
+  <div class="mushrifi-core-caption" aria-label="محرك البيانات المحلي، الإصدار 2.6"><span class="core-signal"></span><b>NEURAL ENGINE</b><i>LOCAL DATA</i><em>2.6</em></div>
+  <div class="mushrifi-neural-orb" aria-hidden="true"><i class="orbital-ring orbital-ring-a"></i><i class="orbital-ring orbital-ring-b"></i><i class="orbital-ring orbital-ring-c"></i><span class="orbital-satellite"></span><span class="orbital-core"><b>M</b><small>CORE</small></span></div>
  </div>
  <div class="home-command-glance" id="homeCommandGlance" aria-label="ملخص إجراءات اليوم">
   <button type="button" class="home-command-card" data-home-command-target="yesterday" aria-controls="yesterdayAbsenceReview">
@@ -3437,7 +3649,7 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
 </div>
 <div class="settings-pane hidden" id="settings-pane-data" role="tabpanel">
 <div class="panel"><h2>إعدادات المؤسسة</h2><p class="muted">أدخل معلومات مؤسستك يدوياً، وستظهر في أعلى واجهة التطبيق مباشرة فوق اسمك وإمضائك المتحركين.</p><label for="schoolName">اسم المؤسسة</label><input id="schoolName" type="text" maxlength="120" placeholder="أدخل اسم المؤسسة"><label for="schoolLocation">الموقع (البلدية والولاية)</label><input id="schoolLocation" type="text" maxlength="120" placeholder="أدخل البلدية والولاية"><button class="btn primary" id="saveSettings">حفظ الإعدادات</button></div>
-<div class="panel"><h2>النسخ الاحتياطي</h2><p class="muted">يمكنك قراءة النسخة ومعاينة محتوياتها أولاً. لن تتغير بيانات الهاتف عند اختيار الملف أو قراءته.</p><p class="notice"><b>تنبيه مهم لحماية بياناتك:</b> تُحفظ بيانات التلاميذ وسجلات المتابعة محلياً ومشفّرة على هذا الهاتف، وصلاحية الترخيص ليست نسخة احتياطية. قبل حذف التطبيق أو الانتقال إلى هاتف آخر، صدّر نسخة احتياطية واحفظها في مكان خارجي آمن. بعد إعادة التثبيت اختر «قراءة نسخة احتياطية» لاسترجاعها، ولا تحذف النسخة القديمة إلا بعد التأكد من نجاح الاستعادة.</p><p class="notice"><b>خصوصية بيانات التلاميذ:</b> قد تتضمن النسخة الاحتياطية عنوان الولي وعلامات الخصوصية. ملف النسخة بصيغة JSON غير مشفّر بكلمة مرور؛ احفظه في مكان خاص وآمن، ولا ترسله إلى غير المخوّلين.</p><div id="backupHealthStatus" class="notice" role="status" aria-live="polite">حالة النسخ الاحتياطي: لم يُسجّل بعد تصدير نسخة مؤكدة. أنشئ نسخة واحفظها خارج الهاتف.</div><div class="protected-backup-panel" aria-labelledby="protectedBackupHeading"><h3 id="protectedBackupHeading">أرشيف الحماية المحلي المشفّر</h3><p class="muted">ينشئ التطبيق نسخة تلقائية يومياً، ويحفظ نقطة إضافية قبل الاستيراد أو الحذف. يحتفظ بآخر 7 نسخ في ملف منفصل ومشفّر بمفتاح Android Keystore. اختر نسخة لمعاينتها؛ لن تُستبدل بياناتك قبل مراجعة المعاينة وتأكيد الاستعادة.</p><div id="protectedBackupStatus" class="notice" role="status" aria-live="polite">جارٍ التحقق من أرشيف الحماية المحلي...</div><div class="actions"><button type="button" class="btn primary" id="createProtectedBackupNow">إنشاء نقطة حماية الآن</button><button type="button" class="btn" id="refreshProtectedBackups">تحديث قائمة النسخ</button></div><div id="protectedBackupsList" class="protected-backup-list" aria-live="polite"></div><small class="muted">هذه النسخ داخل مساحة التطبيق وعلى هذا الهاتف؛ لا تعتمد عليها وحدها عند حذف التطبيق أو الانتقال إلى هاتف آخر. احتفظ أيضاً بملف خارجي محفوظ في مكان آمن.</small></div><button class="btn primary" id="exportData">تصدير نسخة احتياطية</button> <button class="btn" id="importBackupNative" type="button">قراءة نسخة احتياطية</button><input id="importData" type="file" accept=".json,application/json,.txt,text/plain" hidden><div id="backupPreview" class="panel hidden" aria-live="polite"></div></div>
+<div class="panel"><h2>النسخ الاحتياطي</h2><p class="muted">يمكنك قراءة النسخة ومعاينة محتوياتها أولاً. لن تتغير بيانات الهاتف عند اختيار الملف أو قراءته.</p><p class="notice"><b>تنبيه مهم لحماية بياناتك:</b> تُحفظ بيانات التلاميذ وسجلات المتابعة محلياً ومشفّرة على هذا الهاتف، وصلاحية الترخيص ليست نسخة احتياطية. قبل حذف التطبيق أو الانتقال إلى هاتف آخر، صدّر نسخة احتياطية واحفظها في مكان خارجي آمن. بعد إعادة التثبيت اختر «قراءة نسخة احتياطية» لاسترجاعها، ولا تحذف النسخة القديمة إلا بعد التأكد من نجاح الاستعادة.</p><p class="notice"><b>خصوصية بيانات التلاميذ:</b> قد تتضمن النسخة الاحتياطية عنوان الولي وعلامات الخصوصية. ملف النسخة بصيغة JSON غير مشفّر بكلمة مرور؛ احفظه في مكان خاص وآمن، ولا ترسله إلى غير المخوّلين.</p><div id="backupHealthStatus" class="notice" role="status" aria-live="polite">حالة النسخ الاحتياطي: لم يُسجّل بعد تصدير نسخة مؤكدة. أنشئ نسخة واحفظها خارج الهاتف.</div><div class="protected-backup-panel" aria-labelledby="protectedBackupHeading"><h3 id="protectedBackupHeading">أرشيف الحماية المحلي المشفّر</h3><p class="muted">ينشئ التطبيق نسخة تلقائية يومياً، ويحفظ نقطة إضافية قبل الاستيراد أو الحذف. يحتفظ بآخر 7 نسخ في ملف منفصل ومشفّر بمفتاح Android Keystore. اختر نسخة لمعاينتها؛ لن تُستبدل بياناتك قبل مراجعة المعاينة وتأكيد الاستعادة.</p><div id="protectedBackupStatus" class="notice" role="status" aria-live="polite">جارٍ التحقق من أرشيف الحماية المحلي...</div><div class="actions"><button type="button" class="btn primary" id="createProtectedBackupNow">إنشاء نقطة حماية الآن</button><button type="button" class="btn" id="refreshProtectedBackups">تحديث قائمة النسخ</button></div><div id="protectedBackupLatestSummary" class="protected-backup-latest" role="status" aria-live="polite"><strong>آخر نسخة حماية</strong><p class="muted">جارٍ قراءة الأرشيف المشفّر والتحقق من أعداده...</p></div><div id="protectedBackupsList" class="protected-backup-list" aria-live="polite"></div><small class="muted">هذه النسخ داخل مساحة التطبيق وعلى هذا الهاتف؛ لا تعتمد عليها وحدها عند حذف التطبيق أو الانتقال إلى هاتف آخر. احتفظ أيضاً بملف خارجي محفوظ في مكان آمن.</small></div><button class="btn primary" id="exportData">تصدير نسخة احتياطية</button> <button class="btn" id="importBackupNative" type="button">قراءة نسخة احتياطية</button><input id="importData" type="file" accept=".json,application/json,.txt,text/plain" hidden><div id="backupPreview" class="panel hidden" aria-live="polite"></div></div>
 <div class="panel" id="undoLastDeletePanel" hidden><h2>التراجع عن آخر حذف أو استعادة</h2><p class="muted" id="undoLastDeleteStatus">لا توجد عملية حذف محفوظة للتراجع عنها حالياً.</p><button class="btn" id="undoLastDelete" type="button">التراجع عن آخر عملية</button><p class="muted">تُحفظ نقطة التراجع مشفّرة على الهاتف، وتبقى متاحة إلى أن تحفظ تعديلاً جديداً. عندها تُلغى تلقائياً حتى لا تُستبدل بيانات أحدث.</p></div>
 <details class="panel attendance-log destructive-data-tools"><summary><span>إجراء متقدم: حذف قائمة التلاميذ</span><span class="pill">نادر الاستخدام</span></summary><div class="destructive-data-content"><p class="notice"><b>تنبيه:</b> يحذف هذا الإجراء جميع ملفات التلاميذ من القائمة فقط. لا يحذف سجلات الغياب أو التأخر أو المخالفات أو الوثائق. تُنشأ نسخة احتياطية كاملة قبل التنفيذ؛ لا تستخدمه إلا عند الحاجة الفعلية.</p><button class="btn danger" id="clearStudents" type="button">حذف قائمة التلاميذ كاملة</button><p id="clearStudentsStatus" class="muted">لم يتم حذف القائمة.</p></div></details>
 <div class="panel"><h2>استيراد قائمة التلاميذ من ملف التفويج CSV</h2><p class="muted">يعتمد على أعمدة ورقة «القائمة الكاملة» في ملف التفويج: الفضاء، رقم المقعد، رقم التعريف، اللقب، الاسم، السنة، الشعبة، القسم. تُستعمل بيانات الفضاء ورقم المقعد للتعرّف على مصدر القائمة ولا تُسجّل كبيانات متابعة. يُنشأ القسم داخل التطبيق بصيغة السنة / الشعبة / رقم القسم حتى لا تختلط الأقسام المتشابهة أرقامها. يقبل الفاصلة أو الفاصلة المنقوطة أو الجدولة.</p><label class="btn">اختيار ملف CSV<input id="csvImport" type="file" accept=".csv,text/csv,*/*" hidden></label><div id="csvImportPreview" class="csv-import-preview hidden" aria-live="polite"></div><p id="csvImportStatus" class="muted">لن تتغير البيانات عند اختيار الملف؛ ستظهر معاينة قبل الاعتماد.</p></div>
@@ -7735,16 +7947,35 @@ function createLocalProtectedSnapshot(reason,id){
  }catch(error){return {ok:false,error:error&&error.message?error.message:'تعذر الاتصال بأرشيف الحماية.'};}
 }
 function refreshProtectedBackupSnapshots(){
- const status=$('#protectedBackupStatus'),list=$('#protectedBackupsList');
+ const status=$('#protectedBackupStatus'),list=$('#protectedBackupsList'),latestBox=$('#protectedBackupLatestSummary');
  if(!status||!list)return;
  if(!isAndroidApp||!window.AndroidBridge||typeof AndroidBridge.listProtectedBackupSnapshots!=='function'){
   status.textContent='أرشيف الحماية المشفّر متاح داخل تطبيق Android فقط.';
-  list.innerHTML='<p class="muted">صدّر نسخة خارجية يدوياً للاحتفاظ ببياناتك خارج التطبيق.</p>';return;
+  if(latestBox)latestBox.textContent='تتوفر النسخ المشفّرة داخل تطبيق Android؛ صدّر نسخة خارجية للاحتفاظ بها خارج الهاتف.';
+  list.innerHTML='<p class="muted">صدّر نسخة احتياطية خارجية يدوياً للاحتفاظ ببياناتك خارج التطبيق.</p>';return;
  }
  try{
   const snapshots=JSON.parse(String(AndroidBridge.listProtectedBackupSnapshots()||'[]'));
   if(!Array.isArray(snapshots))throw new Error('صيغة قائمة النسخ غير صالحة.');
+  const latest=snapshots.length?snapshots[0]:null;
   status.textContent='عدد نقاط الحماية المحفوظة: '+snapshots.length+' من 7. '+(snapshots.length?'يمكن معاينة أي نقطة قبل الاستعادة.':'سيُنشئ التطبيق أول نسخة تلقائياً عند وجود بيانات.');
+  if(latestBox){
+   if(!latest)latestBox.innerHTML='<strong>آخر نسخة حماية محلية</strong><p class="muted">لا توجد نسخة مشفّرة محفوظة بعد. أنشئ نقطة حماية الآن.</p>';
+   else{
+    const when=Number(latest.createdAt||0),date=when?new Date(when).toLocaleString('ar-DZ'):'وقت غير محدد';
+    let latestDetail='<p class="muted">تعذر فتح محتوى أحدث نقطة للتحقق من أعدادها. لا تعتمد عليها قبل إعادة الفحص.</p>';
+    try{
+     const raw=AndroidBridge.readProtectedBackupSnapshot(String(latest.id||''));
+     if(!raw)throw new Error('فشل فك تشفير أحدث نقطة أو التحقق من بصمتها.');
+     const archived=JSON.parse(String(raw)),comparison=buildBackupRestoreComparison(archived,db);
+     const currentLess=comparison.losses.filter(row=>row.key!=='auditLog');
+     const countWords=comparison.rows.filter(row=>row.key!=='auditLog').map(row=>'<span><b>'+esc(row.label)+'</b>: '+row.before.toLocaleString('ar-DZ')+' في النسخة · '+row.after.toLocaleString('ar-DZ')+' حالياً</span>').join('');
+     const warning=currentLess.length?'<p class="notice backup-loss-notice">رُصدت أعداد أقل حالياً من أحدث نسخة حماية في: '+currentLess.map(row=>esc(row.label)+' ('+row.before+' ← '+row.after+')').join('، ')+'. قد يكون ذلك بسبب حذف مقصود أو نقص يحتاج فحصاً قبل أي استعادة.</p>':'<p class="backup-count-ok">لم يظهر انخفاض في أعداد التلاميذ أو السجلات الأساسية مقارنة بأحدث نقطة حماية.</p>';
+     latestDetail='<div class="backup-latest-counts">'+countWords+'</div>'+warning;
+    }catch(error){latestDetail='<p class="notice backup-loss-notice">تعذر التحقق من محتوى أحدث نقطة حماية: '+esc(error&&error.message||'خطأ غير معروف')+'. احتفظ بالنسخ الأخرى ولا تحذف التطبيق.</p>';}
+    latestBox.innerHTML='<div class="backup-latest-heading"><div><strong>آخر نسخة حماية محلية مؤكدة</strong><small>'+esc(date)+' · '+esc(latest.reason||'نسخة حماية')+'</small></div><span class="pill">الأحدث</span></div>'+latestDetail;
+   }
+  }
   list.innerHTML=snapshots.length?snapshots.map(item=>{
    const when=Number(item.createdAt||0),date=when?new Date(when).toLocaleString('ar-DZ'):'وقت غير محدد';
    const size=Number(item.payloadBytes||0),sizeLabel=size>=1048576?(size/1048576).toFixed(1)+' ميغابايت':Math.max(1,Math.round(size/1024))+' كيلوبايت';
@@ -7752,6 +7983,7 @@ function refreshProtectedBackupSnapshots(){
   }).join(''):'<p class="muted">لا توجد نقاط حماية محلية حتى الآن.</p>';
  }catch(error){
   status.textContent='تعذر قراءة قائمة نقاط الحماية. لم تُحذف أي نسخة.';
+  if(latestBox)latestBox.textContent='تعذر التحقق من آخر نسخة حماية.';
   list.innerHTML='<p class="muted">أعد المحاولة بعد فحص قاعدة البيانات.</p>';
  }
 }
@@ -8001,10 +8233,15 @@ function showBackupPreview(data,bytes){
  const late=attendance.filter(x=>String(x.type||'').replace(/\\s/g,'')==='تأخر').length;
  const summons=documents.filter(x=>String(x.type||'').includes('استدعاء')).length;
  const currentCounts={students:db.students.length,attendance:db.attendance.length,documents:db.documents.length,violations:db.violations.length,agenda:Array.isArray(db.agenda)?db.agenda.length:0,followups:Array.isArray(db.followups)?db.followups.length:0,guardianReceptions:Array.isArray(db.guardianReceptions)?db.guardianReceptions.length:0,absenceReviews:Array.isArray(db.absenceReviews)?db.absenceReviews.length:0};
- const incomingCounts={students:students.length,attendance:attendance.length,documents:documents.length,violations:violations.length,agenda:Array.isArray(data.agenda)?data.agenda.length:(Array.isArray(db.agenda)?db.agenda.length:0),followups:Array.isArray(data.followups)?data.followups.length:(Array.isArray(db.followups)?db.followups.length:0),guardianReceptions:Array.isArray(data.guardianReceptions)?data.guardianReceptions.length:(Array.isArray(db.guardianReceptions)?db.guardianReceptions.length:0),absenceReviews:Array.isArray(data.absenceReviews)?absenceReviews.length:(Array.isArray(db.absenceReviews)?db.absenceReviews.length:0)};
- const reducedKeys=Object.keys(currentCounts).filter(k=>incomingCounts[k]<currentCounts[k]);
- const currentSummary=`التلاميذ: ${currentCounts.students} · الغياب والتأخر: ${currentCounts.attendance} · الوثائق: ${currentCounts.documents} · المخالفات: ${currentCounts.violations} · الأجندة: ${currentCounts.agenda} · المتابعات التربوية: ${currentCounts.followups} · استقبال الأولياء: ${currentCounts.guardianReceptions} · معالجة الغيابات: ${currentCounts.absenceReviews}`;
- const reducedWarning=reducedKeys.length?'<p class="notice"><b>تنبيه مهم:</b> تحتوي النسخة المختارة على سجلات أقل من الموجودة حالياً في الهاتف في بعض الأقسام. راجع الأعداد أدناه وتأكد من أنك اخترت النسخة الصحيحة قبل الاستعادة.</p>':'';
+ const incomingCounts={students:students.length,attendance:attendance.length,documents:documents.length,violations:violations.length,agenda:Array.isArray(data.agenda)?data.agenda.length:(Array.isArray(db.agenda)?db.agenda.length:0),followups:Array.isArray(data.followups)?data.followups.length:(Array.isArray(db.followups)?db.followups.length:0),guardianReceptions:Array.isArray(data.guardianReceptions)?data.guardianReceptions.length:(Array.isArray(db.guardianReceptions)?db.guardianReceptions.length:0),absenceReviews:Array.isArray(data.absenceReviews)?data.absenceReviews.length:(Array.isArray(db.absenceReviews)?db.absenceReviews.length:0)};
+ const comparison=buildBackupRestoreComparison(db,data);
+ const reducedKeys=comparison.losses.filter(row=>row.key!=='auditLog').map(row=>row.key);
+ const countRows=comparison.rows.filter(row=>row.key!=='auditLog').map(row=>{
+  const deltaLabel=row.delta===0?'دون تغيير':(row.delta>0?'زيادة +':'نقص ')+Math.abs(row.delta).toLocaleString('ar-DZ');
+  return '<div class="backup-count-row" data-count-change="'+(row.delta<0?'loss':row.delta>0?'gain':'same')+'"><strong>'+esc(row.label)+'</strong><span>'+row.before.toLocaleString('ar-DZ')+'</span><span>'+row.after.toLocaleString('ar-DZ')+'</span><b>'+esc(deltaLabel)+'</b></div>';
+ }).join('');
+ const currentSummary='<div class="backup-count-table" role="table" aria-label="مقارنة أعداد البيانات قبل وبعد الاستعادة"><div class="backup-count-row backup-count-head" role="row"><strong>القسم</strong><span>قبل</span><span>بعد</span><b>الفارق</b></div>'+countRows+'</div><p class="backup-count-total">مجموع السجلات التشغيلية: '+comparison.recordsBefore.toLocaleString('ar-DZ')+' قبل الاستعادة · '+comparison.recordsAfter.toLocaleString('ar-DZ')+' بعدها. عدد ملفات التلاميذ: '+comparison.studentsBefore+' ← '+comparison.studentsAfter+'.</p>';
+ const reducedWarning=reducedKeys.length?'<p class="notice backup-loss-notice"><b>تنبيه حماية:</b> النسخة المختارة تحتوي على أعداد أقل من الهاتف في: '+comparison.losses.filter(row=>row.key!=='auditLog').map(row=>esc(row.label)+' ('+row.before+' ← '+row.after+')').join('، ')+'. لن يُسمح بالاستعادة قبل تأكيد كتابي صريح.</p>':'<p class="backup-count-ok">لم يظهر انخفاض في أعداد القوائم مقارنة بالبيانات الحالية.</p>';
  const agendaRecoveryNote=pendingBackupInfo&&pendingBackupInfo.agendaMissingInBackup?'<p class="notice"><b>الأجندة:</b> النسخة المختارة قديمة ولا تحتوي على قسم الأجندة؛ احتفظ التطبيق بمواعيد الأجندة الموجودة حالياً على هذا الهاتف بدلاً من حذفها.</p>':'';
  const followupRecoveryNote=pendingBackupInfo&&pendingBackupInfo.followupsMissingInBackup?'<p class="notice"><b>سجل المتابعة التربوية:</b> النسخة المختارة لا تحتوي على هذا السجل؛ سيحتفظ التطبيق بالمتابعات الموجودة حالياً على الهاتف بدلاً من حذفها.</p>':'';
  const guardianReceptionRecoveryNote=pendingBackupInfo&&pendingBackupInfo.guardianReceptionsMissingInBackup?'<p class="notice"><b>دفتر استقبال الأولياء:</b> النسخة المختارة أقدم ولا تحتوي على هذا الدفتر؛ سيحتفظ التطبيق بسجلات الاستقبال الموجودة حالياً على الهاتف بدلاً من حذفها.</p>':'';
@@ -8035,11 +8272,11 @@ function showBackupPreview(data,bytes){
  '<div class="stat"><small>المخالفات</small><strong>'+violations.length+'</strong></div>'+
  '<div class="stat"><small>مواعيد الأجندة</small><strong>'+agenda.length+'</strong></div>'+
  '<div class="stat"><small>المتابعات التربوية</small><strong>'+followups.length+'</strong></div><div class="stat"><small>استقبالات الأولياء</small><strong>'+guardianReceptions.length+'</strong></div><div class="stat"><small>معالجة الغيابات</small><strong>'+absenceReviews.length+'</strong></div></div>'+
- '<h4>مقارنة مع بيانات الهاتف الحالية</h4><p>'+currentSummary+'</p>'+reducedWarning+manifestNote+agendaRecoveryNote+followupRecoveryNote+guardianReceptionRecoveryNote+absenceReviewRecoveryNote+recoveryNote+integrityNote+
+ '<h4>مقارنة أعداد البيانات قبل وبعد الاستعادة</h4>'+currentSummary+reducedWarning+manifestNote+agendaRecoveryNote+followupRecoveryNote+guardianReceptionRecoveryNote+absenceReviewRecoveryNote+recoveryNote+integrityNote+
  '<p><b>تفصيل الغياب:</b> '+abs+' غياب، '+late+' تأخر.</p><p><b>الاستدعاءات:</b> '+summons+'</p>'+
  '<p><b>الأقسام:</b> '+(classText||'لا توجد بيانات أقسام')+'</p><p><b>الصفات:</b> '+(attrText||'لا توجد بيانات صفات')+'</p>'+
  '<h4>عينة من أسماء التلاميذ</h4><ul>'+(sample||'<li>لا توجد أسماء في النسخة</li>')+'</ul>'+
- '<p class="notice">استعادة هذه النسخة ستستبدل البيانات الحالية على الهاتف ببيانات الملف. احتفظ بنسخة من بيانات الهاتف الحالية قبل المتابعة.</p>'+
+ '<p class="notice">قبل الاستعادة سينشئ مُشرِفي نقطة حماية مشفّرة من البيانات الحالية داخل أرشيف مستقل، ويحفظ نقطة تراجع. إذا فشل إنشاء نقطة الحماية ستُلغى العملية دون استبدال البيانات.</p>'+
  '<div class="actions"><button class="btn primary" id="restoreBackupNow" type="button">استعادة هذه النسخة</button><button class="btn" id="cancelBackupPreview" type="button">إلغاء</button></div>';
  box.classList.remove('hidden');
  $('#restoreBackupNow').onclick=restorePendingBackup;
@@ -8144,6 +8381,26 @@ function backupPayloadCounts(data){
  for(const key of keys)counts[key]=Array.isArray(data&&data[key])?data[key].length:null;
  return counts;
 }
+const BACKUP_RESTORE_COUNT_FIELDS=[
+ ['students','ملفات التلاميذ'],['attendance','سجلات الغياب والتأخر'],['documents','الوثائق والاستدعاءات'],['violations','المخالفات'],['agenda','مواعيد الأجندة'],['followups','المتابعات التربوية'],['supervisionLogs','مهام الإشراف'],['guardianReceptions','استقبال الأولياء'],['absenceReviews','معالجة الغيابات'],['auditLog','سجل العمليات']
+];
+function buildBackupRestoreComparison(currentData,incomingData){
+ const before=backupPayloadCounts(currentData||{}),after=backupPayloadCounts(incomingData||{});
+ const rows=BACKUP_RESTORE_COUNT_FIELDS.map(([key,label])=>{
+  const beforeCount=Number.isFinite(Number(before[key]))?Number(before[key]):0;
+  const afterCount=Number.isFinite(Number(after[key]))?Number(after[key]):0;
+  return {key,label,before:beforeCount,after:afterCount,delta:afterCount-beforeCount};
+ });
+ const operational=rows.filter(row=>row.key!=='students'&&row.key!=='auditLog'),sum=(items,field)=>items.reduce((total,row)=>total+row[field],0);
+ return {rows,losses:rows.filter(row=>row.delta<0),gains:rows.filter(row=>row.delta>0),studentsBefore:before.students||0,studentsAfter:after.students||0,recordsBefore:sum(operational,'before'),recordsAfter:sum(operational,'after'),recordDelta:sum(operational,'after')-sum(operational,'before')};
+}
+function verifyPersistedBackupCounts(expectedData,persistedData){
+ if(!expectedData||!persistedData)return {ok:false,mismatches:[{key:'database',label:'قاعدة البيانات',expected:0,actual:0}]};
+ const expected=backupPayloadCounts(expectedData),actual=backupPayloadCounts(persistedData),keys=BACKUP_RESTORE_COUNT_FIELDS.map(row=>row[0]).filter(key=>key!=='auditLog');
+ const mismatches=keys.filter(key=>(Number(expected[key])||0)!==(Number(actual[key])||0)).map(key=>({key,label:(BACKUP_RESTORE_COUNT_FIELDS.find(row=>row[0]===key)||[key,key])[1],expected:Number(expected[key]||0),actual:Number(actual[key]||0)}));
+ return {ok:mismatches.length===0,mismatches};
+}
+
 function backupUtf8ByteLength(value){
  return unescape(encodeURIComponent(String(value??''))).length;
 }
@@ -8285,9 +8542,16 @@ async function importBackupText(raw,bytes){
 let restoreInProgress=false;
 function restorePendingBackup(){
  if(!pendingBackupData||restoreInProgress)return;
- if(!confirm('هل تريد استعادة النسخة التي تمت معاينتها؟ سيتم استبدال البيانات الحالية على هذا الهاتف. ننصح بتصدير نسخة حالية أولاً.'))return;
+ const comparison=buildBackupRestoreComparison(db,pendingBackupData);
+ const losses=comparison.losses.filter(row=>row.key!=='auditLog');
+ if(losses.length){
+  const lossSummary=losses.map(row=>row.label+': '+row.before+' ← '+row.after).join('، ');
+  const accepted=prompt('اكتشف مُشرِفي انخفاضاً في أعداد بعض البيانات:\\n'+lossSummary+'\\n\\nلن تتم الاستعادة إلا بعد كتابة العبارة التالية كما هي:\\nأوافق على الاستعادة مع انخفاض السجلات');
+  if(accepted!=='أوافق على الاستعادة مع انخفاض السجلات'){alert('أُلغيت الاستعادة لأن تأكيد انخفاض السجلات لم يكتمل. بقيت البيانات الحالية دون تغيير.');return;}
+ }
+ if(!confirm('هل تريد استعادة النسخة التي تمت معاينتها؟ سيحفظ مُشرِفي نقطة حماية مشفّرة للبيانات الحالية أولاً، ثم يتحقق من أعداد البيانات بعد الحفظ.'))return;
  if(!confirm('تأكيد أخير: هل توافق على استبدال بيانات الهاتف بالنسخة التي تمت معاينتها؟'))return;
- if(!saveUndoSnapshot('استبدال البيانات عند استعادة نسخة احتياطية'))return;
+ if(!saveUndoSnapshot('قبل الاستعادة · '+db.students.length+' تلميذ · '+(db.attendance.length+db.documents.length+db.violations.length+(db.agenda?.length||0)+(db.followups?.length||0))+' سجل'))return;
  restoreInProgress=true;
  const restoreButton=$('#restoreBackupNow');
  if(restoreButton){restoreButton.disabled=true;restoreButton.textContent='جارٍ حفظ النسخة واستبدال البيانات...';}
@@ -8304,6 +8568,32 @@ function restorePendingBackup(){
    db=oldDb;resetRestoreState();refreshUndoPanel();render();
    alert('تعذر حفظ النسخة المستوردة؛ بقيت البيانات السابقة كما هي، وتم الإبقاء على نقطة الاسترجاع المشفّرة تحسباً لأي تعثر في التخزين. لا تحذف التطبيق.');return;
   }
+  let persistedDatabase=null,verification={ok:false,mismatches:[{label:'قاعدة البيانات',expected:0,actual:0}]};
+  try{
+   const persistedRaw=isAndroidApp?String(AndroidBridge.loadDatabase()||''):String(localStorage.getItem(DBKEY)||'');
+   if(!persistedRaw||persistedRaw==='!MUSHRIFI_DB_ERROR!')throw new Error('تعذرت إعادة قراءة قاعدة البيانات المحفوظة.');
+   persistedDatabase=parseMushrifiDatabase(persistedRaw);
+   verification=verifyPersistedBackupCounts(db,persistedDatabase);
+  }catch(verifyError){
+   verification={ok:false,mismatches:[{label:'إعادة القراءة بعد الحفظ',expected:1,actual:0,error:String(verifyError&&verifyError.message||'تعذر التحقق')}]};
+  }
+  if(!verification.ok){
+   db=oldDb;
+   preserveUndoOnNextSave=true;
+   const rollbackSaved=save({restore:true});
+   let rollbackVerified=false;
+   if(rollbackSaved){
+    try{
+     const rollbackRaw=isAndroidApp?String(AndroidBridge.loadDatabase()||''):String(localStorage.getItem(DBKEY)||'');
+     if(rollbackRaw&&rollbackRaw!=='!MUSHRIFI_DB_ERROR!')rollbackVerified=verifyPersistedBackupCounts(oldDb,parseMushrifiDatabase(rollbackRaw)).ok;
+    }catch(_){}
+   }
+   resetRestoreState();refreshUndoPanel();render();
+   pendingBackupData=null;pendingBackupInfo=null;$('#backupPreview').classList.add('hidden');$('#backupPreview').innerHTML='';
+   const detail=verification.mismatches.map(item=>item.label+': المتوقع '+item.expected+'، المحفوظ '+item.actual).join(' · ');
+   alert((rollbackVerified?'اكتشف مُشرِفي اختلافاً بعد الاستعادة، فأوقف العملية وأعاد البيانات السابقة بنجاح. ':'اكتشف مُشرِفي اختلافاً بعد الاستعادة. ')+detail+'. '+(rollbackVerified?'نقطة الحماية المشفّرة محفوظة أيضاً.':'تعذر تأكيد الرجوع التلقائي؛ لا تغلق التطبيق ولا تحذف بياناته. استخدم نقطة التراجع المشفّرة بعد الفحص.'));
+   return;
+  }
  }catch(err){
   db=oldDb;resetRestoreState();refreshUndoPanel();render();
   alert('تعذرت عملية الاستعادة قبل اكتمال الحفظ؛ بقيت البيانات السابقة كما هي ونقطة الاسترجاع المشفّرة محفوظة. '+(err&&err.message?err.message:''));return;
@@ -8312,7 +8602,8 @@ function restorePendingBackup(){
  resetRestoreState();
  if(window.AndroidBridge&&typeof AndroidBridge.clearSummonsReminders==='function')AndroidBridge.clearSummonsReminders();
  if(window.AndroidBridge&&typeof AndroidBridge.scheduleSummonsReminder==='function')db.documents.filter(d=>d.type==='استدعاء ولي'&&d.appointment).forEach(scheduleSummonsReminder);
- alert('تمت استعادة النسخة الاحتياطية بنجاح. عدد التلاميذ: '+db.students.length+'، وسجلات المتابعة: '+(db.attendance.length+db.documents.length+db.violations.length+(db.followups?.length||0))+'.');
+ const completedComparison=buildBackupRestoreComparison(oldDb,db);
+ alert('تمت استعادة النسخة الاحتياطية والتحقق من القراءة بعد الحفظ بنجاح.\\nالتلاميذ: '+completedComparison.studentsBefore+' ← '+completedComparison.studentsAfter+'\\nالسجلات التشغيلية: '+completedComparison.recordsBefore+' ← '+completedComparison.recordsAfter+'\\nتم الاحتفاظ بنقطة الحماية السابقة داخل أرشيف الهاتف.');
 }
 window.onNativeBackupLoaded=importBackupText;
 $('#importBackupNative').onclick=()=>{if(window.AndroidBridge&&typeof AndroidBridge.pickBackupFile==='function')AndroidBridge.pickBackupFile();else $('#importData').click();};

@@ -38,6 +38,6 @@ assert.ok(html.includes('id="protectedBackupsList"'));
 assert.ok(html.includes('id="createProtectedBackupNow"'));
 assert.ok(html.includes('id="refreshProtectedBackups"'));
 assert.ok(html.includes('data-protected-backup-preview'));
-assert.match(gradle,/versionCode\s+78/);
+assert.match(gradle,/versionCode\s+79/);
 assert.ok(gradle.includes("versionName '2.6'"));
 console.log('PASS: Stage 39 daily deduplicated snapshots, pre-operation safety gates, separate encrypted seven-copy archive, verified reads and preview-only restore workflow.');
