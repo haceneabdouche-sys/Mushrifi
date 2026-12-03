@@ -584,6 +584,10 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 #voiceAssistant.voice-launch{display:flex;flex:0 0 auto;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;width:auto;max-width:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 #voiceAssistant .voice-mic-button{display:grid;place-items:center;width:48px;height:48px;min-height:48px;padding:0;border:2px solid rgba(214,180,107,.75);border-radius:50%;font-size:25px;line-height:1;background:linear-gradient(135deg,#173b58,#286b91);box-shadow:0 4px 12px rgba(23,59,88,.19)}
 #voiceAssistant .voice-mic-button:disabled{opacity:.62;cursor:wait;transform:none}
+#voiceAssistant .voice-hint{flex:1 0 100%;max-width:430px;margin:0;text-align:center;color:var(--muted);font-size:10px;line-height:1.5}
+.voice-query-item{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0;padding:10px;border:1px solid var(--line);border-radius:11px;background:#f8fafb}
+.voice-query-item>div{min-width:0;flex:1}.voice-query-item strong,.voice-query-item small{display:block;line-height:1.6}.voice-query-item small{color:var(--muted);font-size:10px}.voice-query-item p{margin:4px 0;font-size:12px}.voice-query-item .btn{flex:0 0 auto}
+.voice-query-summary{display:flex;align-items:center;gap:12px;margin:8px 0;padding:10px;border-radius:11px;background:#eef4f7}.voice-query-summary b{font-size:25px;color:var(--navy)}.voice-query-summary span{font-size:11px;line-height:1.6}
 #voiceAssistant .voice-status{flex:1 0 100%;margin:3px 0 0;text-align:center;font-size:11px;line-height:1.55}
 #voiceAssistant .voice-transcript,#voiceAssistant .voice-confirm{flex:1 0 100%;width:100%;min-width:0;margin:4px 0 0;padding:10px;border-radius:11px;box-shadow:none}
 #voiceAssistant .voice-confirm h3{font-size:15px;margin:0 0 8px}#voiceAssistant .voice-confirm .actions{gap:6px}#voiceAssistant .voice-confirm .btn{font-size:12px}
@@ -2807,6 +2811,7 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
   </div>
   <section id="voiceAssistant" class="voice-launch no-print" aria-label="التحدث إلى مُشرِفي">
     <button type="button" class="btn primary voice-mic-button" id="startVoiceBtn" aria-label="التحدث إلى مُشرِفي" title="التحدث إلى مُشرِفي">🎙️</button>
+    <span class="voice-hint">قل: «اعرض كثيري الغياب هذا الشهر» أو «ما الحالات التي تنتظر المعالجة؟»</span>
     <p id="voiceStatus" class="muted voice-status hidden" aria-live="polite">اضغط على رمز الميكروفون ثم تحدث بالعربية.</p>
     <div id="voiceTranscript" class="voice-transcript panel hidden" aria-live="polite"></div>
     <div id="voiceConfirm" class="voice-confirm panel hidden"></div>
@@ -5610,6 +5615,48 @@ function showVoiceStudentChoices(matches,title,choose){
  $('#voiceConfirm').innerHTML='<h3>اختر التلميذ الصحيح</h3>'+matches.map(x=>{const st=x.student||x;return '<button type="button" class="btn small voiceStudentChoice" data-student-id="'+esc(st.id)+'">'+esc((st.last+' '+st.first).trim()+' – '+st.class)+'</button>';}).join(' ');
  $$('.voiceStudentChoice').forEach(btn=>btn.onclick=()=>{const st=db.students.find(x=>String(x.id)===btn.dataset.studentId);if(st)choose(st);});
 }
+function buildVoiceFrequentAbsenceSummary(records,resolveStudent,month,today,hoursResolver){
+ const targetMonth=String(month||''),currentDate=String(today||'');
+ if(!/^\d{4}-\d{2}$/.test(targetMonth)||!smartDashboardValidDate(currentDate))return [];
+ const grouped=new Map();
+ (Array.isArray(records)?records:[]).forEach(record=>{
+  if(!record||String(record.type||'').trim().replace(/\s+/g,'')!=='غياب')return;
+  const date=String(record.date||'');
+  if(!smartDashboardValidDate(date)||date.slice(0,7)!==targetMonth||date>currentDate)return;
+  let st=null;try{st=typeof resolveStudent==='function'?resolveStudent(record.student,record):null;}catch(_){st=null;}
+  if(!st||st.id===undefined||st.id===null||String(st.id).trim()==='')return;
+  const key=String(st.id);
+  if(!grouped.has(key))grouped.set(key,{student:st,dates:new Set(),records:0,hours:0,justified:0,unjustified:0,pending:0});
+  const item=grouped.get(key);item.dates.add(date);item.records++;
+  let hours=null;try{hours=typeof hoursResolver==='function'?hoursResolver(record):Number(record.hours);}catch(_){hours=null;}
+  if(typeof hours==='number'&&Number.isFinite(hours)&&hours>=0)item.hours+=hours;
+  const reason=String(record.justified||'غير مبرر').trim();
+  if(reason==='مبرر')item.justified++;else if(reason==='قيد التبرير')item.pending++;else item.unjustified++;
+ });
+ return [...grouped.values()].map(item=>({student:item.student,days:item.dates.size,dates:[...item.dates].sort(),records:item.records,hours:item.hours,justified:item.justified,unjustified:item.unjustified,pending:item.pending}))
+  .filter(item=>item.days>=2)
+  .sort((a,b)=>b.days-a.days||b.hours-a.hours||b.records-a.records||String(a.student.last||'').localeCompare(String(b.student.last||''),'ar'));
+}
+function buildVoicePendingAbsenceSummary(records,reviews,resolveStudent){
+ const grouped=new Map(),all=Array.isArray(records)?records:[],reviewList=Array.isArray(reviews)?reviews:[];
+ all.forEach(record=>{
+  if(!record||String(record.type||'').trim().replace(/\s+/g,'')!=='غياب')return;
+  const review=absenceReviewForAttendance(reviewList,record.id),state=absenceReviewState(review);
+  if(state==='تمت المعالجة')return;
+  let st=null;try{st=typeof resolveStudent==='function'?resolveStudent(record.student,record):null;}catch(_){st=null;}
+  const sid=st&&st.id!==undefined&&st.id!==null?String(st.id):'';
+  const key=sid?'student:'+sid:'unlinked:'+(String(record.id||'')||String(record.date||'')+'|'+String(record.studentName||''));
+  if(!grouped.has(key))grouped.set(key,{student:st,studentName:st?((String(st.last||'')+' '+String(st.first||'')).trim()||st.name||st.fullName||'تلميذ'):String(record.studentName||'سجل غير مرتبط بملف مؤكد'),className:st?(st.class||'قسم غير محدد'):String(record.class||record.studentClass||record.sectionLabel||'قسم غير محدد'),records:0,oldestDate:String(record.date||''),latestDate:String(record.date||''),justified:0,unjustified:0,pendingReason:0,notified:0,recordIds:[]});
+  const item=grouped.get(key);item.records++;item.recordIds.push(String(record.id||''));
+  const date=String(record.date||'');if(date&&(!item.oldestDate||date<item.oldestDate))item.oldestDate=date;if(date&&date>item.latestDate)item.latestDate=date;
+  const reason=String(record.justified||'غير مبرر').trim();
+  if(reason==='مبرر')item.justified++;else if(reason==='قيد التبرير')item.pendingReason++;else item.unjustified++;
+  if(state==='تم إشعار الولي')item.notified++;
+ });
+ const items=[...grouped.values()].sort((a,b)=>b.records-a.records||String(a.oldestDate||'').localeCompare(String(b.oldestDate||''),'ar'));
+ return {pendingRecords:items.reduce((sum,item)=>sum+item.records,0),studentCount:items.length,items};
+}
+
 function showVoiceSuggestedActions(st){
  const fullName=(st.last+' '+st.first).trim()||st.name||st.fullName||'التلميذ';
  $('#voiceStatus').textContent='تم التعرف على '+fullName+' – '+(st.class||'القسم غير محدد')+'. اختر الإجراء المناسب:';
@@ -5629,25 +5676,82 @@ function showVoiceSuggestedActions(st){
  }));
 }
 function handleVoiceOpenStudent(raw){
- let requested=normalizeArabic(raw);
+ const normalized=normalizeArabic(raw);let requested=normalized;
  if(!requested)return false;
+ const directProfile=/^(?:افتح|اعرض|ارني|وريني)\s+(?:لي\s+)?(?:ملف|بطاقة)(?:\s|$)/.test(normalized);
  requested=requested
   .replace(/^(?:من فضلك |لو سمحت )?/,'')
   .replace(/^(?:افتح|اعرض|ارني|وريني|اذهب الى|انتقل الى|هات|جيب لي)\s+/,'')
-  .replace(/^(?:(?:صفحة|ملف|سجل)\s+)?(?:(?:التلميذ|التلميذة|الطالب|الطالبة)\s+)?/,'')
+  .replace(/^(?:لي\s+)?(?:(?:صفحة|ملف|بطاقة|سجل)\s+)?(?:(?:التلميذ|التلميذة|الطالب|الطالبة)\s+)?/,'')
   .replace(/\s+(?:مباشرة|الان|من فضلك|لو سمحت)$/,'')
   .trim();
  if(!requested)return false;
  const ranked=voiceStudentRanked(requested),matches=ranked.map(x=>x.student);
- if(ranked.length===1&&ranked[0].score>=0.94){showVoiceSuggestedActions(matches[0]);return true;}
- if(matches.length){showVoiceStudentChoices(ranked,'الاسم قريب من أكثر من احتمال. اختر التلميذ لعرض الإجراءات المقترحة:',st=>showVoiceSuggestedActions(st));return true;}
+ const open=st=>{
+  if(directProfile){window.studentHistory(st.id);$('#voiceConfirm').classList.add('hidden');$('#voiceStatus').textContent='تم فتح الملف الفردي لـ '+(st.last||'')+' '+(st.first||'')+'.';}
+  else showVoiceSuggestedActions(st);
+ };
+ if(ranked.length===1&&ranked[0].score>=0.94){open(matches[0]);return true;}
+ if(matches.length){showVoiceStudentChoices(ranked,directProfile?'الاسم قريب من أكثر من احتمال. اختر التلميذ لفتح ملفه الفردي:':'الاسم قريب من أكثر من احتمال. اختر التلميذ لعرض الإجراءات المقترحة:',open);return true;}
  $('#voiceStatus').textContent='لم أجد التلميذ "'+requested+'" في القائمة. تأكد من أن الاسم مسجل، أو أعد نطقه بوضوح.';
  return true;
 }
+function openVoicePendingReviewCenter(){
+ absenceReviewFilters={query:'',state:'بانتظار المعالجة',justification:'all',from:'',to:''};
+ absenceReviewPage=0;go('attendance');setFollowupView('attendance');
+ const search=$('#absenceReviewSearch'),state=$('#absenceReviewStateFilter'),justification=$('#absenceReviewJustificationFilter'),from=$('#absenceReviewFrom'),to=$('#absenceReviewTo');
+ if(search)search.value='';if(state)state.value='بانتظار المعالجة';if(justification)justification.value='all';if(from)from.value='';if(to)to.value='';
+ renderAbsenceReviewCenter();
+ requestAnimationFrame(()=>$('#absenceReviewCenter')?.scrollIntoView({behavior:'smooth',block:'start'}));
+ return true;
+}
+window.openVoicePendingReviewCenter=openVoicePendingReviewCenter;
+function handleVoiceSupervisorQuery(raw){
+ const t=normalizeArabic(raw);if(!t)return false;
+ if(/كثيري الغياب|كثير الغياب|الاكثر غيابا|اكثر.*غياب|غياب.*اكثر/.test(t)){
+  const month=dateISO().slice(0,7),items=buildVoiceFrequentAbsenceSummary(db.attendance,id=>student(id),month,dateISO(),profileKnownAbsenceHours);
+  $('#voiceConfirm').classList.remove('hidden');
+  $('#voiceConfirm').innerHTML='<h3>التلاميذ الأكثر غياباً هذا الشهر</h3><p class="muted">الفترة: '+esc(month)+' · قراءة من سجلات الغياب المحفوظة، دون تعديلها.</p>'+
+   (items.length?items.slice(0,8).map((item,index)=>'<article class="voice-query-item"><div><strong>'+Number(index+1).toLocaleString('ar-DZ')+'. '+esc((item.student.last||'')+' '+(item.student.first||''))+'</strong><small>'+esc(attendanceGroupLabel(item.student))+'</small><p>'+item.days.toLocaleString('ar-DZ')+' أيام غياب مختلفة · '+item.records.toLocaleString('ar-DZ')+' سجلات · '+item.hours.toLocaleString('ar-DZ')+' ساعة</p><small>مبرر: '+item.justified+' · غير مبرر: '+item.unjustified+' · قيد التبرير: '+item.pending+'</small></div><button type="button" class="btn small primary" data-voice-student-id="'+esc(item.student.id)+'">فتح الملف</button></article>').join(''):'<p class="empty">لا توجد حالات غياب متكرر مسجلة لهذا الشهر ضمن الملفات المرتبطة بتلاميذ معروفين.</p>')+
+   '<p class="muted">تم ترتيب النتائج حسب أيام الغياب المختلفة، لا حسب عدد السجلات المكررة في اليوم نفسه.</p>';
+  $('#voiceConfirm [data-voice-student-id]').forEach(button=>button.addEventListener('click',()=>window.studentHistory(button.dataset.voiceStudentId)));
+  $('#voiceStatus').textContent='تم إعداد تقرير موجز لأكثر التلاميذ غياباً. لم تتغير أي بيانات.';return true;
+ }
+ if(/تنتظر/.test(t)&&/معالج/.test(t)&&/(الحالات|الغياب|غيابات|السجلات|التلاميذ)/.test(t)){
+  const summary=buildVoicePendingAbsenceSummary(db.attendance,db.absenceReviews,id=>student(id));
+  $('#voiceConfirm').classList.remove('hidden');
+  $('#voiceConfirm').innerHTML='<h3>الحالات التي تنتظر المعالجة</h3><p class="muted">سجلات الغياب التي لم تُغلق متابعتها بعد، بما فيها الحالات التي تم إشعار الولي فيها ولم تُعتمد معالجتها نهائياً.</p>'+
+   '<div class="voice-query-summary"><b>'+summary.pendingRecords.toLocaleString('ar-DZ')+'</b><span>سجل غياب ينتظر الإغلاق · '+summary.studentCount.toLocaleString('ar-DZ')+' ملفات أو سجلات تحتاج متابعة</span></div>'+
+   (summary.items.length?summary.items.slice(0,10).map(item=>'<article class="voice-query-item"><div><strong>'+esc(item.studentName)+'</strong><small>'+esc(item.className)+'</small><p>'+item.records.toLocaleString('ar-DZ')+' حالات · أقدم تاريخ: '+esc(item.oldestDate||'—')+'</p><small>مبرر: '+item.justified+' · غير مبرر: '+item.unjustified+' · قيد التبرير: '+item.pendingReason+' · تم إشعار الولي: '+item.notified+'</small></div>'+(item.student?'<button type="button" class="btn small" data-voice-student-id="'+esc(item.student.id)+'">فتح الملف</button>':'<span class="pill">تحقق من الهوية</span>')+'</article>').join(''):'<p class="empty">لا توجد سجلات غياب مفتوحة حالياً.</p>')+
+   '<button type="button" class="btn primary" id="voiceOpenPendingCenter">فتح مركز معالجة الغيابات</button>';
+  $('#voiceConfirm [data-voice-student-id]').forEach(button=>button.addEventListener('click',()=>window.studentHistory(button.dataset.voiceStudentId)));
+  $('#voiceOpenPendingCenter').onclick=openVoicePendingReviewCenter;
+  $('#voiceStatus').textContent='هذه قائمة قراءة فقط؛ اعتماد التبرير أو إشعار الولي يتم من مركز المعالجة بعد مراجعة السجل.';return true;
+ }
+ if(/غيابات الامس|قائمة الغيابات للامس|الغيابات المسجلة امس/.test(t)){
+  const result=getYesterdayAbsenceRecords(db.attendance,dateISO());
+  $('#voiceConfirm').classList.remove('hidden');
+  $('#voiceConfirm').innerHTML='<h3>غيابات الأمس — للمراجعة اليوم</h3><p class="muted">التاريخ الأصلي: '+esc(result.date||'—')+' · '+result.items.length.toLocaleString('ar-DZ')+' سجل. لا يتغير تاريخ أي سجل عند فتحه.</p>'+
+   (result.items.length?result.items.slice(0,10).map(record=>{
+    const st=student(record.student),studentName=st?((st.last||'')+' '+(st.first||'')).trim():String(record.studentName||'تلميذ غير مرتبط بملف مؤكد');
+    const group=st?attendanceGroupLabel(st):String(record.class||record.studentClass||record.sectionLabel||'قسم غير محدد');
+    return '<article class="voice-query-item"><div><strong>'+esc(studentName)+'</strong><small>'+esc(group)+'</small><p>'+esc(record.period||'الفترة غير محددة')+' · '+esc(record.hours!==undefined&&record.hours!==null&&record.hours!==''?record.hours+' ساعة':'المدة غير مسجلة')+'</p><small>التبرير: '+esc(record.justified||'غير مبرر')+'</small></div><button type="button" class="btn small primary" data-voice-yesterday-id="'+esc(record.id)+'">معالجة</button></article>';
+   }).join(''):'<p class="empty">لا توجد غيابات مسجلة بالأمس.</p>'));
+  $('#voiceConfirm [data-voice-yesterday-id]').forEach(button=>button.addEventListener('click',()=>{if(typeof window.openYesterdayAbsenceForProcessing==='function')window.openYesterdayAbsenceForProcessing(button.dataset.voiceYesterdayId);}));
+  $('#voiceStatus').textContent='عُرضت سجلات الأمس من دون تغيير تاريخها أو تفاصيلها.';return true;
+ }
+ return false;
+}
+
 function onArabicSpeechResult(raw){
  if(Array.isArray(raw)){
   const alternatives=raw.map(v=>String(v||'').trim()).filter(Boolean);
-  const scored=alternatives.map(text=>{const abs=text.match(/(?:غياب|غيابا)\s+(.+?)\s+(?:ليوم|يوم)\b/i);let q=abs?abs[1]:normalizeArabic(text).replace(/^(?:من فضلك |لو سمحت )?/,'').replace(/^(?:افتح|اعرض|ارني|وريني|اذهب الى|انتقل الى|هات|جيب لي)\s+/,'').replace(/^(?:(?:صفحة|ملف|سجل)\s+)?(?:(?:التلميذ|التلميذة|الطالب|الطالبة)\s+)?/,'');const best=voiceStudentRanked(q)[0];return {text,score:best?best.score:0};}).sort((x,y)=>y.score-x.score);
+  const scored=alternatives.map(text=>{
+   const normalized=normalizeArabic(text),abs=text.match(/(?:غياب|غيابا)\s+(.+?)\s+(?:ليوم|يوم)\b/i);
+   let q=abs?abs[1]:normalized.replace(/^(?:من فضلك |لو سمحت )?/,'').replace(/^(?:افتح|اعرض|ارني|وريني|اذهب الى|انتقل الى|هات|جيب لي)\s+/,'').replace(/^(?:(?:صفحة|ملف|بطاقة|سجل)\s+)?(?:(?:التلميذ|التلميذة|الطالب|الطالبة)\s+)?/,'');
+   const best=voiceStudentRanked(q)[0],isSupervisorQuery=/(كثيري الغياب|كثير الغياب|الاكثر غيابا|اكثر.*غياب|غياب.*اكثر)/.test(normalized)||(/تنتظر/.test(normalized)&&/معالج/.test(normalized))||/غيابات الامس|قائمة الغيابات للامس|الغيابات المسجلة امس/.test(normalized);
+   return {text,score:isSupervisorQuery?2:(best?best.score:0)};
+  }).sort((x,y)=>y.score-x.score);
   raw=(scored[0]&&scored[0].score>0?scored[0].text:alternatives[0])||'';
  }
  $('#startVoiceBtn').disabled=false;
@@ -5656,6 +5760,7 @@ function onArabicSpeechResult(raw){
  $('#voiceStatus').textContent='تم التعرف على الكلام. جارٍ تحليل الأمر...';
  $('#voiceTranscript').classList.remove('hidden');$('#voiceTranscript').textContent='سمعت: '+raw;
  const t=normalizeArabic(raw);
+ if(handleVoiceSupervisorQuery(raw))return;
  const isAbsenceCommand=/(?:سجل|تسجيل)/.test(t)&&/غياب/.test(t);
  // افحص أوامر تسجيل الغياب أولاً؛ وإلا سيُفسَّر الأمر كله على أنه اسم تلميذ.
  if(!isAbsenceCommand){
