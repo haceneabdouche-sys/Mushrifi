@@ -66,6 +66,6 @@ assert.ok(html.includes('renderSmartDashboard(overview.date,overview.monthly);')
 assert.ok(html.includes('renderAttendancePatternInsights(overview.patterns);'),'the cached pattern snapshot is rendered separately');
 assert.ok(html.includes('snapshot.patterns=buildAttendancePatternInsights(db.attendance,today,id=>student(id));'),'pattern analysis is attached to the identity-aware cached snapshot, not the pure recent-activity aggregator');
 assert.ok(html.includes('ليست أحكامًا على التلميذ'),'the UI labels results as review-only');
-assert.match(gradle,/versionCode\s+79/,'APK version code increases to 79');
+assert.match(gradle,/versionCode\s+80/,'APK version code increases to 80');
 assert.ok(gradle.includes("versionName '2.6'"),'public version remains 2.6');
 console.log('PASS: offline attendance pattern insights, weekly recurrence, recent trend comparison and identity/justification safety.');
