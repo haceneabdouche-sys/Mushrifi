@@ -23,7 +23,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50')
+    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/daily-command-center-stage51')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -197,6 +197,8 @@ jobs:
         run: node tests/attendance-pattern-insights-stage40.test.cjs
       - name: Run Stage 50 Arabic voice supervisor assistant tests
         run: node tests/voice-supervisor-assistant-stage50.test.cjs
+      - name: Run Stage 51 daily command center tests
+        run: node tests/daily-command-center-stage51.test.cjs
       - name: Run actionable daily follow-up dashboard integrity tests
         run: node tests/daily-followup-dashboard.test.cjs
       - name: Run educational follow-up review dashboard safety tests
