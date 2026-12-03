@@ -11,6 +11,10 @@ assert.ok(workflow.includes('branches:\n      - '+baseBranch),
  'the APK workflow only publishes test builds from the 2.6 branch that owns the established signing cache');
 assert.ok(workflow.includes("if: github.ref == 'refs/heads/"+baseBranch+"'"),
  'manual workflow dispatch from another branch cannot create a different signing identity');
+assert.ok(workflow.includes("github.event_name == 'pull_request' && github.event.pull_request.base.ref == '"+baseBranch+"' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50'"),
+ 'the Stage 50 PR may validate using the base branch signing cache');
+assert.ok(!workflow.slice(0,workflow.indexOf('  pull_request:')).includes('      - feature/voice-supervisor-assistant-stage50'),
+ 'the feature branch cannot run a direct push build outside the base branch cache scope');
 assert.ok(workflow.includes('group: mushrifi-android-debug-\${{ github.ref }}') &&
  workflow.includes('cancel-in-progress: false'),
  'APK builds on the same branch are serialized to prevent cache creation races');
