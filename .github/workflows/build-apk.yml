@@ -23,7 +23,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/daily-command-center-stage51') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/data-protection-smart-restore-stage52')
+    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/daily-command-center-stage51') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/data-protection-smart-restore-stage52') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/institution-pulse-radar-stage53')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -201,6 +201,8 @@ jobs:
         run: node tests/daily-command-center-stage51.test.cjs
       - name: Run Stage 52 data protection and smart restore tests
         run: node tests/data-protection-smart-restore-stage52.test.cjs
+      - name: Run Stage 53 institution pulse radar tests
+        run: node tests/institution-pulse-radar-stage53.test.cjs
       - name: Run actionable daily follow-up dashboard integrity tests
         run: node tests/daily-followup-dashboard.test.cjs
       - name: Run educational follow-up review dashboard safety tests
