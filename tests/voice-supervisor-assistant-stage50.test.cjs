@@ -62,6 +62,7 @@ assert.ok(html.includes('window.openVoicePendingReviewCenter=openVoicePendingRev
 assert.ok(html.includes('getYesterdayAbsenceRecords(db.attendance,dateISO())'),'yesterday review reuses the existing queue');
 assert.ok(html.includes('directProfile=/^(?:افتح|اعرض|ارني|وريني)'),'explicit open-file phrases route directly to student profile');
 assert.ok(html.includes('window.studentHistory(st.id);'),'the existing profile renderer is reused');
+assert.ok(html.includes("$('#voiceConfirm [data-voice-student-id]').forEach"),'all visible query result buttons receive click handlers');
 assert.match(gradle,/versionCode\s+77/,'the internal Android build number advances for an installable update');
 assert.ok(gradle.includes("versionName '2.6'"),'the public product version remains 2.6');
 assert.ok(html.includes('قل: «اعرض كثيري الغياب هذا الشهر»'),'the microphone displays Arabic voice examples');
