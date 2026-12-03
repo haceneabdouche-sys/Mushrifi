@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - fix/backup-student-roster-recovery
-      - feature/voice-supervisor-assistant-stage50
     paths:
       - 'android/**'
       - 'tests/**'
@@ -24,7 +23,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || github.ref == 'refs/heads/feature/voice-supervisor-assistant-stage50' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50')
+    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
