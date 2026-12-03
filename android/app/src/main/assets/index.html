@@ -5714,7 +5714,7 @@ function handleVoiceSupervisorQuery(raw){
   $('#voiceConfirm').innerHTML='<h3>التلاميذ الأكثر غياباً هذا الشهر</h3><p class="muted">الفترة: '+esc(month)+' · قراءة من سجلات الغياب المحفوظة، دون تعديلها.</p>'+
    (items.length?items.slice(0,8).map((item,index)=>'<article class="voice-query-item"><div><strong>'+Number(index+1).toLocaleString('ar-DZ')+'. '+esc((item.student.last||'')+' '+(item.student.first||''))+'</strong><small>'+esc(attendanceGroupLabel(item.student))+'</small><p>'+item.days.toLocaleString('ar-DZ')+' أيام غياب مختلفة · '+item.records.toLocaleString('ar-DZ')+' سجلات · '+item.hours.toLocaleString('ar-DZ')+' ساعة</p><small>مبرر: '+item.justified+' · غير مبرر: '+item.unjustified+' · قيد التبرير: '+item.pending+'</small></div><button type="button" class="btn small primary" data-voice-student-id="'+esc(item.student.id)+'">فتح الملف</button></article>').join(''):'<p class="empty">لا توجد حالات غياب متكرر مسجلة لهذا الشهر ضمن الملفات المرتبطة بتلاميذ معروفين.</p>')+
    '<p class="muted">تم ترتيب النتائج حسب أيام الغياب المختلفة، لا حسب عدد السجلات المكررة في اليوم نفسه.</p>';
-  $('#voiceConfirm [data-voice-student-id]').forEach(button=>button.addEventListener('click',()=>window.studentHistory(button.dataset.voiceStudentId)));
+  $$('#voiceConfirm [data-voice-student-id]').forEach(button=>button.addEventListener('click',()=>window.studentHistory(button.dataset.voiceStudentId)));
   $('#voiceStatus').textContent='تم إعداد تقرير موجز لأكثر التلاميذ غياباً. لم تتغير أي بيانات.';return true;
  }
  if(/تنتظر/.test(t)&&/معالج/.test(t)&&/(الحالات|الغياب|غيابات|السجلات|التلاميذ)/.test(t)){
@@ -5724,7 +5724,7 @@ function handleVoiceSupervisorQuery(raw){
    '<div class="voice-query-summary"><b>'+summary.pendingRecords.toLocaleString('ar-DZ')+'</b><span>سجل غياب ينتظر الإغلاق · '+summary.studentCount.toLocaleString('ar-DZ')+' ملفات أو سجلات تحتاج متابعة</span></div>'+
    (summary.items.length?summary.items.slice(0,10).map(item=>'<article class="voice-query-item"><div><strong>'+esc(item.studentName)+'</strong><small>'+esc(item.className)+'</small><p>'+item.records.toLocaleString('ar-DZ')+' حالات · أقدم تاريخ: '+esc(item.oldestDate||'—')+'</p><small>مبرر: '+item.justified+' · غير مبرر: '+item.unjustified+' · قيد التبرير: '+item.pendingReason+' · تم إشعار الولي: '+item.notified+'</small></div>'+(item.student?'<button type="button" class="btn small" data-voice-student-id="'+esc(item.student.id)+'">فتح الملف</button>':'<span class="pill">تحقق من الهوية</span>')+'</article>').join(''):'<p class="empty">لا توجد سجلات غياب مفتوحة حالياً.</p>')+
    '<button type="button" class="btn primary" id="voiceOpenPendingCenter">فتح مركز معالجة الغيابات</button>';
-  $('#voiceConfirm [data-voice-student-id]').forEach(button=>button.addEventListener('click',()=>window.studentHistory(button.dataset.voiceStudentId)));
+  $$('#voiceConfirm [data-voice-student-id]').forEach(button=>button.addEventListener('click',()=>window.studentHistory(button.dataset.voiceStudentId)));
   $('#voiceOpenPendingCenter').onclick=openVoicePendingReviewCenter;
   $('#voiceStatus').textContent='هذه قائمة قراءة فقط؛ اعتماد التبرير أو إشعار الولي يتم من مركز المعالجة بعد مراجعة السجل.';return true;
  }
