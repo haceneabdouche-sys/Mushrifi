@@ -5498,7 +5498,7 @@ function renderInstitutionPulseRadar(today){
  if(sectionNode){
   const maxSection=Math.max(1,...model.sections.map(section=>section.total));
   const allPressed=!institutionPulseSelectedSection;
-  const allButton='<button type="button" class="institution-pulse-section" data-pulse-section="" aria-pressed="'+(allPressed?'true':'false')+'"><span class="institution-pulse-section-copy"><strong>كل الأقسام</strong><small>عرض كل سجلات اليوم</small></span><b>'+model.currentTotal.toLocaleString('ar-DZ')+'</b><span class="institution-pulse-section-bar"><i style="width:100%"></i></span></button>';
+  const allButton='<button type="button" class="institution-pulse-section" data-pulse-section="" aria-pressed="'+(allPressed?'true':'false')+'"><span class="institution-pulse-section-copy"><strong>كل الأقسام</strong><small>إجمالي سجلات الأسبوع</small></span><b>'+model.currentTotal.toLocaleString('ar-DZ')+'</b><span class="institution-pulse-section-bar"><i style="width:100%"></i></span></button>';
   const sectionButtons=model.sections.map(section=>{
    const pressed=section.label===institutionPulseSelectedSection,share=Math.max(3,Math.round(section.total/maxSection*100));
    const summary=section.absences.toLocaleString('ar-DZ')+' غياب · '+section.lateness.toLocaleString('ar-DZ')+' تأخر';
