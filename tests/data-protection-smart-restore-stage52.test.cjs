@@ -63,7 +63,7 @@ assert.ok(restore.includes('rollbackVerified'),'automatic rollback is itself rea
 const csvSnapshot=html.indexOf("if(!saveUndoSnapshot('قبل استيراد قائمة التلاميذ'))return;");
 const csvReplacement=html.indexOf('const previousDb=db;',csvSnapshot);
 assert.ok(csvSnapshot>0&&csvReplacement>csvSnapshot,'CSV student import creates a protected point before replacing data');
-assert.match(gradle,/versionCode\s+79/);
+assert.match(gradle,/versionCode\s+80/);
 assert.ok(gradle.includes("versionName '2.6'"));
 assert.ok(workflow.includes('Run Stage 52 data protection and smart restore tests'));
 assert.ok(workflow.includes("github.event.pull_request.head.ref == 'feature/data-protection-smart-restore-stage52'"));
