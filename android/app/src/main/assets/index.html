@@ -5412,7 +5412,7 @@ function buildInstitutionPulseModel(records,today){
  }
  rows.forEach(record=>{
   if(!record||typeof record!=='object')return;
-  const date=String(record.date||''),type=String(record.type||'').trim().replace(/\\s+/g,'');
+  const date=String(record.date||''),type=String(record.type||'').trim().replace(/\s+/g,'');
   if(!smartDashboardValidDate(date)||(type!=='غياب'&&type!=='تأخر'))return;
   if(date>=previousStart&&date<=previousEnd){previousTotal++;return;}
   if(date<start||date>today)return;
