@@ -139,6 +139,6 @@ const oldRecovery={version:1,createdAt:'2026-11-30T09:00:00Z',database:{students
 assert.ok(recoveryContext.parseRecoverySnapshot(JSON.stringify(oldRecovery)),'legacy undo snapshots without absenceReviews remain readable');
 const malformedRecovery=JSON.parse(JSON.stringify(oldRecovery));malformedRecovery.database.absenceReviews='broken';
 assert.equal(recoveryContext.parseRecoverySnapshot(JSON.stringify(malformedRecovery)),null,'malformed detached review data in an undo snapshot is rejected');
-assert.match(gradle,/versionCode\s+78/);
+assert.match(gradle,/versionCode\s+79/);
 assert.ok(gradle.includes("versionName '2.6'"));
 console.log('PASS: Stage 36 detached absence review lifecycle, notification confirmation, date validation, documented closure/reopening, read-only original records, searchable queue, legacy database and backup compatibility, audit registration and identity safety.');
