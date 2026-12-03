@@ -125,13 +125,13 @@ context.go('documents');
 history.back();
 assert.equal(context.currentAppRoute(),'attendance','browser or gesture Back restores the previous page');
 assert.equal(activeNav(),'attendance','the tab highlight follows browser Back');
-assert.deepEqual(Array.from(context.appPageStack),['home','students','attendance'],
+assert.deepEqual(Array.from(vm.runInContext('appPageStack.slice()',context)),['home','students','attendance'],
  'browser Back trims the logical route stack instead of leaving stale routes');
 history.back();
 assert.equal(context.currentAppRoute(),'students');
 history.back();
 assert.equal(context.currentAppRoute(),'home');
-assert.equal(context.appPageStack.length,1,'the logical stack is reduced to one Home entry');
+assert.equal(vm.runInContext('appPageStack.length',context),1,'the logical stack is reduced to one Home entry');
 
 assert.equal(context.go('not-a-real-page'),false,'unknown destinations are rejected safely');
 context.go('students');
