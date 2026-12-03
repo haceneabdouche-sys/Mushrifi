@@ -258,6 +258,8 @@ jobs:
         run: node tests/ui-organization-stage13.test.cjs
       - name: Run Stage 14 unified design system and responsive UI tests
         run: node tests/ui-design-system-stage14.test.cjs
+      - name: Run Stage 52 smart bottom navigation and synchronized back-stack tests
+        run: node tests/smart-bottom-navigation-stage52.test.cjs
       - name: Run Stage 31 simplified home and navigation tests
         run: node tests/home-simplification-stage31.test.cjs
       - name: Run Stage 32 mobile dashboard and voice layout regression tests
