@@ -201,6 +201,8 @@ jobs:
         run: node tests/daily-command-center-stage51.test.cjs
       - name: Run Stage 52 data protection and smart restore tests
         run: node tests/data-protection-smart-restore-stage52.test.cjs
+      - name: Run Stage 53 Neural Command Bridge visual tests
+        run: node tests/neural-interface-stage53.test.cjs
       - name: Run actionable daily follow-up dashboard integrity tests
         run: node tests/daily-followup-dashboard.test.cjs
       - name: Run educational follow-up review dashboard safety tests
