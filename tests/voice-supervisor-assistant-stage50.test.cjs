@@ -51,9 +51,12 @@ const reviews=[{id:'r1',attendanceId:'a1',state:'تم إشعار الولي'},{i
 const pending=sandbox.buildVoicePendingAbsenceSummary(attendance,reviews,resolve);
 assert.equal(pending.pendingRecords,7,'all open historical records are counted, completed rows and lateness are excluded');
 assert.equal(pending.studentCount,3,'unlinked identities remain separate rather than being guessed');
-assert.equal(pending.items[0].student.id,'s1','pending groups are ranked by open case count');
-assert.equal(pending.items[0].records,3);
-assert.equal(pending.items[0].notified,1,'guardian notification is not equal to final processing');
+const s1Pending=pending.items.find(item=>item.student&&item.student.id==='s1');
+const s2Pending=pending.items.find(item=>item.student&&item.student.id==='s2');
+assert.equal(s1Pending.records,3,'all open absence rows for one confirmed student are grouped');
+assert.equal(s2Pending.records,3,'the summary includes historical and future-dated open rows without silently discarding source records');
+assert.equal(s1Pending.notified,1,'guardian notification is not equal to final processing');
+assert.equal(pending.items[0].records,3,'pending groups are ordered by open record count');
 assert.equal(pending.items.find(item=>!item.student).studentName,'غير مربوط');
 assert.equal(JSON.stringify(attendance),original,'pending aggregation does not mutate attendance');
 assert.ok(html.includes('function handleVoiceSupervisorQuery(raw){'),'voice query routing is present');
