@@ -5736,7 +5736,7 @@ function handleVoiceSupervisorQuery(raw){
     const st=student(record.student),studentName=st?((st.last||'')+' '+(st.first||'')).trim():String(record.studentName||'تلميذ غير مرتبط بملف مؤكد');
     const group=st?attendanceGroupLabel(st):String(record.class||record.studentClass||record.sectionLabel||'قسم غير محدد');
     return '<article class="voice-query-item"><div><strong>'+esc(studentName)+'</strong><small>'+esc(group)+'</small><p>'+esc(record.period||'الفترة غير محددة')+' · '+esc(record.hours!==undefined&&record.hours!==null&&record.hours!==''?record.hours+' ساعة':'المدة غير مسجلة')+'</p><small>التبرير: '+esc(record.justified||'غير مبرر')+'</small></div><button type="button" class="btn small primary" data-voice-yesterday-id="'+esc(record.id)+'">معالجة</button></article>';
-   }).join(''):'<p class="empty">لا توجد غيابات مسجلة بالأمس.</p>'));
+   }).join(''):'<p class="empty">لا توجد غيابات مسجلة بالأمس.</p>');
   $('#voiceConfirm [data-voice-yesterday-id]').forEach(button=>button.addEventListener('click',()=>{if(typeof window.openYesterdayAbsenceForProcessing==='function')window.openYesterdayAbsenceForProcessing(button.dataset.voiceYesterdayId);}));
   $('#voiceStatus').textContent='عُرضت سجلات الأمس من دون تغيير تاريخها أو تفاصيلها.';return true;
  }
