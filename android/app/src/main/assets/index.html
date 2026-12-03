@@ -2829,6 +2829,31 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
 }
 </style>
 
+
+<style id="mushrifi-stage53-institution-pulse">
+/* Stage 53 — Institution Pulse: a live, data-backed command radar. */
+.home-pulse-radar-stage{display:grid;justify-items:center;gap:7px;padding:2px 0 4px}
+.home-pulse-radar{--radar-accent:#8ce8c0;--radar-glow:rgba(86,226,177,.34);position:relative;isolation:isolate;display:grid;place-items:center;width:clamp(132px,17vw,158px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(166,224,245,.24);background:radial-gradient(circle at 50% 48%,rgba(78,139,164,.25) 0 26%,rgba(16,49,69,.9) 55%,rgba(5,24,39,.96) 76%);box-shadow:0 0 0 7px rgba(102,190,222,.045),0 0 30px var(--radar-glow),inset 0 0 24px rgba(94,197,231,.13);transition:box-shadow .35s ease,border-color .35s ease}
+.home-pulse-radar[data-level="urgent"]{--radar-accent:#ff9b87;--radar-glow:rgba(255,104,92,.34);border-color:rgba(255,157,138,.5)}
+.home-pulse-radar[data-level="attention"]{--radar-accent:#f5d17d;--radar-glow:rgba(245,190,92,.27);border-color:rgba(245,209,125,.45)}
+.home-pulse-radar[data-level="upcoming"]{--radar-accent:#8bdcff;--radar-glow:rgba(89,197,255,.27);border-color:rgba(139,220,255,.42)}
+.home-pulse-radar-ring{position:absolute;inset:10px;border:1px solid rgba(139,215,239,.31);border-radius:50%;box-shadow:inset 0 0 16px rgba(79,198,236,.08)}
+.home-pulse-radar-ring:before,.home-pulse-radar-ring:after{content:"";position:absolute;border:1px dashed rgba(139,215,239,.2);border-radius:50%}
+.home-pulse-radar-ring:before{inset:17px}.home-pulse-radar-ring:after{inset:34px;border-style:solid;border-color:rgba(139,215,239,.14)}
+.home-pulse-radar-sweep{position:absolute;inset:5px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,rgba(93,226,255,.04) 78%,rgba(93,226,255,.48) 91%,transparent 100%);-webkit-mask:radial-gradient(transparent 51%,#000 56%);mask:radial-gradient(transparent 51%,#000 56%);animation:mushrifiPulseSweep 8s linear infinite}
+.home-pulse-radar-node{position:absolute;z-index:2;top:17%;right:21%;width:8px;height:8px;border-radius:50%;background:var(--radar-accent);box-shadow:0 0 8px var(--radar-accent),0 0 18px var(--radar-glow);animation:mushrifiPulseBlink 2.4s ease-in-out infinite}
+.home-pulse-radar-core{position:relative;z-index:3;display:grid;justify-items:center;gap:1px;text-align:center}
+.home-pulse-radar-core small{color:#c4deeb;font-size:10px;font-weight:800;letter-spacing:.4px}
+.home-pulse-radar-core strong{color:var(--radar-accent);font-size:clamp(34px,5vw,43px);font-weight:900;line-height:1.18;font-variant-numeric:tabular-nums;text-shadow:0 0 18px var(--radar-glow)}
+.home-pulse-radar-core span{color:#f0f6fa;font-size:10px;font-weight:800}
+.home-pulse-radar-footnote{display:flex;align-items:center;gap:6px;color:#b9d0dc;font-size:9px}
+.home-pulse-radar-footnote span{width:6px;height:6px;border-radius:50%;background:#76e0b5;box-shadow:0 0 8px rgba(118,224,181,.8)}
+.home-pulse-side{align-content:center}
+@keyframes mushrifiPulseSweep{to{transform:rotate(360deg)}}
+@keyframes mushrifiPulseBlink{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.35)}}
+@media(max-width:680px){.home-pulse-radar{width:142px}.home-pulse-radar-stage{padding:2px 0 5px}}
+@media(prefers-reduced-motion:reduce){.home-pulse-radar-sweep,.home-pulse-radar-node{animation:none!important}}
+</style>
 </head>
 <body>
 <header><div><h1 class="app-title">مُشرفي</h1><p class="school-info" id="schoolHeaderName">ثانوية الشيخ بوعمامة</p><p class="school-info school-location" id="schoolHeaderLocation">بوسكن – ولاية المدية</p><div class="credit-wrap"><span class="credit-name-wrap"><p class="credit" dir="ltr">ABDOUCHE HACENE</p><svg class="credit-name-glint" viewBox="0 0 360 48" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="mushrifi-glint-glow" x="-180%" y="-180%" width="460%" height="460%"><feGaussianBlur stdDeviation="2.4" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-name-trace" d="M 5 27 C 22 19 40 20 57 26 S 91 33 111 26 S 145 19 165 25 S 199 33 220 26 S 255 19 276 25 S 316 32 337 25 S 350 23 356 25" fill="none"/><g class="glint-point"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-name-trace"/></animateMotion><path d="M0-7 L2-2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2-2 Z"/><circle class="glint-core" r="2.1"/></g></svg></span><span class="credit-rule" aria-hidden="true"></span><span class="credit-signature-wrap"><img class="credit-signature" src="./signature-color.png" alt="إمضاء Abdouche Hacene"><svg class="credit-signature-glint" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="mushrifi-signature-halo"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".18" stop-color="#fff9d9" stop-opacity=".98"/><stop offset=".46" stop-color="#ffd36a" stop-opacity=".72"/><stop offset="1" stop-color="#ffc247" stop-opacity="0"/></radialGradient><filter id="mushrifi-signature-glow" x="-300%" y="-300%" width="700%" height="700%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="soft"/><feGaussianBlur in="SourceGraphic" stdDeviation="5.2" result="wide"/><feMerge><feMergeNode in="wide"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-signature-upper" d="M 12 144 C 55 144 109 146 162 150 S 278 159 332 145 C 386 133 438 111 449 79 C 461 45 440 20 405 17 C 362 14 339 43 331 81 C 325 107 325 130 325 151" fill="none"/><path id="mushrifi-signature-left" d="M 55 314 C 40 306 43 268 55 235 C 78 183 111 115 140 58 C 155 28 170 18 183 34 C 203 60 214 120 215 170 C 216 196 217 213 218 224" fill="none"/><path id="mushrifi-signature-middle" d="M 118 305 C 136 268 159 242 177 248 C 196 253 211 294 229 310 C 245 287 258 250 277 249 C 295 247 315 286 333 310 C 344 327 357 339 370 342 C 358 300 352 249 348 198 C 345 175 344 158 344 148" fill="none"/><path id="mushrifi-signature-sweep" d="M 42 309 C 100 308 164 309 224 310 C 302 311 383 306 454 302 C 471 301 477 306 463 319 C 430 344 382 364 332 385 C 264 415 195 445 131 468 C 108 478 91 469 92 449 C 94 417 108 369 128 311" fill="none"/><g class="glint-point signature-glint-point" data-glint="1"><animateMotion dur="6.6s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="2"><animateMotion dur="6.6s" begin="-2.2s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="3"><animateMotion dur="6.6s" begin="-4.4s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="4"><animateMotion dur="7.1s" begin="-0.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="5"><animateMotion dur="7.1s" begin="-4.35s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="6"><animateMotion dur="6.4s" begin="-0.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="7"><animateMotion dur="6.4s" begin="-3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="8"><animateMotion dur="7.4s" begin="-0.7s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="9"><animateMotion dur="7.4s" begin="-3.15s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="10"><animateMotion dur="7.4s" begin="-5.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g></svg></span></div>
@@ -2900,6 +2925,19 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
   </div>
  </div>
  <div class="home-pulse-side">
+  <div class="home-pulse-radar-stage">
+   <div class="home-pulse-radar" id="homePulseRadar" data-level="clear" role="img" aria-label="نبض المؤسسة: صفر أولويات عاجلة">
+    <span class="home-pulse-radar-ring" aria-hidden="true"></span>
+    <span class="home-pulse-radar-sweep" aria-hidden="true"></span>
+    <span class="home-pulse-radar-node" aria-hidden="true"></span>
+    <div class="home-pulse-radar-core">
+     <small>نبض المؤسسة</small>
+     <strong id="homePulseRadarUrgentCount">0</strong>
+     <span id="homePulseRadarCaption">أولوية عاجلة</span>
+    </div>
+   </div>
+   <small class="home-pulse-radar-footnote"><span aria-hidden="true"></span> قراءة مباشرة من السجلات</small>
+  </div>
   <div class="home-pulse-status" id="homePulseStatus" data-level="clear">لا توجد أولوية عاجلة</div>
   <details class="home-pulse-details">
    <summary>تفاصيل المتابعة</summary>
@@ -5364,7 +5402,13 @@ function buildHomeLeadershipPulseModel(snapshot,today,nowValue){
 function renderHomeLeadershipPulse(snapshot,today,nowValue){
  const model=buildHomeLeadershipPulseModel(snapshot,today,nowValue),put=(id,value)=>{const el=$('#'+id);if(el)el.textContent=String(value);};
  const pulse=$('#homeLeadershipPulse'),status=$('#homePulseStatus'),next=$('#homePulseNext');
- if(pulse)pulse.dataset.level=model.level;if(status){status.dataset.level=model.level;status.textContent=model.statusLabel;}
+ if(pulse)pulse.dataset.level=model.level;
+ const radar=$('#homePulseRadar');
+ if(radar){radar.dataset.level=model.level;radar.setAttribute('aria-label','نبض المؤسسة: '+model.urgent.toLocaleString('ar-DZ')+' أولويات عاجلة. '+model.statusLabel);}
+ if(status){status.dataset.level=model.level;status.textContent=model.statusLabel;}
+ const radarCaption=$('#homePulseRadarCaption');
+ if(radarCaption)radarCaption.textContent=model.level==='urgent'?'أولوية عاجلة':model.level==='attention'?'يحتاج الانتباه':model.level==='upcoming'?'متابعة قريبة':'الوضع هادئ';
+ put('homePulseRadarUrgentCount',model.urgent);
  put('homePulseGreeting',model.greeting);put('homePulseDate',model.dateLabel);put('homePulseMessage',model.message);put('homePulseTaskCount',model.total.toLocaleString('ar-DZ'));put('homePulseUrgentCount',model.urgent.toLocaleString('ar-DZ'));put('homePulseAppointmentCount',model.appointments.toLocaleString('ar-DZ'));
  if(next)next.innerHTML='<small>الأولوية التالية</small><strong>'+esc(model.nextTitle)+'</strong>'+(model.nextDetail?'<span>'+esc(model.nextDetail)+'</span>':'');
  return model;
