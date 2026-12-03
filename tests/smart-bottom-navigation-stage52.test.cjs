@@ -106,17 +106,17 @@ assert.equal(violationsView.classList.contains('hidden'),false,'the violations s
 context.go('agenda');
 assert.equal(activeNav(),'more','secondary tools remain grouped under More');
 
-assert.equal(context.handleMushrifiAndroidBack(),true,'Android Back is consumed while a non-Home page is open');
+assert.equal(context.window.handleMushrifiAndroidBack(),true,'Android Back is consumed while a non-Home page is open');
 assert.equal(context.currentAppRoute(),'violations','Android Back returns to the immediately previous subview');
 assert.equal(history.state.mushrifiPage,'violations','Android Back also moves the WebView history cursor');
 assert.equal(activeNav(),'attendance');
-assert.equal(context.handleMushrifiAndroidBack(),true);
+assert.equal(context.window.handleMushrifiAndroidBack(),true);
 assert.equal(context.currentAppRoute(),'attendance','the next Back returns to the Attendance subview');
-assert.equal(context.handleMushrifiAndroidBack(),true);
+assert.equal(context.window.handleMushrifiAndroidBack(),true);
 assert.equal(context.currentAppRoute(),'students','the next Back returns to the previous main section');
-assert.equal(context.handleMushrifiAndroidBack(),true);
+assert.equal(context.window.handleMushrifiAndroidBack(),true);
 assert.equal(context.currentAppRoute(),'home','Back eventually returns to Home');
-assert.equal(context.handleMushrifiAndroidBack(),false,'Android may exit only when Home is already active');
+assert.equal(context.window.handleMushrifiAndroidBack(),false,'Android may exit only when Home is already active');
 assert.equal(history.state.mushrifiPage,'home','the browser history is synchronized at Home');
 
 context.go('students');
