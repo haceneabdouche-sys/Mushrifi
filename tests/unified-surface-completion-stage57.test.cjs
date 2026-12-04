@@ -20,7 +20,10 @@ for (const selector of [
   '.page .btn.primary', '.page .btn.danger',
   '.page table:not(.students-table) thead th',
   '.page table:not(.students-table) tbody tr',
-  '.page .attendance-table tr', '#nav>button', '#nav>button.active'
+  '.page .attendance-table tr', '#nav>button', '#nav>button.active',
+  '.page .monthly-occurrence-dates span',
+  '#reportOutput .student-profile-hub .student-profile-identity-grid>div',
+  '#reportOutput .student-profile-hub .student-profile-private-flag'
 ]) {
   assert.ok(css.includes(selector), 'Stage 57 must style ' + selector);
 }
@@ -31,6 +34,9 @@ assert.match(css, /color:#eaf7fc!important/);
 assert.match(css, /color:#a8c6d5!important/);
 assert.match(css, /color-scheme:dark/);
 assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
+
+assert.match(css, /#reportOutput \.student-profile-hub \.student-profile-private-flags-head strong/);
+assert.match(css, /background:linear-gradient\(145deg,#10334a,#0a263a\)!important/);
 assert.ok(!css.includes('.students-table tbody tr'),
   'Stage 55 arctic-blue student cards must remain untouched');
 assert.ok(!css.includes('.print-preview-paper') && !css.includes('#mushrifiPrintPreview'),
