@@ -41,6 +41,6 @@ assert.ok(html.includes('renderInstitutionPulseRadar(overview.date);'));
 assert.ok(html.includes('data-pulse-record-id'));
 assert.ok(html.includes('data-pulse-student-id'));
 assert.ok(html.includes('prefers-reduced-motion:reduce'));
-assert.match(gradle, /versionCode\s+81/);
+assert.match(gradle, /versionCode\s+82/);
 assert.ok(gradle.includes("versionName '2.6'"));
 console.log('PASS: Stage 53 institution pulse radar data model, weekly comparison, drill-down hooks and accessibility.');
