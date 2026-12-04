@@ -206,6 +206,8 @@ jobs:
         run: node tests/institution-pulse-radar-stage53.test.cjs
       - name: Run Stage 54 smart section compass tests
         run: node tests/institution-pulse-sections-stage54.test.cjs
+      - name: Run Stage 55 student directory palette tests
+        run: node tests/student-directory-frost-palette-stage55.test.cjs
       - name: Run actionable daily follow-up dashboard integrity tests
         run: node tests/daily-followup-dashboard.test.cjs
       - name: Run educational follow-up review dashboard safety tests
