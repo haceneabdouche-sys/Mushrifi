@@ -3,7 +3,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173b58"><title>مُشرفي | تسيير الحياة المدرسية</title>
+<meta name="theme-color" content="#061b36"><title>مُشرفي | تسيير الحياة المدرسية</title>
 
 <style>
 :root{--navy:#173b58;--blue:#2878a8;--bg:#f3f6f9;--ink:#172b3a;--muted:#667987;--line:#dce5eb;--white:#fff;--red:#b74646;--green:#21845f}
@@ -922,7 +922,254 @@ window.studentHistory=id=>{
   <h3>تفصيل التأخرات (${late.length})</h3>${statusSummary(late)}${attendanceList(late)}
   <h3>المخالفات (${v.length})</h3>${v.length?`<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>نوع المخالفة</th><th>الوصف</th><th>الإجراء والمتابعة</th><th>الصورة</th></tr></thead><tbody>${v.slice().sort((x,y)=>String(y.date).localeCompare(String(x.date))).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.description||'—')}</td><td>${esc(x.action||'—')}</td><td>${x.photo?`<img class="record-photo" src="${esc(x.photo)}" alt="صورة تقرير السلوك">`:'—'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">لا توجد مخالفات.</p>'}<h3>الإشعارات والاستدعاءات (${d.length})</h3>${documentList(d)}`;
 };
-window.printDoc=id=>{let d=db.documents.find(x=>x.id===id),s=student(d.student);let w=window.open('','_blank');w.document.write(`<html lang="ar" dir="rtl"><meta charset="utf-8"><title>${esc(d.type)}</title><style>body{font-family:Tahoma,Arial;padding:35px;line-height:2}h2{text-align:center} .sig{display:flex;justify-content:space-between;margin-top:80px}</style><h3>${esc(db.settings.school||'ثانوية الشيخ بوعمامة')}</h3><p>${esc(db.settings.location||'بوسكن – ولاية المدية')}</p><h2>${esc(d.type)}</h2><p>إلى ولي التلميذ: ${esc(s?.guardian||'ولي التلميذ المحترم')}</p><p>التلميذ(ة): <b>${esc(s?.last||'')} ${esc(s?.first||'')}</b></p><p>القسم: ${esc(s?.class||'')}</p><p>التاريخ: ${esc(d.date)}</p><p>الموضوع: ${esc(d.reason)}</p>${d.appointment?`<p>موعد الحضور: ${esc(d.appointment)}</p>`:''}${d.photo?`<h3>صورة الوثيقة المرفقة</h3><img src="${esc(d.photo)}" style="max-width:100%;max-height:420px;object-fit:contain">`:''}<p>يرجى الاطلاع واتخاذ ما يلزم.</p><div class="sig"><span>إمضاء الولي</span><span>إمضاء وختم الإدارة</span></div><script>window.onload=()=>window.print()<\/script></html>`);w.document.close()};
+window.printDoc=id=>{let d=db.documents.find(x=>x.id===id),s=student(d.student);let w=window.open('','_blank');w.document.write(`<html lang="ar" dir="rtl"><meta charset="utf-8"><title>${esc(d.type)}</title><style>body{font-family:Tahoma,Arial;padding:35px;line-height:2}h2{text-align:center} .sig{display:flex;justify-content:space-between;margin-top:80px}
+/* MUSHRIFI 2.6 — Sapphire Night / Cyan Glass visual system
+   Presentation-only layer: preserves the existing forms, IDs and application logic. */
+:root{
+ --navy:#071f3c;--blue:#087cb7;--bg:#031329;--ink:#eff8ff;--muted:#a9c7df;
+ --line:rgba(77,190,245,.35);--white:#082747;--red:#e34b68;--green:#16c6a3;
+ --cyan:#35dcff;--cyan-soft:rgba(53,220,255,.16);--gold:#f2c75e;
+ --shadow:0 14px 34px rgba(0,0,0,.34),0 0 18px rgba(21,176,255,.08);
+}
+html{background:#031329;scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 50% -14%,rgba(16,118,191,.38),transparent 46%),
+  radial-gradient(ellipse at 100% 55%,rgba(0,109,190,.18),transparent 40%),
+  linear-gradient(180deg,#061b36 0%,#031329 55%,#041a34 100%);
+ color:var(--ink);
+}
+body::before{
+ background-image:
+  radial-gradient(ellipse at 10% 15%,rgba(28,184,255,.18),transparent 28%),
+  radial-gradient(ellipse at 92% 82%,rgba(0,117,255,.17),transparent 30%),
+  repeating-linear-gradient(132deg,transparent 0 46px,rgba(58,194,255,.018) 47px 48px);
+ background-position:center;background-size:auto;opacity:1;mix-blend-mode:screen;
+}
+body::after{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 100%,rgba(0,155,255,.10),transparent 40%);
+}
+body>*{position:relative;z-index:1}
+header{
+ background:linear-gradient(130deg,rgba(3,20,43,.98),rgba(7,48,82,.97) 58%,rgba(6,31,60,.98));
+ color:#f4fbff;border-bottom:1px solid rgba(54,222,255,.72);
+ box-shadow:0 8px 28px rgba(0,0,0,.35),0 2px 18px rgba(0,185,255,.17);
+ overflow:hidden;
+}
+header::after{
+ content:"";position:absolute;inset:auto 8% -2px;height:2px;
+ background:linear-gradient(90deg,transparent,var(--cyan),#fff,var(--cyan),transparent);
+ box-shadow:0 0 13px var(--cyan);pointer-events:none;
+}
+header h1{color:#f5fbff;text-shadow:0 0 16px rgba(42,208,255,.35)}
+header p{color:#b8d9ee}
+header p.credit,.credit{
+ color:var(--gold);-webkit-text-fill-color:var(--gold);
+ text-shadow:0 0 12px rgba(242,199,94,.27);font-weight:900;
+}
+header .credit-rule{background:linear-gradient(90deg,transparent,var(--gold),#fff1b8,var(--gold),transparent);box-shadow:0 0 10px rgba(242,199,94,.42)}
+header .credit-signature{filter:drop-shadow(0 0 10px rgba(44,207,255,.45)) drop-shadow(0 7px 7px rgba(0,0,0,.35))}
+.mark{filter:drop-shadow(0 0 10px rgba(53,220,255,.55))}
+.wrap{max-width:1160px;padding:14px 14px 34px}
+.notice{
+ color:#ffe9ac;background:linear-gradient(135deg,rgba(91,65,19,.38),rgba(14,43,69,.94));
+ border:1px solid rgba(242,199,94,.48);box-shadow:0 0 16px rgba(242,199,94,.07);
+}
+.panel,.stat{
+ color:var(--ink);
+ background:linear-gradient(145deg,rgba(8,43,78,.97),rgba(4,25,51,.98));
+ border:1px solid rgba(67,202,255,.48);border-radius:18px;
+ box-shadow:var(--shadow),inset 0 1px 0 rgba(222,248,255,.10);
+}
+.panel{position:relative;overflow:hidden}
+.panel h2{color:#f3faff;text-shadow:0 0 12px rgba(46,198,255,.17)}
+.panel h2::after{
+ content:"";display:block;width:min(150px,42%);height:2px;margin-top:9px;
+ background:linear-gradient(90deg,var(--gold),var(--cyan),transparent);
+ box-shadow:0 0 10px rgba(53,220,255,.4);
+}
+.stat{position:relative;overflow:hidden}
+.stat::before{
+ content:"";position:absolute;right:0;top:0;bottom:0;width:3px;
+ background:linear-gradient(180deg,var(--gold),var(--cyan));
+ box-shadow:0 0 12px rgba(53,220,255,.45);
+}
+.stat small,.muted{color:var(--muted)}
+.stat strong{color:#f5fbff;text-shadow:0 0 13px rgba(43,203,255,.25)}
+.pill,.students-count{
+ color:#c8f7ff;background:rgba(12,129,177,.22);
+ border:1px solid rgba(53,220,255,.38);border-radius:20px;
+}
+.tiles{gap:11px}
+.tile{
+ color:#edfbff;background:linear-gradient(145deg,rgba(13,67,111,.94),rgba(4,30,61,.98));
+ border:1px solid rgba(53,220,255,.39);border-radius:15px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 7px 20px rgba(0,0,0,.19);
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.tile b{color:#fff}
+.tile:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 0 18px rgba(53,220,255,.16)}
+nav{gap:8px;scrollbar-width:thin;scrollbar-color:rgba(53,220,255,.55) transparent}
+nav button{
+ color:#dff5ff;background:linear-gradient(145deg,rgba(10,55,93,.94),rgba(4,29,57,.98));
+ border:1px solid rgba(53,220,255,.28);border-radius:13px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+ transition:background .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+nav button.active{
+ color:#fff;background:linear-gradient(135deg,#087eae,#07518a);
+ border-color:var(--cyan);box-shadow:0 0 16px rgba(0,194,255,.28),inset 0 1px 0 rgba(255,255,255,.22);
+}
+nav button:not(.active):hover{background:linear-gradient(135deg,#0c4775,#092d53);border-color:rgba(53,220,255,.65)}
+.btn{
+ color:#eafaff;background:linear-gradient(145deg,#123e69,#082747);
+ border:1px solid rgba(77,190,245,.45);border-radius:12px;
+ box-shadow:0 4px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.10);
+ min-height:40px;
+}
+.btn.primary{
+ color:#032b45;background:linear-gradient(135deg,#23e0d0,#00a9cf);
+ border:1px solid #5cf5ee;box-shadow:0 0 17px rgba(0,218,225,.26),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn.danger{
+ color:#fff;background:linear-gradient(135deg,#bd2348,#741d45);
+ border:1px solid rgba(255,117,148,.72);box-shadow:0 0 15px rgba(210,41,85,.19);
+}
+.btn:hover{filter:brightness(1.09);transform:translateY(-1px)}
+input,select,textarea{
+ color:#f0f9ff;background:rgba(3,24,49,.92);border:1px solid rgba(78,183,232,.48);
+ border-radius:11px;box-shadow:inset 0 2px 8px rgba(0,0,0,.18);
+ color-scheme:dark;
+}
+input::placeholder,textarea::placeholder{color:#86a9c3;opacity:1}
+input:focus,select:focus,textarea:focus{
+ outline:none;border-color:var(--cyan);
+ box-shadow:0 0 0 3px rgba(53,220,255,.14),0 0 15px rgba(53,220,255,.12);
+}
+select option{color:#effaff;background:#082747}
+input[type="checkbox"],input[type="radio"]{accent-color:#12cde4}
+label{color:#c8e4f5}
+table{color:#e9f7ff}
+th,td{border-bottom:1px solid rgba(92,184,226,.22)}
+table th{color:#f3fbff;background:rgba(17,82,125,.62)}
+.tablewrap{border:1px solid rgba(53,190,244,.22);border-radius:13px}
+.students-table tr{background:rgba(4,30,59,.92)}
+.students-table td{color:#e7f6ff}
+.students-table .student-name{
+ color:#e8faff;background:transparent;text-decoration:none;
+ text-shadow:0 0 10px rgba(53,220,255,.23);
+}
+.students-table .student-name::before{content:"★";color:var(--gold);margin-left:6px;text-shadow:0 0 9px rgba(242,199,94,.5)}
+.students-table .student-name:focus{outline:2px solid var(--cyan)}
+.students-table .student-actions .studentAction{
+ color:#effaff;background:rgba(3,25,51,.98);border:1px solid rgba(53,220,255,.48);
+}
+.daily-student,.followup-card,.rate-card,.upcoming-item{
+ color:#eaf8ff;background:linear-gradient(145deg,rgba(9,54,90,.94),rgba(4,28,55,.98));
+ border:1px solid rgba(67,190,239,.38);border-radius:13px;
+ box-shadow:0 5px 15px rgba(0,0,0,.18);
+}
+.daily-student:has(.daily-absent:checked){background:linear-gradient(145deg,rgba(0,111,143,.52),rgba(5,43,72,.98));border-color:var(--cyan)}
+.daily-student small,.followup-card small,.upcoming-item small{color:var(--muted)}
+.followup-card h3,.rate-card h3,.upcoming-item strong{color:#f2fbff}
+.upcoming-item .when{color:#63e6ff}
+.rate-track{background:rgba(142,190,219,.18)}
+.rate-track span{background:linear-gradient(90deg,#00b7e6,#35e6d5);box-shadow:0 0 10px rgba(53,220,255,.35)}
+.status-ok{color:#53e4c4}.status-warn{color:#ffd375}.status-danger{color:#ff829b}
+.attendance-log>summary{color:#eafaff}
+.attendance-log>summary::before{color:#032b45;background:linear-gradient(135deg,#53eaff,#00a6cf);box-shadow:0 0 12px rgba(53,220,255,.28)}
+.settings-tab{
+ color:#dff5ff;background:rgba(5,34,65,.96);border:1px solid rgba(70,185,235,.38);
+}
+.settings-tab.active{
+ color:#062d48;background:linear-gradient(135deg,#32e5d4,#0daed4);
+ border-color:#63f5ef;box-shadow:0 0 16px rgba(0,218,225,.25);
+}
+.student-name,.settings-tab,.btn,nav button{touch-action:manipulation}
+a{color:#65e3ff}
+footer{color:#9fc4dd}
+hr{border:0;border-top:1px solid rgba(53,190,244,.3)}
+.record-photo,.photo-preview{border-color:rgba(53,220,255,.4);background:#061d38}
+@media(max-width:700px){
+ body{padding-bottom:0}
+ .wrap{padding:10px 10px calc(126px + env(safe-area-inset-bottom,0px))}
+ header{padding:17px 12px 15px}
+ header .credit-signature{width:92px;height:92px}
+ .panel{padding:13px;border-radius:16px}
+ .stat{padding:13px;border-radius:15px}
+ .grid{gap:9px}
+ nav{
+  position:fixed;left:50%;right:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);
+  transform:translateX(-50%);width:calc(100% - 16px);max-width:720px;
+  display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:5px;
+  padding:7px 7px 8px;margin:0;overflow-x:auto;overflow-y:hidden;
+  border:1px solid rgba(53,220,255,.72);border-radius:20px;
+  background:linear-gradient(145deg,rgba(5,34,65,.97),rgba(2,17,39,.98));
+  box-shadow:0 0 22px rgba(0,172,255,.23),0 12px 32px rgba(0,0,0,.52);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:90;
+  scrollbar-width:none;overscroll-behavior-x:contain;
+ }
+ nav::-webkit-scrollbar{display:none}
+ nav button{
+  flex:0 0 66px;min-width:66px;min-height:57px;padding:5px 2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border-radius:13px;font-size:0;color:transparent;white-space:normal;
+ }
+ nav button::before{display:block;font-size:20px;line-height:1.12;color:#62e7ff;filter:drop-shadow(0 0 5px rgba(53,220,255,.35))}
+ nav button::after{display:block;font-size:9.5px;line-height:1.35;color:#e7f7ff;font-weight:700;white-space:nowrap}
+ nav button.active::before{color:#fff}
+ nav button.active::after{color:#fff}
+ nav button[data-page="home"]::before{content:"🏠"}
+ nav button[data-page="home"]::after{content:"اليوم"}
+ nav button[data-page="students"]::before{content:"👥"}
+ nav button[data-page="students"]::after{content:"التلاميذ"}
+ nav button[data-page="attendance"]::before{content:"📋"}
+ nav button[data-page="attendance"]::after{content:"المتابعة"}
+ nav button[data-page="documents"]::before{content:"✉️"}
+ nav button[data-page="documents"]::after{content:"الوثائق"}
+ nav button[data-page="violations"]::before{content:"⚠️"}
+ nav button[data-page="violations"]::after{content:"المخالفات"}
+ nav button[data-page="reports"]::before{content:"📊"}
+ nav button[data-page="reports"]::after{content:"التقارير"}
+ nav button[data-page="settings"]::before{content:"☰"}
+ nav button[data-page="settings"]::after{content:"المزيد"}
+ .students-table,.students-table tbody{background:transparent}
+ .students-table tr{
+  background:linear-gradient(145deg,rgba(9,50,87,.98),rgba(4,26,52,.99));
+  border:1px solid rgba(66,198,250,.5);
+  box-shadow:0 7px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08);
+ }
+ .students-table td{border-bottom:1px solid rgba(92,184,226,.2)}
+ .students-table td::before{color:#8fc4e1}
+ .attendance-table tr{
+  background:linear-gradient(145deg,rgba(9,50,87,.98),rgba(4,26,52,.99));
+  border-color:rgba(66,198,250,.42);
+ }
+ .attendance-table td{border-color:rgba(92,184,226,.2)}
+ .attendance-table td::before{color:#8fc4e1}
+}
+@media(max-width:380px){
+ nav button{flex-basis:62px;min-width:62px}
+ .wrap{padding-inline:8px}
+ .panel{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+@media print{
+ html,body{background:#fff!important;color:#111!important}
+ body::before,body::after{display:none!important}
+ header{background:#fff!important;color:#111!important;box-shadow:none!important;border:0!important}
+ header h1,header p,header p.credit,.credit{color:#111!important;-webkit-text-fill-color:#111!important;text-shadow:none!important}
+ .panel,.stat,.tile,.daily-student,.followup-card,.rate-card,.upcoming-item{background:#fff!important;color:#111!important;box-shadow:none!important;border-color:#bbb!important}
+ .panel h2,.stat strong,.stat small,.muted,table,th,td{color:#111!important}
+ input,select,textarea{background:#fff!important;color:#111!important}
+ .btn{display:none!important}
+}
+
+</style><h3>${esc(db.settings.school||'ثانوية الشيخ بوعمامة')}</h3><p>${esc(db.settings.location||'بوسكن – ولاية المدية')}</p><h2>${esc(d.type)}</h2><p>إلى ولي التلميذ: ${esc(s?.guardian||'ولي التلميذ المحترم')}</p><p>التلميذ(ة): <b>${esc(s?.last||'')} ${esc(s?.first||'')}</b></p><p>القسم: ${esc(s?.class||'')}</p><p>التاريخ: ${esc(d.date)}</p><p>الموضوع: ${esc(d.reason)}</p>${d.appointment?`<p>موعد الحضور: ${esc(d.appointment)}</p>`:''}${d.photo?`<h3>صورة الوثيقة المرفقة</h3><img src="${esc(d.photo)}" style="max-width:100%;max-height:420px;object-fit:contain">`:''}<p>يرجى الاطلاع واتخاذ ما يلزم.</p><div class="sig"><span>إمضاء الولي</span><span>إمضاء وختم الإدارة</span></div><script>window.onload=()=>window.print()<\/script></html>`);w.document.close()};
 const reportStudentMatches=()=>{const q=$('#reportStudentSearch').value.trim().toLocaleLowerCase('ar');return q?db.students.filter(st=>[st.first,st.last,st.class,st.schoolYear,st.branch].join(' ').toLocaleLowerCase('ar').includes(q)):db.students;};
  $('#makeReport').onclick=()=>{const query=$('#reportStudentSearch').value.trim(),matches=reportStudentMatches();if(query&&!matches.length){alert('لم يتم العثور على تلميذ بهذا البحث.');$('#reportStudentSearch').focus();return;}if(query&&matches.length===1){window.studentHistory(matches[0].id);return;}if(query&&matches.length>1){$('#reportOutput').innerHTML='<h3>اختر التلميذ لفتح ملفه الفردي الكامل</h3><div class="student-search-results">'+matches.map(st=>`<button type="button" class="btn student-report-result" data-student-id="${esc(st.id)}">${esc(st.last)} ${esc(st.first)} – ${esc(studentAcademicLabel(st))}</button>`).join(' ')+'</div>';$('#reportOutput').querySelectorAll('.student-report-result').forEach(btn=>btn.addEventListener('click',()=>window.studentHistory(btn.dataset.studentId)));return;}const ids=query?new Set(matches.map(st=>st.id)):null;let from=$('#fromDate').value,to=$('#toDate').value;let valid=x=>(!ids||ids.has(x.student))&&(!from||x.date>=from)&&(!to||x.date<=to);let a=db.attendance.filter(valid),v=db.violations.filter(valid),d=db.documents.filter(valid);$('#reportOutput').innerHTML=`<h2>تقرير الحياة المدرسية</h2><p>${esc(db.settings.school||'ثانوية الشيخ بوعمامة')} – ${esc(db.settings.location||'بوسكن')}</p><p>الفترة: ${esc(from||'البداية')} إلى ${esc(to||'اليوم')}</p><h3>الغيابات والتأخرات (${a.length})</h3>${a.length?`<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>التلميذ</th><th>الحالة</th><th>الفترة</th><th>الساعات</th><th>التبرير</th><th>ملاحظات</th></tr></thead><tbody>${a.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(name(x.student))}</td><td>${esc(x.type)}</td><td>${esc(x.period||'—')}</td><td>${esc(x.hours??'—')}</td><td>${esc(x.justified||'—')}</td><td>${esc(x.notes||'—')}</td></tr>`).join('')}</tbody></table></div>`:'لا توجد سجلات'}<h3>المخالفات (${v.length})</h3>${v.length?`<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>التلميذ</th><th>النوع</th><th>الوصف</th><th>الإجراء</th></tr></thead><tbody>${v.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(name(x.student))}</td><td>${esc(x.type)}</td><td>${esc(x.description)}</td><td>${esc(x.action||'—')}</td></tr>`).join('')}</tbody></table></div>`:'لا توجد سجلات'}<h3>الإشعارات والاستدعاءات (${d.length})</h3>${d.length?`<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>التلميذ</th><th>الوثيقة</th><th>السبب</th><th>موعد الحضور</th></tr></thead><tbody>${d.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(name(x.student))}</td><td>${esc(x.type)}</td><td>${esc(x.reason)}</td><td>${esc(x.appointment||'—')}</td></tr>`).join('')}</tbody></table></div>`:'لا توجد وثائق'}`;};
 $('#saveSettings').onclick=()=>{const school=$('#schoolName').value.trim(),location=$('#schoolLocation').value.trim();if(!school){alert('أدخل اسم المؤسسة أولاً.');$('#schoolName').focus();return;}const previous={...db.settings};db.settings.school=school;db.settings.location=location;if(!save()){db.settings=previous;render();return;}alert('تم حفظ إعدادات المؤسسة، وظهرت المعلومات أعلى اسمك وإمضائك.')};
