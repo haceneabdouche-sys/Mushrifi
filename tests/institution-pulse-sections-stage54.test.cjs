@@ -42,6 +42,6 @@ assert.equal(sandbox.buildInstitutionPulseModel(rows,'bad-date').ok,false);
 for(const marker of ['id="institutionPulseSections"','data-pulse-section','institutionPulseSelectedSection','filterInstitutionPulseRecordsBySection(selected.records,institutionPulseSelectedSection)','اختر قسمًا لتصفية سجلات اليوم المحدد','المصدر: سجلات المتابعة المحفوظة','aria-pressed='])assert.ok(html.includes(marker),'missing UI marker '+marker);
 assert.ok(html.includes('.institution-pulse-section[aria-pressed="true"]'));
 assert.ok(html.includes('@media(max-width:620px)'));
-assert.match(gradle,/versionCode\s+81/);
+assert.match(gradle,/versionCode\s+82/);
 assert.ok(gradle.includes("versionName '2.6'"));
 console.log('PASS: Stage 54 read-only section compass grouping, week filter, interactive filtering, and Android 2.6 patch compatibility.');
