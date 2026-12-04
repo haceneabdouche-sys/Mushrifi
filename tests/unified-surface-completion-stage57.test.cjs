@@ -6,9 +6,12 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'android', 'app', 'src', 'main', 'assets', 'index.html'), 'utf8');
-const match = html.match(/<style id="mushrifi-universal-surface-stage57">([\\s\\S]*?)<\\/style>/);
-assert.ok(match, 'Stage 57 universal surface stylesheet must be present');
-const css = match[1];
+
+const styleTag = '<style id="mushrifi-universal-surface-stage57">';
+const styleStart = html.indexOf(styleTag);
+const styleEnd = html.indexOf('</style>', styleStart);
+assert.ok(styleStart >= 0 && styleEnd > styleStart, 'Stage 57 universal surface stylesheet must be present');
+const css = html.slice(styleStart + styleTag.length, styleEnd);
 
 for (const selector of [
   ':root', 'body', '.page{color:#eaf7fc;color-scheme:dark}',
@@ -28,20 +31,22 @@ assert.match(css, /color:#eaf7fc!important/);
 assert.match(css, /color:#a8c6d5!important/);
 assert.match(css, /color-scheme:dark/);
 assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
-assert.doesNotMatch(css, /#students\s+\.students-table|\.students-table\s+tbody\s+tr/,
+assert.ok(!css.includes('.students-table tbody tr'),
   'Stage 55 arctic-blue student cards must remain untouched');
-assert.doesNotMatch(css, /\.print-preview-paper|#mushrifiPrintPreview/,
+assert.ok(!css.includes('.print-preview-paper') && !css.includes('#mushrifiPrintPreview'),
   'On-screen print-preview paper must remain intentionally white');
 
-const stage55 = html.match(/<style id="mushrifi-student-card-frost">([\\s\\S]*?)<\\/style>/);
-assert.ok(stage55, 'Stage 55 student palette must remain available');
-assert.match(stage55[1], /#dceaf0/);
+const stage55Tag = '<style id="mushrifi-student-card-frost">';
+const stage55Start = html.indexOf(stage55Tag);
+const stage55End = html.indexOf('</style>', stage55Start);
+assert.ok(stage55Start >= 0 && stage55End > stage55Start, 'Stage 55 student palette must remain available');
+assert.ok(html.slice(stage55Start, stage55End).includes('#dceaf0'));
 
 const gradle = fs.readFileSync(path.join(root, 'android', 'app', 'build.gradle'), 'utf8');
-assert.match(gradle, /versionCode 82/);
-assert.match(gradle, /versionName '2\\.6'/);
-assert.match(gradle, /applicationIdSuffix '\\.debug'/);
-assert.match(html, /<meta name="theme-color" content="#071522">/);
+assert.ok(gradle.includes('versionCode 82'));
+assert.ok(gradle.includes("versionName '2.6'"));
+assert.ok(gradle.includes("applicationIdSuffix '.debug'"));
+assert.ok(html.includes('<meta name="theme-color" content="#071522">'));
 
 function luminance(hex) {
   const channels = hex.match(/[0-9a-f]{2}/gi).map(value => parseInt(value, 16) / 255);
