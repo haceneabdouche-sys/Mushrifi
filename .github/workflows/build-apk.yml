@@ -24,7 +24,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/daily-command-center-stage51') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/data-protection-smart-restore-stage52') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/institution-pulse-radar-stage53') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'feature/institution-pulse-radar-stage53' && github.event.pull_request.head.ref == 'feature/institution-pulse-radar-stage53-compass')
+    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/daily-command-center-stage51') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/data-protection-smart-restore-stage52') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/institution-pulse-radar-stage53') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'feature/institution-pulse-radar-stage53' && github.event.pull_request.head.ref == 'feature/institution-pulse-radar-stage53-compass') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'feature/institution-pulse-radar-stage53' && github.event.pull_request.head.ref == 'release/mushrifi-2.6-sapphire-orbit-rc1')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -206,6 +206,8 @@ jobs:
         run: node tests/institution-pulse-radar-stage53.test.cjs
       - name: Run Stage 54 smart section compass tests
         run: node tests/institution-pulse-sections-stage54.test.cjs
+      - name: Run Mushrifi Orbit Command visual regression tests
+        run: node tests/mushrifi-orbit-command-visual.test.cjs
       - name: Run Stage 55 student directory palette tests
         run: node tests/student-directory-frost-palette-stage55.test.cjs
       - name: Run Stage 56 unified dark-surface tests
