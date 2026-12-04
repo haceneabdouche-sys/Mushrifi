@@ -218,6 +218,8 @@ jobs:
         run: node tests/blue-neon-visual-refresh-stage58.test.cjs
       - name: Run Stage 59 student directory blue-card tests
         run: node tests/student-directory-blue-stage59.test.cjs
+      - name: Run Stage 60 student profile hero-card tests
+        run: node tests/student-profile-hero-stage60.test.cjs
       - name: Run actionable daily follow-up dashboard integrity tests
         run: node tests/daily-followup-dashboard.test.cjs
       - name: Run educational follow-up review dashboard safety tests
