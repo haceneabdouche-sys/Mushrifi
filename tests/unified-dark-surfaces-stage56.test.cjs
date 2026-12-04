@@ -20,6 +20,8 @@ for (const selector of [
   '.absence-review-card', '.guardian-reception-entry', '.task-assistant-result',
   '.global-student-search-result', '.yesterday-absence-item', '.voice-panel',
   '.more-intro', '.followup-tabs', '.settings-tab', '.page-context-bar',
+  '.global-student-search', '.yesterday-absence-review', '.agenda-repeat-chip',
+  '#settings.page .panel[style*="background"]',
   '#docsRows .documents-table tbody tr', '#violations .violations-table tbody tr'
 ]) {
   assert.ok(css.includes(selector), 'Stage 56 must include ' + selector);
