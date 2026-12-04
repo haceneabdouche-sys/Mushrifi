@@ -70,7 +70,7 @@ assert.equal(summary.awaitingReason,0);
 for(const marker of ['data-absence-review-justification-decision','data-absence-review-decision-date','data-absence-review-decision-reason','سبب قبول التبرير أو رفضه','commitAbsenceReviewAtomically(db,matches[0],next,result.value,()=>save())',"['justificationDecision','قرار التبرير']","['decisionDate','تاريخ قرار التبرير']","decisionReason:'سبب قرار التبرير'"])assert.ok(html.includes(marker),'missing decision feature marker: '+marker);
 assert.ok(html.includes("absenceReviews:['state','justificationDecision','decisionDate','decisionOwner','notificationDate','notificationMethod']"));
 assert.ok(html.includes('absenceReviews:Array.isArray(data.absenceReviews)'),'detached decisions remain in backups and restores');
-assert.match(gradle,/versionCode\s+81/);
+assert.match(gradle,/versionCode\s+82/);
 assert.ok(gradle.includes("versionName '2.6'"));
 
 const failedFirstDatabase={absenceReviews:[]};
