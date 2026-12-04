@@ -17,7 +17,7 @@ for(const [name,html] of [['Android',androidHtml],['Web',webHtml]]){
  let d=0;for(const ch of css){if(ch==='{')d++;if(ch==='}')d--;assert.ok(d>=0,name+' CSS brace order')}assert.equal(d,0,name+' CSS braces balanced');
  assert.ok(html.includes('<meta name="theme-color" content="#031329">'),name+' theme-color');
 }
-assert.equal(manifest.background_color,'#031020');assert.equal(manifest.theme_color,'#031329');assert.match(sw,/mushrifi-cache-v37/);
+assert.equal(manifest.background_color,'#031020');assert.equal(manifest.theme_color,'#031329');assert.match(sw,/mushrifi-cache-v38/);
 assert.match(gradle,/versionCode 82/);assert.match(gradle,/versionName '2\.6'/);
 assert.match(native,/web\.loadUrl\("file:\/\/\/android_asset\/index\.html"\)/);
 for(const hook of ['function renderStudentDirectory','window.studentHistory','localDb.read()','localDb.write('])assert.ok(androidHtml.includes(hook)||native.includes(hook),'core hook '+hook);
