@@ -11,6 +11,7 @@ on:
   pull_request:
     branches:
       - fix/backup-student-roster-recovery
+      - feature/institution-pulse-radar-stage53
     paths:
       - 'android/**'
       - 'tests/**'
@@ -23,7 +24,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/daily-command-center-stage51')
+    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/daily-command-center-stage51') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/data-protection-smart-restore-stage52') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/institution-pulse-radar-stage53') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'feature/institution-pulse-radar-stage53' && github.event.pull_request.head.ref == 'feature/institution-pulse-radar-stage53-compass') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'release/mushrifi-2.6-sapphire-orbit-rc1')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -199,6 +200,26 @@ jobs:
         run: node tests/voice-supervisor-assistant-stage50.test.cjs
       - name: Run Stage 51 daily command center tests
         run: node tests/daily-command-center-stage51.test.cjs
+      - name: Run Stage 52 data protection and smart restore tests
+        run: node tests/data-protection-smart-restore-stage52.test.cjs
+      - name: Run Stage 53 institution pulse radar tests
+        run: node tests/institution-pulse-radar-stage53.test.cjs
+      - name: Run Stage 54 smart section compass tests
+        run: node tests/institution-pulse-sections-stage54.test.cjs
+      - name: Run Mushrifi Orbit Command visual regression tests
+        run: node tests/mushrifi-orbit-command-visual.test.cjs
+      - name: Run Stage 55 student directory palette tests
+        run: node tests/student-directory-frost-palette-stage55.test.cjs
+      - name: Run Stage 56 unified dark-surface tests
+        run: node tests/unified-dark-surfaces-stage56.test.cjs
+      - name: Run Stage 57 universal surface and contrast tests
+        run: node tests/unified-surface-completion-stage57.test.cjs
+      - name: Run Stage 58 blue-neon visual refresh tests
+        run: node tests/blue-neon-visual-refresh-stage58.test.cjs
+      - name: Run Stage 59 student directory blue-card tests
+        run: node tests/student-directory-blue-stage59.test.cjs
+      - name: Run Stage 60 student profile hero-card tests
+        run: node tests/student-profile-hero-stage60.test.cjs
       - name: Run actionable daily follow-up dashboard integrity tests
         run: node tests/daily-followup-dashboard.test.cjs
       - name: Run educational follow-up review dashboard safety tests

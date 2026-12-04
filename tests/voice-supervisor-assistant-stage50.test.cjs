@@ -66,7 +66,7 @@ assert.ok(html.includes('getYesterdayAbsenceRecords(db.attendance,dateISO())'),'
 assert.ok(html.includes('directProfile=/^(?:افتح|اعرض|ارني|وريني)'),'explicit open-file phrases route directly to student profile');
 assert.ok(html.includes('window.studentHistory(st.id);'),'the existing profile renderer is reused');
 assert.ok(html.includes("$('#voiceConfirm [data-voice-student-id]').forEach"),'all visible query result buttons receive click handlers');
-assert.match(gradle,/versionCode\s+78/,'the internal Android build number advances for an installable update');
+assert.match(gradle,/versionCode\s+82/,'the internal Android build number advances for an installable update');
 assert.ok(gradle.includes("versionName '2.6'"),'the public product version remains 2.6');
 assert.ok(html.includes('قل: «اعرض كثيري الغياب هذا الشهر»'),'the microphone displays Arabic voice examples');
 console.log('PASS: Stage 50 voice assistant read-only monthly absence ranking, open processing queue, yesterday queue and direct student profile routing.');
