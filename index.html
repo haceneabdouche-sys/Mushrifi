@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173b58"><title>مُشرفي | تسيير الحياة المدرسية</title>
+<meta name="theme-color" content="#04172d"><title>مُشرفي | تسيير الحياة المدرسية</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--navy:#173b58;--blue:#2878a8;--bg:#f3f6f9;--ink:#172b3a;--muted:#667987;--line:#dce5eb;--white:#fff;--red:#b74646;--green:#21845f}
@@ -31,6 +31,109 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media print{header,nav,.no-print,footer{display:none!important}body{background:white}.wrap{max-width:none;padding:0}.panel,.stat{border:0}.print-title{display:block!important}}
 .app-title{display:flex;align-items:center;justify-content:center;gap:8px}.header-signature{display:inline-block;width:38px;height:32px;object-fit:contain;background:#fff;border-radius:5px;padding:2px;vertical-align:middle;flex:0 0 auto}
 </style>
+
+<!-- MUSHRIFI BLUE NEON IDENTITY v1 -->
+<style id="mushrifi-blue-neon-theme">
+:root{
+  color-scheme:dark;
+  --navy:#06172b;--blue:#0877bd;--cyan:#32d9ff;--cyan-soft:#91edff;
+  --gold:#f2cc72;--bg:#031020;--ink:#f1f8ff;--muted:#a9c4d8;
+  --line:rgba(80,197,255,.34);--white:#eaf6ff;--red:#ff5c82;--green:#17d8b2;
+  --shadow:0 10px 30px rgba(0,0,0,.28),0 0 18px rgba(0,175,255,.10);
+}
+html{background:#031020;scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 12% 4%,rgba(0,174,255,.22),transparent 32%),radial-gradient(ellipse at 92% 44%,rgba(0,99,220,.16),transparent 38%),radial-gradient(ellipse at 48% 100%,rgba(0,208,255,.09),transparent 36%),linear-gradient(145deg,#020a16 0%,#061b34 48%,#031020 100%);color:var(--ink)}
+body::before{background-image:radial-gradient(circle,rgba(114,222,255,.50) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(255,255,255,.30) 0 1px,transparent 1.5px),url("./signature-real.jpg");background-repeat:repeat,repeat,no-repeat;background-size:138px 138px,197px 197px,min(76vw,430px) auto;background-position:0 0,67px 42px,center 55%;opacity:.12;mix-blend-mode:screen}
+header{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% -40%,rgba(39,194,255,.30),transparent 65%),linear-gradient(125deg,#020c1a 0%,#062c55 55%,#04152b 100%);color:#f5fbff;border-bottom:1px solid rgba(60,218,255,.78);box-shadow:0 8px 28px rgba(0,0,0,.34),0 2px 20px rgba(0,183,255,.20)}
+header::after{content:"";position:absolute;left:9%;right:9%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#51e7ff,#f2cc72,#51e7ff,transparent);pointer-events:none}
+header h1{color:#f5fbff;text-shadow:0 0 18px rgba(69,210,255,.35)}
+header .school-info{color:#e1f4ff}header .school-location{color:#a8d7f2}
+header .credit-rule{background:linear-gradient(90deg,transparent,#f2cc72,transparent)}
+header .credit-signature{filter:drop-shadow(0 0 11px rgba(53,213,255,.34)) drop-shadow(0 6px 5px rgba(0,0,0,.45))}
+.mark{text-shadow:0 0 18px rgba(44,215,255,.60)}
+.wrap{max-width:1160px}
+.notice{color:#e8f7ff;background:linear-gradient(125deg,rgba(10,47,82,.94),rgba(5,28,53,.94));border:1px solid rgba(242,204,114,.55);box-shadow:0 5px 20px rgba(0,0,0,.20),inset 0 0 18px rgba(242,204,114,.04)}
+.notice b{color:#ffdc8b}
+nav{gap:8px;padding:8px 2px 14px;scrollbar-width:thin;scrollbar-color:#168cc4 #06172b}
+nav button,.btn{color:#e8f7ff;background:linear-gradient(145deg,rgba(12,50,88,.96),rgba(4,24,47,.98));border:1px solid rgba(64,181,239,.42);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 12px rgba(0,0,0,.20);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease}
+nav button.active,.settings-tab.active{color:#fff;background:linear-gradient(135deg,#087ac2 0%,#07518c 58%,#073663 100%);border-color:#5be6ff;box-shadow:0 0 0 1px rgba(63,215,255,.20),0 0 18px rgba(0,178,255,.32),inset 0 1px 0 rgba(255,255,255,.24)}
+nav button:not(.active):hover,.btn:not(.primary):not(.danger):hover{color:#fff;background:linear-gradient(145deg,#104879,#082849);border-color:#48d9ff}
+.btn{min-height:40px}
+.btn.primary{color:#fff;background:linear-gradient(135deg,#079edb 0%,#0875bf 52%,#074c8b 100%);border:1px solid rgba(108,233,255,.92);box-shadow:0 0 0 1px rgba(28,198,255,.14),0 5px 16px rgba(0,130,220,.30),inset 0 1px 0 rgba(255,255,255,.26)}
+.btn.danger{color:#fff;background:linear-gradient(135deg,#b52c59,#6d163b);border:1px solid rgba(255,126,161,.82);box-shadow:0 4px 15px rgba(190,35,83,.24),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.small{min-height:34px}
+.grid{gap:11px}
+.stat,.panel{color:var(--ink);background:radial-gradient(ellipse at 0% 0%,rgba(15,134,204,.16),transparent 55%),linear-gradient(145deg,rgba(8,39,72,.97),rgba(3,20,41,.98));border:1px solid rgba(64,191,245,.46);border-radius:17px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.08)}
+.stat{overflow:hidden}
+.stat:before{width:3px;background:linear-gradient(180deg,#8af1ff,#13aaff,#f2cc72);box-shadow:0 0 12px rgba(41,211,255,.70)}
+.stat small{color:#b9d5e8}.stat strong{color:#f5fbff;text-shadow:0 0 15px rgba(33,190,255,.24)}
+.panel h2{color:#83eaff;text-shadow:0 0 12px rgba(25,191,255,.15)}
+.tiles{gap:11px}
+.tile{color:#edf9ff;background:linear-gradient(145deg,rgba(12,58,101,.95),rgba(4,26,51,.98));border:1px solid rgba(72,190,246,.48);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 5px 15px rgba(0,0,0,.18)}
+.tile b{color:#f2fbff}.tile:hover{border-color:#54e2ff;box-shadow:0 0 18px rgba(0,178,255,.25),inset 0 1px 0 rgba(255,255,255,.14)}
+.row{gap:10px}
+label{color:#c3deef}
+input,select,textarea{color:#f4fbff;background:linear-gradient(145deg,rgba(4,28,54,.98),rgba(8,43,77,.96));border:1px solid rgba(86,182,230,.52);border-radius:11px;box-shadow:inset 0 2px 7px rgba(0,0,0,.22);accent-color:#27cfff}
+input::placeholder,textarea::placeholder{color:#83a9c2;opacity:1}
+input:focus,select:focus,textarea:focus{color:#fff;border-color:#52e1ff;box-shadow:0 0 0 3px rgba(30,190,255,.16),0 0 14px rgba(0,171,255,.16),inset 0 2px 7px rgba(0,0,0,.18)}
+input[type=checkbox],input[type=radio]{accent-color:#22cfff}
+select option{color:#eff9ff;background:#06213d}
+table{color:#e8f6ff}
+table th{color:#9eeeff;background:linear-gradient(135deg,#0b3c68,#082849)}
+table td{border-bottom-color:rgba(97,173,215,.24)}
+.students-list-panel .tablewrap{border-color:rgba(65,183,235,.35)}
+.students-table thead th{color:#9cecff;background:linear-gradient(135deg,#0b3c68,#082849);border-bottom-color:rgba(67,206,255,.40)}
+.students-table tbody tr,.students-table tbody tr:nth-child(even){color:#eaf7ff;background:rgba(5,30,57,.94)!important}
+.students-table tbody tr:hover{background:rgba(9,62,103,.98)!important}
+.students-table tbody td{border-bottom-color:rgba(94,175,218,.22)}
+.students-table tbody td::before{color:#91b5cd}
+.students-table .student-primary-cell .student-name,.students-table .student-primary-cell .student-name:hover{color:#9cecff}
+.students-table .student-actions .studentAction{color:#e4f6ff;background:linear-gradient(135deg,#0b3a65,#082544);border:1px solid rgba(69,188,239,.40)}
+.students-table .student-actions .btn.danger{color:#fff}
+.attendance-table tr{color:#eaf7ff;background:rgba(5,30,57,.96)!important;border-color:rgba(78,177,226,.38)}
+.attendance-table td{border-bottom-color:rgba(94,175,218,.22)}.attendance-table td::before{color:#9fc5dc}
+.pill,.students-count{color:#b7f2ff;background:rgba(7,91,143,.35);border:1px solid rgba(66,205,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.muted,.empty{color:#a9c4d8}
+.student-name{color:#9cecff}.student-name:focus{outline-color:#52e1ff}
+.record-photo,.photo-preview{border-color:rgba(74,194,242,.48);box-shadow:0 5px 18px rgba(0,0,0,.22)}
+.followup-card,.rate-card,.daily-student,.upcoming-item{color:#eaf7ff;background:linear-gradient(145deg,rgba(10,48,84,.96),rgba(4,25,49,.98));border:1px solid rgba(72,184,235,.40);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 12px rgba(0,0,0,.16)}
+.daily-student:has(.daily-absent:checked){background:linear-gradient(145deg,#0b527c,#082e50);border-color:#48ddff}
+.daily-student small{color:#a9c4d8}
+.upcoming-item strong{color:#9cecff}.upcoming-item .when{color:#67dcff}
+.rate-track{background:#123552}.rate-track span{background:linear-gradient(90deg,#0e8bdb,#4ee9ff);box-shadow:0 0 10px rgba(40,205,255,.32)}
+.status-warn{color:#ffd580}.status-danger{color:#ff87a4}.status-ok{color:#58e9c7}
+.attendance-log>summary{color:#a7efff}
+.attendance-log>summary::before{color:#dffaff;background:linear-gradient(135deg,#0e679d,#082d51);border:1px solid rgba(80,208,255,.44);box-shadow:0 0 12px rgba(0,161,255,.18)}
+.settings-tabs .settings-tab{color:#dff4ff;background:linear-gradient(145deg,#0b355e,#061e39);border-color:rgba(69,180,230,.42)}
+.settings-tabs .settings-tab.active{color:#fff}
+footer{color:#91afc5}
+a{color:#83eaff}
+:focus-visible{outline:2px solid #68e8ff;outline-offset:3px}
+::selection{color:#031020;background:#72eaff}
+@media(hover:hover){nav button:hover,.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}}
+@media(max-width:700px){
+ .panel{border-radius:15px}
+ .students-table tbody tr{background:linear-gradient(145deg,rgba(9,48,82,.98),rgba(4,24,47,.99))!important;border-color:rgba(74,191,239,.42);box-shadow:0 6px 18px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.08)}
+ .students-table tbody tr:nth-child(even){background:linear-gradient(145deg,rgba(9,48,82,.98),rgba(4,24,47,.99))!important}
+ .students-table tbody td{border-bottom-color:rgba(94,175,218,.22)}
+ .students-table tbody td::before{color:#9fc5dc}
+ .students-table tbody td.student-primary-cell{border-bottom-color:rgba(94,175,218,.34)}
+}
+@media print{
+ :root{color-scheme:light}
+ html,body{background:#fff!important;color:#111!important}
+ body::before,header::after{display:none!important}
+ header{background:#fff!important;color:#111!important;border:0!important;box-shadow:none!important}
+ header h1,header .school-info,header .school-location{color:#111!important;text-shadow:none!important}
+ .panel,.stat,.tile,.followup-card,.rate-card,.daily-student,.upcoming-item{color:#111!important;background:#fff!important;border-color:#ccc!important;box-shadow:none!important}
+ .panel h2,.stat strong,.stat small,table,table th,table td,.muted,label{color:#111!important;text-shadow:none!important}
+ table th{background:#eee!important}
+ input,select,textarea{color:#111!important;background:#fff!important;box-shadow:none!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<!-- /MUSHRIFI BLUE NEON IDENTITY -->
+
 </head>
 <body>
 <header><div><h1 class="app-title">مُشرفي <img class="header-signature" src="./signature.svg" alt="التوقيع" aria-label="توقيع صغير"></h1><p>نظام تسيير الحياة المدرسية · ثانوية الشيخ بوعمامة</p><p>بوسكن – ولاية المدية</p><p class="credit">إعداد وتطوير: Abdouche Hacene</p>
