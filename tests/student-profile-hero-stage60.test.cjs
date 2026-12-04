@@ -10,6 +10,9 @@ for(const [name,html] of [['Android',android],['Web',web]]){
  for(const c of ['#062d55','#087fc1','#10548a','#63eaff','#ffe39a','#61efb1'])assert.ok(css.includes(c),name+' palette '+c);
 }
 for(const x of ['class="student-profile-hub"','student-profile-identity-grid','student-profile-actions','window.studentHistory='])assert.ok(android.includes(x),'existing profile feature '+x);
-const g=fs.readFileSync(path.join(root,'android/app/build.gradle'),'utf8');assert.match(g,/versionCode 82/);assert.match(g,/versionName '2\\.6'/);
+assert.ok(android.includes('#reportOutput .student-profile-identity-grid{order:1!important;'),'identity rows come first');
+assert.ok(android.includes('#reportOutput .student-profile-actions{order:2!important;'),'operations come second');
+assert.ok(android.includes('#reportOutput .student-profile-hub-head{order:3!important;'),'gold student name plaque comes after operations');
+const g=fs.readFileSync(path.join(root,'android/app/build.gradle'),'utf8');assert.match(g,/versionCode 82/);assert.match(g,/versionName '2\.6'/);
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');assert.match(sw,/mushrifi-cache-v38/);
 console.log('PASS: Stage 60 cinematic student profile styles are present; record markup and handlers remain intact.');
