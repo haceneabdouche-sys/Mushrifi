@@ -46,7 +46,7 @@ const gradle = fs.readFileSync(
   path.join(__dirname, '..', 'android', 'app', 'build.gradle'),
   'utf8'
 );
-assert.match(gradle, /versionCode 81/);
+assert.match(gradle, /versionCode 82/);
 assert.match(gradle, /versionName '2\.6'/);
 assert.match(gradle, /applicationIdSuffix '\.debug'/);
 
