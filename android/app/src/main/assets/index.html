@@ -2979,6 +2979,231 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
 }
 </style>
 
+
+<style id="mushrifi-unified-surface-stage56">
+/* Stage 56 — unify pale UI surfaces across Mushrifi while keeping print paper white. */
+.page{
+ --surface:#0b273a;
+ --surface-soft:#0e3046;
+ --card:#0d2d43;
+ --line:rgba(99,230,255,.22);
+ --ink:#eaf7fc;
+ --muted:#a8c6d5;
+ --navy:#dff5ff;
+ --blue:#63e6ff;
+}
+
+/* Shared cards, forms, summaries, lists, and embedded panels. */
+.page :is(
+ .followup-card,.rate-card,.upcoming-item,.daily-student,.daily-section-chip,
+ .voice-panel,.voice-query-item,.voice-query-summary,.quick-voice-tile,
+ .home-heading,.more-intro,.page-context-bar,.page-back-button,
+ .followup-tabs,.followup-tab,.settings-tabs,.settings-tab,
+ .mushrifi-workspace-nav,.mushrifi-workspace-choice,
+ .students-count,.student-directory-pagination button,
+ .student-followup-panel,.student-followup-form,.student-followup-item,
+ .student-followup-history,.student-followup-observation,.student-followup-advanced,
+ .student-followup-stage,.student-followup-status-pill,
+ .student-timeline-panel,.student-timeline-item,.student-timeline-stats button,
+ .student-timeline-badge,.student-profile-private-flags,.student-profile-private-flag,
+ .student-profile-nav,.student-profile-nav button,.student-profile-identity-grid>div,
+ .analytics-chart,.analytics-ranking,.analytics-date-controls,.analytics-summary-card,
+ .analytics-justification,.analytics-bucket,.analytics-bar-track,
+ .task-assistant-step,.task-assistant-result,.global-student-search-result,
+ .global-student-search-detail,.global-student-search-kpi,.global-student-search-last,
+ .yesterday-absence-item,.supervision-log-entry,.daily-section-chip,
+ .daily-today-grid .stat,.daily-followup-review-grid .stat,.smart-week-grid .stat,
+ .smart-followup-item,.home-monthly-grid .stat,.dashboard-today .stat,
+ .home-pulse-details,.student-profile-detail,
+ .agenda-month-day,.agenda-week-day,.agenda-event,.agenda-alternative-group,
+ .agenda-alternative-controls,.agenda-repeat-options,.agenda-notification-permission,
+ .agenda-reminder-options,.agenda-day-focus,.agenda-weekday,.agenda-day-chip,
+ .agenda-conflict-item,.csv-import-preview,.csv-import-sections,
+ .protected-backup-latest,.backup-count-table,.backup-count-head,.backup-count-row,
+ .backup-count-total,.backup-count-ok,.protected-backup-panel,.protected-backup-item,
+ .absence-review-center,.absence-review-card,.absence-review-stat,
+ .absence-review-meta span,.guardian-reception-entry,.monthly-occurrence-details,
+ .monthly-occurrence-dates span,.attendance-log>summary::before,
+ #docsRows .documents-table tbody tr,#violations .violations-table tbody tr,
+ #violations .viol-field,#violations .viol-student>.student-name,
+ .report-summary-item,.student-report-section>h2,.student-report-info-item,
+ .student-report-kpi,.student-report-statuses
+){
+ background:linear-gradient(145deg,rgba(13,49,70,.97),rgba(5,24,40,.985))!important;
+ border-color:rgba(99,230,255,.22)!important;
+ color:#eaf7fc!important;
+ box-shadow:inset 0 1px 0 rgba(225,250,255,.045),0 6px 18px rgba(0,0,0,.14)!important;
+}
+
+/* Keep secondary copy readable on the newly darkened surfaces. */
+.page :is(
+ .followup-card,.rate-card,.upcoming-item,.daily-student,.daily-section-chip,
+ .voice-panel,.voice-query-item,.voice-query-summary,.quick-voice-tile,
+ .home-heading,.more-intro,.page-context-bar,.followup-tabs,.followup-tab,
+ .settings-tabs,.settings-tab,.mushrifi-workspace-nav,.mushrifi-workspace-choice,
+ .student-followup-panel,.student-followup-form,.student-followup-item,
+ .student-followup-history,.student-followup-observation,.student-followup-advanced,
+ .student-timeline-panel,.student-timeline-item,.student-timeline-stats button,
+ .student-profile-private-flags,.student-profile-private-flag,.student-profile-nav,
+ .analytics-chart,.analytics-ranking,.analytics-date-controls,.analytics-summary-card,
+ .analytics-justification,.analytics-bucket,.task-assistant-step,.task-assistant-result,
+ .global-student-search-result,.global-student-search-detail,.global-student-search-kpi,
+ .global-student-search-last,.yesterday-absence-item,.supervision-log-entry,
+ .agenda-month-day,.agenda-week-day,.agenda-event,.agenda-alternative-group,
+ .agenda-alternative-controls,.agenda-repeat-options,.agenda-notification-permission,
+ .agenda-reminder-options,.agenda-day-focus,.agenda-weekday,.agenda-conflict-item,
+ .csv-import-preview,.protected-backup-latest,.backup-count-table,.backup-count-head,
+ .backup-count-row,.backup-count-total,.protected-backup-panel,.protected-backup-item,
+ .absence-review-center,.absence-review-card,.absence-review-stat,.guardian-reception-entry,
+ .monthly-occurrence-details
+) :is(p,small,.muted,label){
+ color:#a8c6d5!important;
+}
+.page :is(.followup-card,.rate-card,.upcoming-item,.daily-student,.voice-query-item,
+ .task-assistant-result,.global-student-search-result,.global-student-search-kpi,
+ .global-student-search-last,.student-followup-item,.student-timeline-item,
+ .smart-followup-item,.protected-backup-item,.agenda-event) strong,
+.page :is(.quick-voice-tile,.student-followup-heading,.student-timeline-heading) h3{
+ color:#eaf7fc!important;
+}
+.page :is(.student-directory-pagination button,.page-back-button,.students-count,
+ .followup-tab,.settings-tab,.mushrifi-workspace-choice,.student-profile-nav button){
+ color:#d7edf5!important;
+}
+
+/* Tabs and controls become deep glass controls; selected tabs keep a clear cyan signal. */
+.page :is(.followup-tabs,.settings-tabs,.mushrifi-workspace-nav){
+ background:rgba(3,18,31,.94)!important;
+ border-color:rgba(99,230,255,.2)!important;
+}
+.page :is(.followup-tab,.settings-tab,.mushrifi-workspace-choice,.student-profile-nav button,
+ .student-directory-pagination button,.page-back-button){
+ background:linear-gradient(145deg,#123b54,#09273c)!important;
+ border-color:rgba(99,230,255,.2)!important;
+ color:#d7edf5!important;
+}
+.page :is(.followup-tab.active,.settings-tab.active,
+ .mushrifi-workspace-choice[aria-pressed="true"],
+ .student-profile-nav button.active,.student-profile-nav button[aria-pressed="true"]){
+ background:linear-gradient(130deg,#126783,#0b405b)!important;
+ border-color:rgba(99,230,255,.62)!important;
+ color:#f2fcff!important;
+ box-shadow:inset 0 -2px 0 #46efda,0 0 15px rgba(99,230,255,.12)!important;
+}
+.page .students-count,.page .student-followup-stage,.page .student-followup-status-pill,
+.page .student-timeline-badge,.page .agenda-type,.page .agenda-priority,.page .agenda-status,
+.page .yesterday-absence-status,.page .absence-review-meta span{
+ background:rgba(99,230,255,.09)!important;
+ border-color:rgba(99,230,255,.23)!important;
+ color:#c9f1ff!important;
+}
+.page .attendance-log>summary::before,
+.page .home-secondary-disclosure>summary:after,
+.page .home-monthly-disclosure>summary:after,
+.page .home-pulse-details>summary:after{
+ background:rgba(99,230,255,.1)!important;
+ border-color:rgba(99,230,255,.22)!important;
+ color:#9cecff!important;
+}
+
+/* Schedule, analytics, backup and import sub-surfaces. */
+.page :is(.agenda-month-day.selected-day,.agenda-week-day.selected-day){
+ background:linear-gradient(135deg,rgba(20,105,133,.55),rgba(8,43,64,.96))!important;
+ border-color:#63e6ff!important;
+}
+.page .agenda-day-chip{background:rgba(99,230,255,.11)!important;color:#c8f1ff!important}
+.page :is(.agenda-type-summons,.agenda-priority-high,.agenda-priority-urgent){
+ background:rgba(170,83,42,.25)!important;color:#ffc39c!important;border-color:rgba(255,155,85,.35)!important;
+}
+.page .agenda-type-meeting{background:rgba(104,117,210,.22)!important;color:#d3d9ff!important}
+.page .agenda-type-task,.page .agenda-alternative-slot{
+ background:rgba(39,132,91,.22)!important;color:#a9f0c9!important;border-color:rgba(70,239,154,.28)!important;
+}
+.page .agenda-type-followup{background:rgba(143,105,177,.23)!important;color:#e4caff!important}
+.page .agenda-event.agenda-done,.page .backup-count-row[data-count-change="gain"],
+.page .backup-count-ok{
+ background:linear-gradient(145deg,rgba(20,83,66,.72),rgba(7,42,39,.94))!important;
+ color:#b4f2d2!important;border-color:rgba(70,239,154,.28)!important;
+}
+.page .backup-count-row[data-count-change="loss"],.page .backup-loss-notice,
+.page .agenda-conflict-item{
+ background:linear-gradient(145deg,rgba(105,48,44,.66),rgba(49,27,35,.96))!important;
+ color:#ffd0c8!important;border-color:rgba(255,131,118,.34)!important;
+}
+.page .backup-count-row[data-count-change="loss"] *,
+.page .backup-count-row[data-count-change="gain"] *,
+.page .backup-count-ok *,
+.page .backup-loss-notice *,
+.page .agenda-conflict-item *{color:inherit!important}
+.page .backup-count-head{color:#c9f1ff!important}
+.page .backup-count-total{color:#d8edf5!important}
+.page .agenda-conflict-focus{
+ background:rgba(109,75,34,.35)!important;color:#ffe2ad!important;
+ outline:2px solid rgba(214,160,83,.75)!important;
+}
+.page .agenda-alternative-slot{background:rgba(39,132,91,.24)!important}
+.page .analytics-bar-track{background:rgba(154,190,207,.16)!important}
+.page .analytics-integrity-note,.page .notice,.page .absence-draft-mark{
+ background:linear-gradient(145deg,rgba(91,69,31,.55),rgba(42,35,28,.96))!important;
+ border-color:rgba(214,180,107,.42)!important;color:#ffe4ad!important;
+}
+.page .absence-draft-mark *,.page .analytics-integrity-note *,.page .notice *{color:inherit!important}
+.page .student-followup-observation{border-right-color:#d6b46b!important}
+.page .student-followup-form select:disabled{
+ background:#102f43!important;color:#d7edf5!important;border-color:rgba(99,230,255,.24)!important;
+}
+.page #settings .panel[style*="background"]{
+ background:linear-gradient(145deg,rgba(13,49,70,.97),rgba(5,24,40,.985))!important;
+ border-color:rgba(99,230,255,.22)!important;color:#eaf7fc!important;
+}
+.page #settings .panel[style*="background"] h3,
+.page #settings .panel[style*="background"] p,
+.page #settings .panel[style*="background"] b{color:#d7edf5!important}
+
+/* Student directory card palette from Stage 55 is intentionally retained. */
+#students .students-table tbody tr,
+#students .students-table .student-value,
+#students .students-table .student-primary-cell .student-name-value{
+ /* Stage 55 arctic-blue identity cards remain as designed. */
+}
+
+/* Print/report paper is intentionally white; preserve the paper-like output. */
+@media print{
+ .page{
+  --surface:#fff;--surface-soft:#fff;--card:#fff;--line:#ccc;
+  --ink:#111;--muted:#333;--navy:#111;
+ }
+ .page :is(
+  .followup-card,.rate-card,.upcoming-item,.daily-student,.daily-section-chip,
+  .voice-panel,.voice-query-item,.voice-query-summary,.quick-voice-tile,
+  .home-heading,.more-intro,.page-context-bar,.page-back-button,
+  .student-followup-panel,.student-followup-form,.student-followup-item,
+  .student-followup-history,.student-followup-observation,.student-followup-advanced,
+  .student-timeline-panel,.student-timeline-item,.student-timeline-stats button,
+  .student-profile-private-flags,.student-profile-private-flag,.student-profile-nav,
+  .analytics-chart,.analytics-ranking,.analytics-date-controls,.analytics-summary-card,
+  .analytics-justification,.analytics-bucket,.task-assistant-step,.task-assistant-result,
+  .global-student-search-result,.global-student-search-detail,.global-student-search-kpi,
+  .global-student-search-last,.yesterday-absence-item,.supervision-log-entry,
+  .agenda-month-day,.agenda-week-day,.agenda-event,.agenda-alternative-group,
+  .agenda-alternative-controls,.agenda-repeat-options,.agenda-notification-permission,
+  .agenda-reminder-options,.agenda-day-focus,.agenda-weekday,.agenda-conflict-item,
+  .csv-import-preview,.protected-backup-latest,.backup-count-table,.backup-count-row,
+  .backup-count-head,.backup-count-total,.protected-backup-panel,.protected-backup-item,
+  .absence-review-center,.absence-review-card,.absence-review-stat,.guardian-reception-entry,
+  .monthly-occurrence-details,.report-summary-item,.student-report-section>h2,
+  .student-report-info-item,.student-report-kpi,.student-report-statuses
+ ){
+  background:#fff!important;color:#111!important;border-color:#bbb!important;box-shadow:none!important;
+ }
+ .page :is(.student-followup-panel,.student-followup-form,.student-followup-item,
+  .student-timeline-panel,.student-timeline-item,.analytics-chart,.analytics-ranking,
+  .backup-count-table,.protected-backup-panel,.protected-backup-item,
+  .absence-review-center,.absence-review-card) *{color:#111!important}
+ .print-preview-paper,#mushrifiPrintPreview{background:#fff!important;color:#111!important}
+}
+</style>
+
 </head>
 <body>
 <header><div><h1 class="app-title">مُشرفي</h1><p class="school-info" id="schoolHeaderName">ثانوية الشيخ بوعمامة</p><p class="school-info school-location" id="schoolHeaderLocation">بوسكن – ولاية المدية</p><div class="credit-wrap"><span class="credit-name-wrap"><p class="credit" dir="ltr">ABDOUCHE HACENE</p><svg class="credit-name-glint" viewBox="0 0 360 48" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="mushrifi-glint-glow" x="-180%" y="-180%" width="460%" height="460%"><feGaussianBlur stdDeviation="2.4" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-name-trace" d="M 5 27 C 22 19 40 20 57 26 S 91 33 111 26 S 145 19 165 25 S 199 33 220 26 S 255 19 276 25 S 316 32 337 25 S 350 23 356 25" fill="none"/><g class="glint-point"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-name-trace"/></animateMotion><path d="M0-7 L2-2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2-2 Z"/><circle class="glint-core" r="2.1"/></g></svg></span><span class="credit-rule" aria-hidden="true"></span><span class="credit-signature-wrap"><img class="credit-signature" src="./signature-color.png" alt="إمضاء Abdouche Hacene"><svg class="credit-signature-glint" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="mushrifi-signature-halo"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".18" stop-color="#fff9d9" stop-opacity=".98"/><stop offset=".46" stop-color="#ffd36a" stop-opacity=".72"/><stop offset="1" stop-color="#ffc247" stop-opacity="0"/></radialGradient><filter id="mushrifi-signature-glow" x="-300%" y="-300%" width="700%" height="700%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="soft"/><feGaussianBlur in="SourceGraphic" stdDeviation="5.2" result="wide"/><feMerge><feMergeNode in="wide"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-signature-upper" d="M 12 144 C 55 144 109 146 162 150 S 278 159 332 145 C 386 133 438 111 449 79 C 461 45 440 20 405 17 C 362 14 339 43 331 81 C 325 107 325 130 325 151" fill="none"/><path id="mushrifi-signature-left" d="M 55 314 C 40 306 43 268 55 235 C 78 183 111 115 140 58 C 155 28 170 18 183 34 C 203 60 214 120 215 170 C 216 196 217 213 218 224" fill="none"/><path id="mushrifi-signature-middle" d="M 118 305 C 136 268 159 242 177 248 C 196 253 211 294 229 310 C 245 287 258 250 277 249 C 295 247 315 286 333 310 C 344 327 357 339 370 342 C 358 300 352 249 348 198 C 345 175 344 158 344 148" fill="none"/><path id="mushrifi-signature-sweep" d="M 42 309 C 100 308 164 309 224 310 C 302 311 383 306 454 302 C 471 301 477 306 463 319 C 430 344 382 364 332 385 C 264 415 195 445 131 468 C 108 478 91 469 92 449 C 94 417 108 369 128 311" fill="none"/><g class="glint-point signature-glint-point" data-glint="1"><animateMotion dur="6.6s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="2"><animateMotion dur="6.6s" begin="-2.2s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="3"><animateMotion dur="6.6s" begin="-4.4s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="4"><animateMotion dur="7.1s" begin="-0.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="5"><animateMotion dur="7.1s" begin="-4.35s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="6"><animateMotion dur="6.4s" begin="-0.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="7"><animateMotion dur="6.4s" begin="-3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="8"><animateMotion dur="7.4s" begin="-0.7s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="9"><animateMotion dur="7.4s" begin="-3.15s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="10"><animateMotion dur="7.4s" begin="-5.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g></svg></span></div>
