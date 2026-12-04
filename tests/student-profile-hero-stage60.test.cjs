@@ -9,7 +9,7 @@ for(const [name,html] of [['Android',android],['Web',web]]){
  for(const x of ['#reportOutput .student-profile-hub','#reportOutput .student-profile-hub-head h2','#reportOutput .student-profile-identity-grid','#reportOutput .student-profile-identity-grid>div>strong','#reportOutput .student-profile-actions::before','#reportOutput .student-profile-actions>[data-profile-action="whatsapp"]','#reportOutput .student-profile-kpis>.stat','@media(max-width:520px)','@media print'])assert.ok(css.includes(x),name+' component '+x);
  for(const c of ['#062d55','#087fc1','#10548a','#effaff','#ffe39a','#61efb1'])assert.ok(css.includes(c),name+' palette '+c);
 }
-for(const x of ['class="student-profile-hub"','student-profile-identity-grid','student-profile-actions','window.studentHistory='])assert.ok(android.includes(x),'existing profile feature '+x);
+for(const x of ['class="student-profile-hub panel"','class="student-profile-identity-grid"','id="studentProfileActions"','window.studentHistory=(id'])assert.ok(android.includes(x),'existing profile feature '+x);
 assert.ok(android.includes('#reportOutput .student-profile-identity-grid{order:1!important;'),'identity rows come first');
 assert.ok(android.includes('#reportOutput .student-profile-actions{order:2!important;'),'operations come second');
 assert.ok(android.includes('#reportOutput .student-profile-hub-head{order:3!important;'),'gold student name plaque comes after operations');
