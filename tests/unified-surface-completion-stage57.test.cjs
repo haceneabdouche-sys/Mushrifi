@@ -54,7 +54,7 @@ const gradle = fs.readFileSync(path.join(root, 'android', 'app', 'build.gradle')
 assert.ok(gradle.includes('versionCode 82'));
 assert.ok(gradle.includes("versionName '2.6'"));
 assert.ok(gradle.includes("applicationIdSuffix '.debug'"));
-assert.ok(html.includes('<meta name="theme-color" content="#071522">'));
+assert.ok(html.includes('<meta name="theme-color" content="#031329">'));
 
 function luminance(hex) {
   const channels = hex.match(/[0-9a-f]{2}/gi).map(value => parseInt(value, 16) / 255);
