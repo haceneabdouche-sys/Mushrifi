@@ -17,6 +17,7 @@ for (const selector of [
   ':root', 'body', '.page{color:#eaf7fc;color-scheme:dark}',
   '.page :is(.panel,.stat,.tile)', '.page input:not([type=checkbox])',
   '.page select', '.page textarea', '.page .student-search',
+  '.page label', '.page .muted',
   '.page .btn.primary', '.page .btn.danger',
   '.page table:not(.students-table) thead th',
   '.page table:not(.students-table) tbody tr',
@@ -32,6 +33,7 @@ assert.match(css, /--bg:#071522/);
 assert.match(css, /background:linear-gradient\(145deg,#0d3045 0%,#092438 100%\)!important/);
 assert.match(css, /color:#eaf7fc!important/);
 assert.match(css, /color:#a8c6d5!important/);
+assert.match(css, /\.page label\{color:#b9d5e1!important\}/);
 assert.match(css, /color-scheme:dark/);
 assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
 
