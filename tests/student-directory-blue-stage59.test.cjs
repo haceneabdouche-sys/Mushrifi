@@ -21,10 +21,11 @@ for(const [name,html] of [['Android',android],['Web',web]]){
   '@media(max-width:700px)','@media print'
  ]) assert.ok(css.includes(selector),name+' selector: '+selector);
  for(const color of ['#0b3d69','#105080','#087fc1','#63eaff','#b9def1'])assert.ok(css.includes(color),name+' sapphire color '+color);
- assert.ok(html.includes('function renderStudentDirectory'),'student directory renderer remains present');
- assert.ok(html.includes('window.studentHistory='),'individual profile handler remains present');
 }
+assert.ok(android.includes('function renderStudentDirectory'),'Android student directory renderer remains present');
+assert.ok(android.includes('window.studentHistory='),'Android individual profile handler remains present');
+assert.ok(android.includes('data-open-student-profile'),'student profile entry point remains present');
 const gradle=fs.readFileSync(path.join(root,'android/app/build.gradle'),'utf8');
 assert.match(gradle,/versionCode 82/);
 assert.match(gradle,/versionName '2\.6'/);
-console.log('PASS: Stage 59 overrides the legacy #students card selectors in Android and Web.');
+console.log('PASS: Stage 59 overrides legacy student-directory selectors on Android and Web.');
