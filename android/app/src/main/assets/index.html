@@ -2996,7 +2996,8 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
 /* Shared cards, forms, summaries, lists, and embedded panels. */
 .page :is(
  .followup-card,.rate-card,.upcoming-item,.daily-student,.daily-section-chip,
- .voice-panel,.voice-query-item,.voice-query-summary,.quick-voice-tile,
+ .voice-panel,.voice-query-item,.voice-query-summary,.quick-voice-tile,.tile,
+ .global-student-search,.yesterday-absence-review,
  .home-heading,.more-intro,.page-context-bar,.page-back-button,
  .followup-tabs,.followup-tab,.settings-tabs,.settings-tab,
  .mushrifi-workspace-nav,.mushrifi-workspace-choice,
@@ -3023,7 +3024,7 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
  .backup-count-total,.backup-count-ok,.protected-backup-panel,.protected-backup-item,
  .absence-review-center,.absence-review-card,.absence-review-stat,
  .absence-review-meta span,.guardian-reception-entry,.monthly-occurrence-details,
- .monthly-occurrence-dates span,.attendance-log>summary::before,
+ .monthly-occurrence-dates span,.agenda-repeat-chip,.attendance-log>summary::before,
  #docsRows .documents-table tbody tr,#violations .violations-table tbody tr,
  #violations .viol-field,#violations .viol-student>.student-name,
  .report-summary-item,.student-report-section>h2,.student-report-info-item,
@@ -3115,6 +3116,7 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
 .page :is(.agenda-type-summons,.agenda-priority-high,.agenda-priority-urgent){
  background:rgba(170,83,42,.25)!important;color:#ffc39c!important;border-color:rgba(255,155,85,.35)!important;
 }
+.page .agenda-repeat-chip{background:rgba(39,132,91,.22)!important;color:#a9f0c9!important;border-color:rgba(70,239,154,.28)!important}
 .page .agenda-type-meeting{background:rgba(104,117,210,.22)!important;color:#d3d9ff!important}
 .page .agenda-type-task,.page .agenda-alternative-slot{
  background:rgba(39,132,91,.22)!important;color:#a9f0c9!important;border-color:rgba(70,239,154,.28)!important;
@@ -3152,13 +3154,13 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
 .page .student-followup-form select:disabled{
  background:#102f43!important;color:#d7edf5!important;border-color:rgba(99,230,255,.24)!important;
 }
-.page #settings .panel[style*="background"]{
+#settings.page .panel[style*="background"]{
  background:linear-gradient(145deg,rgba(13,49,70,.97),rgba(5,24,40,.985))!important;
  border-color:rgba(99,230,255,.22)!important;color:#eaf7fc!important;
 }
-.page #settings .panel[style*="background"] h3,
-.page #settings .panel[style*="background"] p,
-.page #settings .panel[style*="background"] b{color:#d7edf5!important}
+#settings.page .panel[style*="background"] h3,
+#settings.page .panel[style*="background"] p,
+#settings.page .panel[style*="background"] b{color:#d7edf5!important}
 
 /* Student directory card palette from Stage 55 is intentionally retained. */
 #students .students-table tbody tr,
@@ -3191,7 +3193,10 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
   .csv-import-preview,.protected-backup-latest,.backup-count-table,.backup-count-row,
   .backup-count-head,.backup-count-total,.protected-backup-panel,.protected-backup-item,
   .absence-review-center,.absence-review-card,.absence-review-stat,.guardian-reception-entry,
-  .monthly-occurrence-details,.report-summary-item,.student-report-section>h2,
+  .monthly-occurrence-details,.agenda-repeat-chip,.notice,.analytics-integrity-note,.absence-draft-mark,
+  .backup-loss-notice,.agenda-conflict-focus,#docsRows .documents-table tbody tr,
+  #violations .violations-table tbody tr,#violations .viol-field,#violations .viol-student>.student-name,
+  .report-summary-item,.student-report-section>h2,
   .student-report-info-item,.student-report-kpi,.student-report-statuses
  ){
   background:#fff!important;color:#111!important;border-color:#bbb!important;box-shadow:none!important;
