@@ -27,6 +27,6 @@ assert.doesNotMatch(script,/\.requestSubmit\(|\.submit\(\)|saveDailyAbsences['"]
 assert.equal((html.match(/id="taskAssistant"/g)||[]).length,1,'assistant root ID is unique');
 assert.equal((html.match(/id="taskAssistantStudentSearch"/g)||[]).length,1,'student search ID is unique');
 assert.equal((html.match(/id="taskAssistantAbsenceClass"/g)||[]).length,1,'class selector ID is unique');
-assert.match(gradle,/versionCode\s+81/,'build 81 remains a patch update over build 80');
+assert.match(gradle,/versionCode\s+82/,'build 82 remains a patch update over build 81');
 assert.ok(gradle.includes("versionName '2.6'"),'the public version remains 2.6');
 console.log('PASS: Stage 33 guided task assistant, existing workflow reuse, draft protection and no automatic save.');
