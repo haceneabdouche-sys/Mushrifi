@@ -3,7 +3,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102a43"><title>مُشرفي | تسيير الحياة المدرسية</title>
+<meta name="theme-color" content="#071522"><title>مُشرفي | تسيير الحياة المدرسية</title>
 
 <style>
 :root{--navy:#173b58;--blue:#2878a8;--bg:#f3f6f9;--ink:#172b3a;--muted:#667987;--line:#dce5eb;--white:#fff;--red:#b74646;--green:#21845f}
@@ -964,6 +964,24 @@ header .glint-core{fill:#fff;filter:url(#mushrifi-glint-glow)}
 @media(max-width:560px){.csv-import-preview .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Independent absence-processing center */
+.protected-backup-latest{display:grid;gap:8px;margin:10px 0;padding:11px;border:1px solid #bfd6e4;border-radius:11px;background:#f1f7fb;color:#203d51}
+.backup-latest-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;flex-wrap:wrap}
+.backup-latest-heading strong{display:block;font-size:13px}
+.backup-latest-heading small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.backup-latest-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px}
+.backup-latest-counts span{font-size:11px;line-height:1.7}
+.backup-latest-counts b{color:#1e526f}
+.backup-count-table{display:grid;gap:0;margin:10px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.backup-count-row{display:grid;grid-template-columns:minmax(110px,1.5fr) repeat(3,minmax(54px,.7fr));gap:6px;align-items:center;padding:8px 9px;border-bottom:1px solid var(--line);font-size:11px;text-align:center}
+.backup-count-row:last-child{border-bottom:0}
+.backup-count-row strong{text-align:start}
+.backup-count-row[data-count-change="loss"]{background:#fff4f1;color:#8b3228}
+.backup-count-row[data-count-change="gain"]{background:#f0f8f3;color:#276247}
+.backup-count-head{background:#edf3f7;font-weight:800;color:#29485c}
+.backup-count-total{margin:8px 0;padding:9px;border-radius:9px;background:#edf4f8;font-size:12px;line-height:1.8}
+.backup-count-ok{margin:8px 0;padding:8px;border-radius:9px;background:#edf7f0;color:#276247;font-size:11px}
+.backup-loss-notice{border-right:3px solid #bb5a48;background:#fff4f1}
+@media(max-width:520px){.backup-count-row{grid-template-columns:minmax(90px,1.2fr) repeat(3,minmax(45px,.6fr));gap:4px;padding:7px 5px;font-size:10px}.backup-latest-counts{grid-template-columns:1fr}}
 .protected-backup-panel{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.protected-backup-panel h3{margin:0 0 6px;color:var(--navy);font-size:15px}.protected-backup-list{display:grid;gap:7px;margin-top:10px}.protected-backup-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px}.protected-backup-item strong{display:block;font-size:13px}.protected-backup-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.protected-backup-item .btn{margin:0}.absence-review-center{border:1px solid var(--line);background:#fff}
 .absence-review-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .absence-review-heading h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
@@ -1379,6 +1397,96 @@ header .credit-wrap .credit-signature{transform:translateZ(18px)!important;backf
  #nav>button span:last-child{font-size:9px!important}
 }
 @media print{#nav{display:none!important}}
+
+/* Stage 53 — the institutional pulse radar: live, readable, and data-led */
+.institution-pulse-radar{position:relative;isolation:isolate;overflow:hidden;margin:12px 0 15px;padding:16px;border:1px solid rgba(100,225,222,.28);border-radius:20px;background:radial-gradient(circle at 8% 12%,rgba(26,151,164,.18),transparent 28%),linear-gradient(145deg,#071522 0%,#0a2031 52%,#102d3e 100%);color:#eefaff;box-shadow:0 14px 32px rgba(1,12,22,.24)}
+.institution-pulse-radar:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(111,208,219,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(111,208,219,.045) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(135deg,#000,transparent 78%)}
+.institution-pulse-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.institution-pulse-head-copy{min-width:0}
+.institution-pulse-kicker{display:inline-flex;align-items:center;gap:7px;color:#80e9dd;font-size:10px;font-weight:900;letter-spacing:1.15px}
+.institution-pulse-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#72e8db;box-shadow:0 0 0 4px rgba(114,232,219,.12),0 0 13px #72e8db}
+.institution-pulse-head h3{margin:5px 0 2px;color:#fff;font-size:clamp(20px,3vw,26px);line-height:1.4}
+.institution-pulse-head p{max-width:700px;margin:0;color:#afc7d4;font-size:11px;line-height:1.8}
+.institution-pulse-orb{position:relative;flex:0 0 76px;width:76px;height:76px;border:1px solid rgba(114,232,219,.35);border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(114,232,219,.2) 0 3px,transparent 4px),radial-gradient(circle at 50% 50%,rgba(28,176,193,.23),rgba(7,31,48,.15) 62%,transparent 64%);box-shadow:inset 0 0 18px rgba(77,214,214,.13),0 0 22px rgba(60,197,204,.12)}
+.institution-pulse-orb:before,.institution-pulse-orb:after{content:"";position:absolute;inset:10px;border:1px solid rgba(122,228,227,.44);border-radius:50%;transform:rotate(-28deg) scaleX(.58);animation:institutionPulseOrbit 8s linear infinite}
+.institution-pulse-orb:after{inset:2px;transform:rotate(52deg) scaleX(.8);border-color:rgba(120,205,255,.28);animation-duration:12s;animation-direction:reverse}
+.institution-pulse-orb span{position:absolute;top:14px;right:15px;width:6px;height:6px;border-radius:50%;background:#b5fff2;box-shadow:0 0 12px 3px rgba(130,255,229,.8)}
+@keyframes institutionPulseOrbit{to{transform:rotate(332deg) scaleX(.58)}}
+.institution-pulse-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.institution-pulse-metric{min-width:0;padding:10px 11px;border:1px solid rgba(133,194,211,.19);border-radius:12px;background:linear-gradient(145deg,rgba(20,61,78,.74),rgba(9,35,53,.8))}
+.institution-pulse-metric small{display:block;color:#a9c1ce;font-size:10px;line-height:1.6}
+.institution-pulse-metric strong{display:block;margin-top:3px;color:#f1ffff;font-size:21px;font-variant-numeric:tabular-nums;line-height:1.35}
+.institution-pulse-metric[data-tone="absence"] strong{color:#ffb8a8}
+.institution-pulse-metric[data-tone="late"] strong{color:#f6d58b}
+.institution-pulse-metric[data-tone="trend"] strong{font-size:12px;line-height:1.7}
+.institution-pulse-metric[data-trend="more"] strong{color:#ffd19a}
+.institution-pulse-metric[data-trend="less"] strong{color:#8de6d1}
+.institution-pulse-chart-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px}
+.institution-pulse-chart-heading strong{color:#e8f8fb;font-size:12px}
+.institution-pulse-chart-heading small{color:#9db7c5;font-size:10px}
+.institution-pulse-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;direction:rtl;padding:8px 5px 4px;border:1px solid rgba(114,174,197,.15);border-radius:14px;background:rgba(3,18,30,.48)}
+.institution-pulse-day{display:grid;grid-template-rows:auto 82px auto auto;justify-items:center;align-items:end;gap:4px;min-width:0;padding:7px 3px 6px;border:1px solid transparent;border-radius:10px;background:transparent;color:#d8eaf0;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.institution-pulse-day:hover{background:rgba(77,173,190,.1);border-color:rgba(120,221,216,.22)}
+.institution-pulse-day:focus-visible{outline:2px solid #8af5e4;outline-offset:2px}
+.institution-pulse-day[aria-pressed="true"]{border-color:rgba(120,238,220,.62);background:linear-gradient(180deg,rgba(33,131,139,.23),rgba(9,42,57,.35));box-shadow:inset 0 0 16px rgba(83,220,203,.08),0 0 13px rgba(57,190,190,.08)}
+.institution-pulse-day-name{width:100%;overflow:hidden;color:#a9c3d0;font-size:10px;font-weight:700;text-align:center;text-overflow:ellipsis;white-space:nowrap}
+.institution-pulse-track{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;height:82px;border-bottom:1px solid rgba(149,193,207,.28);background:repeating-linear-gradient(to top,transparent 0 19px,rgba(111,164,184,.08) 20px)}
+.institution-pulse-stack{display:flex;flex-direction:column-reverse;width:min(24px,65%);min-height:0;border-radius:6px 6px 2px 2px;overflow:hidden;box-shadow:0 0 12px rgba(54,201,197,.12)}
+.institution-pulse-stack .pulse-bar-absence{flex:var(--absence-share);min-height:0;background:linear-gradient(180deg,#ffb19b,#e36f76)}
+.institution-pulse-stack .pulse-bar-late{flex:var(--lateness-share);min-height:0;background:linear-gradient(180deg,#ffe39c,#d6a54c)}
+.institution-pulse-day-number{color:#e8f4f7;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+.institution-pulse-day-total{color:#91afbd;font-size:9px;font-variant-numeric:tabular-nums}
+.institution-pulse-legend{display:flex;justify-content:flex-start;gap:14px;flex-wrap:wrap;margin:8px 2px 12px;color:#b7cbd5;font-size:10px}
+.institution-pulse-legend span{display:inline-flex;align-items:center;gap:6px}
+.institution-pulse-legend i{display:inline-block;width:8px;height:8px;border-radius:3px}
+.institution-pulse-legend .legend-absence{background:#ef8b83}
+.institution-pulse-legend .legend-late{background:#e9c16e}
+.institution-pulse-detail{padding:12px;border:1px solid rgba(123,191,204,.2);border-radius:13px;background:rgba(5,22,34,.62)}
+.institution-pulse-detail-head{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.institution-pulse-detail-head strong{color:#f2fbff;font-size:12px}
+.institution-pulse-detail-head small{color:#9fb9c5;font-size:10px}
+.institution-pulse-records{display:grid;gap:7px}
+.institution-pulse-record{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding:9px 10px;border:1px solid rgba(127,179,194,.17);border-radius:10px;background:rgba(18,48,64,.68)}
+.institution-pulse-record-copy{display:grid;gap:3px;min-width:0}
+.institution-pulse-record-copy strong{color:#eefaff;font-size:11px;line-height:1.5}
+.institution-pulse-record-copy small{color:#a9c1cc;font-size:10px;line-height:1.6}
+.institution-pulse-record-actions{display:flex;gap:6px;flex-wrap:wrap}
+.institution-pulse-record-actions .btn{min-height:30px;margin:0;padding:5px 9px;font-size:10px}
+.institution-pulse-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 1px 8px}
+.institution-pulse-section-heading strong{color:#e8f8fb;font-size:12px}
+.institution-pulse-section-heading small{color:#9db7c5;font-size:10px}
+.institution-pulse-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.institution-pulse-section{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 9px;min-width:0;padding:10px;border:1px solid rgba(127,190,204,.2);border-radius:12px;background:linear-gradient(145deg,rgba(22,57,75,.82),rgba(8,31,48,.88));color:#effaff;text-align:start;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.institution-pulse-section:hover{border-color:rgba(120,221,216,.42);background:linear-gradient(145deg,rgba(27,75,91,.9),rgba(10,39,55,.94))}
+.institution-pulse-section:focus-visible{outline:2px solid #8af5e4;outline-offset:2px}
+.institution-pulse-section:active{transform:scale(.99)}
+.institution-pulse-section[aria-pressed="true"]{border-color:rgba(120,238,220,.75);background:linear-gradient(145deg,rgba(24,105,105,.38),rgba(9,42,57,.94));box-shadow:inset 0 0 14px rgba(83,220,203,.1),0 0 12px rgba(57,190,190,.08)}
+.institution-pulse-section-copy{display:grid;gap:3px;min-width:0}
+.institution-pulse-section-copy strong{overflow:hidden;color:#f2fbff;font-size:11px;line-height:1.5;text-overflow:ellipsis;white-space:nowrap}
+.institution-pulse-section-copy small{color:#a9c1cc;font-size:9px;line-height:1.5}
+.institution-pulse-section> b{color:#a5edff;font-size:19px;font-variant-numeric:tabular-nums}
+.institution-pulse-section-bar{grid-column:1/-1;display:block;height:4px;overflow:hidden;border-radius:99px;background:rgba(147,185,200,.12)}
+.institution-pulse-section-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4cd5c8,#a1e5ff);box-shadow:0 0 8px rgba(91,224,210,.24)}
+.institution-pulse-radar .empty,.institution-pulse-radar .muted{color:#a9c1cc}
+@media(max-width:620px){
+ .institution-pulse-radar{padding:12px;border-radius:16px}
+ .institution-pulse-orb{flex-basis:58px;width:58px;height:58px}
+ .institution-pulse-orb:before{inset:8px}
+ .institution-pulse-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .institution-pulse-days{gap:2px;padding:6px 2px}
+ .institution-pulse-day{grid-template-rows:auto 70px auto auto;gap:3px;padding:6px 1px 5px;border-radius:8px}
+ .institution-pulse-track{height:70px}
+ .institution-pulse-day-name{font-size:9px}
+ .institution-pulse-day-number{font-size:10px}
+ .institution-pulse-day-total{font-size:8px}
+ .institution-pulse-sections{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .institution-pulse-section{padding:8px;gap:4px 7px}
+ .institution-pulse-record{align-items:flex-start;flex-direction:column}
+ .institution-pulse-record-actions{width:100%}
+ .institution-pulse-record-actions .btn{flex:1}
+}
+@media(max-width:360px){.institution-pulse-head{gap:7px}.institution-pulse-orb{flex-basis:48px;width:48px;height:48px}.institution-pulse-day-name{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.institution-pulse-orb:before,.institution-pulse-orb:after{animation:none!important}.institution-pulse-day{transition:none!important}}
 
 /* Stage 7 — executive leadership pulse and readable daily command center */
 .home-daily-command{margin:12px 0 18px;padding:14px;border:1px solid #244a66;border-radius:22px;background:linear-gradient(145deg,#071725 0%,#0d2639 54%,#102e43 100%);box-shadow:0 14px 32px rgba(3,15,27,.22);color:#f2f7fb;overflow:hidden}
@@ -2811,6 +2919,490 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
 }
 </style>
 
+
+<style id="mushrifi-student-card-frost">
+/* Stage 55 — arctic blue-grey student cards: replace stark white surfaces without changing student data or actions. */
+#students .students-table tbody tr{
+ border-color:#9db7c3!important;
+ background:linear-gradient(145deg,#dceaf0 0%,#d0e1e8 56%,#c6dbe4 100%)!important;
+ box-shadow:0 9px 24px rgba(9,32,49,.18),inset 0 1px 0 rgba(255,255,255,.72)!important;
+}
+#students .students-table tbody tr:nth-child(even){
+ background:linear-gradient(145deg,#d4e4eb 0%,#c9dce5 58%,#c1d6df 100%)!important;
+}
+#students .students-table tbody tr:hover{
+ background:linear-gradient(145deg,#e1edf1 0%,#d4e4ea 58%,#cbdfe6 100%)!important;
+}
+#students .students-table tbody td{
+ color:#173b58!important;
+ border-bottom-color:rgba(41,82,103,.17)!important;
+ background:transparent!important;
+}
+#students .students-table tbody td::before{
+ color:#536d7c!important;
+}
+#students .students-table .student-value{
+ border-color:#a9c1cb!important;
+ background:linear-gradient(135deg,#c8dce5 0%,#dce9ee 100%)!important;
+ color:#173b58!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 2px 7px rgba(18,54,75,.07)!important;
+}
+#students .students-table .student-primary-cell .student-name{
+ color:#173b58!important;
+ background:transparent!important;
+}
+#students .students-table .student-primary-cell .student-name-value{
+ border:1px solid #8faebb!important;
+ background:linear-gradient(120deg,#b7d2de 0%,#c9dfe7 55%,#e0ebef 100%)!important;
+ color:#103a54!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 5px 13px rgba(18,54,75,.12)!important;
+}
+@media(max-width:700px){
+ #students .students-table tbody tr{border-radius:20px!important}
+ #students .students-table tbody td:not(.student-primary-cell):not(.student-actions-cell){
+  border-bottom-color:rgba(41,82,103,.17)!important;
+ }
+ #students .students-table tbody td.student-primary-cell::before{
+  color:#4d7182!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #students .students-table tbody tr{transition:none!important}
+}
+@media print{
+ #students .students-table tbody tr,
+ #students .students-table .student-value,
+ #students .students-table .student-primary-cell .student-name-value{
+  background:#fff!important;color:#111!important;box-shadow:none!important;border-color:#bbb!important;
+ }
+ #students .students-table tbody td::before{color:#333!important}
+}
+</style>
+
+
+<style id="mushrifi-unified-surface-stage56">
+/* Stage 56 — unify pale UI surfaces across Mushrifi while keeping print paper white. */
+.page{
+ --surface:#0b273a;
+ --surface-soft:#0e3046;
+ --card:#0d2d43;
+ --line:rgba(99,230,255,.22);
+ --ink:#eaf7fc;
+ --muted:#a8c6d5;
+ --navy:#dff5ff;
+ --blue:#63e6ff;
+}
+
+/* Shared cards, forms, summaries, lists, and embedded panels. */
+.page :is(
+ .followup-card,.rate-card,.upcoming-item,.daily-student,.daily-section-chip,
+ .voice-panel,.voice-query-item,.voice-query-summary,.quick-voice-tile,.tile,
+ .global-student-search,.yesterday-absence-review,
+ .home-heading,.more-intro,.page-context-bar,.page-back-button,
+ .followup-tabs,.followup-tab,.settings-tabs,.settings-tab,
+ .mushrifi-workspace-nav,.mushrifi-workspace-choice,
+ .students-count,.student-directory-pagination button,
+ .student-followup-panel,.student-followup-form,.student-followup-item,
+ .student-followup-history,.student-followup-observation,.student-followup-advanced,
+ .student-followup-stage,.student-followup-status-pill,
+ .student-timeline-panel,.student-timeline-item,.student-timeline-stats button,
+ .student-timeline-badge,.student-profile-private-flags,.student-profile-private-flag,
+ .student-profile-nav,.student-profile-nav button,.student-profile-identity-grid>div,
+ .analytics-chart,.analytics-ranking,.analytics-date-controls,.analytics-summary-card,
+ .analytics-justification,.analytics-bucket,.analytics-bar-track,
+ .task-assistant-step,.task-assistant-result,.global-student-search-result,
+ .global-student-search-detail,.global-student-search-kpi,.global-student-search-last,
+ .yesterday-absence-item,.supervision-log-entry,.daily-section-chip,
+ .daily-today-grid .stat,.daily-followup-review-grid .stat,.smart-week-grid .stat,
+ .smart-followup-item,.home-monthly-grid .stat,.dashboard-today .stat,
+ .home-pulse-details,.student-profile-detail,
+ .agenda-month-day,.agenda-week-day,.agenda-event,.agenda-alternative-group,
+ .agenda-alternative-controls,.agenda-repeat-options,.agenda-notification-permission,
+ .agenda-reminder-options,.agenda-day-focus,.agenda-weekday,.agenda-day-chip,
+ .agenda-conflict-item,.csv-import-preview,.csv-import-sections,
+ .protected-backup-latest,.backup-count-table,.backup-count-head,.backup-count-row,
+ .backup-count-total,.backup-count-ok,.protected-backup-panel,.protected-backup-item,
+ .absence-review-center,.absence-review-card,.absence-review-stat,
+ .absence-review-meta span,.guardian-reception-entry,.monthly-occurrence-details,
+ .monthly-occurrence-dates span,.agenda-repeat-chip,.attendance-log>summary::before,
+ #docsRows .documents-table tbody tr,#violations .violations-table tbody tr,
+ #violations .viol-field,#violations .viol-student>.student-name,
+ .report-summary-item,.student-report-section>h2,.student-report-info-item,
+ .student-report-kpi,.student-report-statuses
+){
+ background:linear-gradient(145deg,rgba(13,49,70,.97),rgba(5,24,40,.985))!important;
+ border-color:rgba(99,230,255,.22)!important;
+ color:#eaf7fc!important;
+ box-shadow:inset 0 1px 0 rgba(225,250,255,.045),0 6px 18px rgba(0,0,0,.14)!important;
+}
+
+/* Keep secondary copy readable on the newly darkened surfaces. */
+.page :is(
+ .followup-card,.rate-card,.upcoming-item,.daily-student,.daily-section-chip,
+ .voice-panel,.voice-query-item,.voice-query-summary,.quick-voice-tile,
+ .home-heading,.more-intro,.page-context-bar,.followup-tabs,.followup-tab,
+ .settings-tabs,.settings-tab,.mushrifi-workspace-nav,.mushrifi-workspace-choice,
+ .student-followup-panel,.student-followup-form,.student-followup-item,
+ .student-followup-history,.student-followup-observation,.student-followup-advanced,
+ .student-timeline-panel,.student-timeline-item,.student-timeline-stats button,
+ .student-profile-private-flags,.student-profile-private-flag,.student-profile-nav,
+ .analytics-chart,.analytics-ranking,.analytics-date-controls,.analytics-summary-card,
+ .analytics-justification,.analytics-bucket,.task-assistant-step,.task-assistant-result,
+ .global-student-search-result,.global-student-search-detail,.global-student-search-kpi,
+ .global-student-search-last,.yesterday-absence-item,.supervision-log-entry,
+ .agenda-month-day,.agenda-week-day,.agenda-event,.agenda-alternative-group,
+ .agenda-alternative-controls,.agenda-repeat-options,.agenda-notification-permission,
+ .agenda-reminder-options,.agenda-day-focus,.agenda-weekday,.agenda-conflict-item,
+ .csv-import-preview,.protected-backup-latest,.backup-count-table,.backup-count-head,
+ .backup-count-row,.backup-count-total,.protected-backup-panel,.protected-backup-item,
+ .absence-review-center,.absence-review-card,.absence-review-stat,.guardian-reception-entry,
+ .monthly-occurrence-details
+) :is(p,small,.muted,label){
+ color:#a8c6d5!important;
+}
+.page :is(.followup-card,.rate-card,.upcoming-item,.daily-student,.voice-query-item,
+ .task-assistant-result,.global-student-search-result,.global-student-search-kpi,
+ .global-student-search-last,.student-followup-item,.student-timeline-item,
+ .smart-followup-item,.protected-backup-item,.agenda-event) strong,
+.page :is(.quick-voice-tile,.student-followup-heading,.student-timeline-heading) h3{
+ color:#eaf7fc!important;
+}
+.page :is(.student-directory-pagination button,.page-back-button,.students-count,
+ .followup-tab,.settings-tab,.mushrifi-workspace-choice,.student-profile-nav button){
+ color:#d7edf5!important;
+}
+
+/* Tabs and controls become deep glass controls; selected tabs keep a clear cyan signal. */
+.page :is(.followup-tabs,.settings-tabs,.mushrifi-workspace-nav){
+ background:rgba(3,18,31,.94)!important;
+ border-color:rgba(99,230,255,.2)!important;
+}
+.page :is(.followup-tab,.settings-tab,.mushrifi-workspace-choice,.student-profile-nav button,
+ .student-directory-pagination button,.page-back-button){
+ background:linear-gradient(145deg,#123b54,#09273c)!important;
+ border-color:rgba(99,230,255,.2)!important;
+ color:#d7edf5!important;
+}
+.page :is(.followup-tab.active,.settings-tab.active,
+ .mushrifi-workspace-choice[aria-pressed="true"],
+ .student-profile-nav button.active,.student-profile-nav button[aria-pressed="true"]){
+ background:linear-gradient(130deg,#126783,#0b405b)!important;
+ border-color:rgba(99,230,255,.62)!important;
+ color:#f2fcff!important;
+ box-shadow:inset 0 -2px 0 #46efda,0 0 15px rgba(99,230,255,.12)!important;
+}
+.page .students-count,.page .student-followup-stage,.page .student-followup-status-pill,
+.page .student-timeline-badge,.page .agenda-type,.page .agenda-priority,.page .agenda-status,
+.page .yesterday-absence-status,.page .absence-review-meta span{
+ background:rgba(99,230,255,.09)!important;
+ border-color:rgba(99,230,255,.23)!important;
+ color:#c9f1ff!important;
+}
+.page .attendance-log>summary::before,
+.page .home-secondary-disclosure>summary:after,
+.page .home-monthly-disclosure>summary:after,
+.page .home-pulse-details>summary:after{
+ background:rgba(99,230,255,.1)!important;
+ border-color:rgba(99,230,255,.22)!important;
+ color:#9cecff!important;
+}
+
+/* Schedule, analytics, backup and import sub-surfaces. */
+.page :is(.agenda-month-day.selected-day,.agenda-week-day.selected-day){
+ background:linear-gradient(135deg,rgba(20,105,133,.55),rgba(8,43,64,.96))!important;
+ border-color:#63e6ff!important;
+}
+.page .agenda-day-chip{background:rgba(99,230,255,.11)!important;color:#c8f1ff!important}
+.page :is(.agenda-type-summons,.agenda-priority-high,.agenda-priority-urgent){
+ background:rgba(170,83,42,.25)!important;color:#ffc39c!important;border-color:rgba(255,155,85,.35)!important;
+}
+.page .agenda-repeat-chip{background:rgba(39,132,91,.22)!important;color:#a9f0c9!important;border-color:rgba(70,239,154,.28)!important}
+.page .agenda-type-meeting{background:rgba(104,117,210,.22)!important;color:#d3d9ff!important}
+.page .agenda-type-task,.page .agenda-alternative-slot{
+ background:rgba(39,132,91,.22)!important;color:#a9f0c9!important;border-color:rgba(70,239,154,.28)!important;
+}
+.page .agenda-type-followup{background:rgba(143,105,177,.23)!important;color:#e4caff!important}
+.page .agenda-event.agenda-done,.page .backup-count-row[data-count-change="gain"],
+.page .backup-count-ok{
+ background:linear-gradient(145deg,rgba(20,83,66,.72),rgba(7,42,39,.94))!important;
+ color:#b4f2d2!important;border-color:rgba(70,239,154,.28)!important;
+}
+.page .backup-count-row[data-count-change="loss"],.page .backup-loss-notice,
+.page .agenda-conflict-item{
+ background:linear-gradient(145deg,rgba(105,48,44,.66),rgba(49,27,35,.96))!important;
+ color:#ffd0c8!important;border-color:rgba(255,131,118,.34)!important;
+}
+.page .backup-count-row[data-count-change="loss"] *,
+.page .backup-count-row[data-count-change="gain"] *,
+.page .backup-count-ok *,
+.page .backup-loss-notice *,
+.page .agenda-conflict-item *{color:inherit!important}
+.page .backup-count-head{color:#c9f1ff!important}
+.page .backup-count-total{color:#d8edf5!important}
+.page .agenda-conflict-focus{
+ background:rgba(109,75,34,.35)!important;color:#ffe2ad!important;
+ outline:2px solid rgba(214,160,83,.75)!important;
+}
+.page .agenda-alternative-slot{background:rgba(39,132,91,.24)!important}
+.page .analytics-bar-track{background:rgba(154,190,207,.16)!important}
+.page .analytics-integrity-note,.page .notice,.page .absence-draft-mark{
+ background:linear-gradient(145deg,rgba(91,69,31,.55),rgba(42,35,28,.96))!important;
+ border-color:rgba(214,180,107,.42)!important;color:#ffe4ad!important;
+}
+.page .absence-draft-mark *,.page .analytics-integrity-note *,.page .notice *{color:inherit!important}
+.page .student-followup-observation{border-right-color:#d6b46b!important}
+.page .student-followup-form select:disabled{
+ background:#102f43!important;color:#d7edf5!important;border-color:rgba(99,230,255,.24)!important;
+}
+#settings.page .panel[style*="background"]{
+ background:linear-gradient(145deg,rgba(13,49,70,.97),rgba(5,24,40,.985))!important;
+ border-color:rgba(99,230,255,.22)!important;color:#eaf7fc!important;
+}
+#settings.page .panel[style*="background"] h3,
+#settings.page .panel[style*="background"] p,
+#settings.page .panel[style*="background"] b{color:#d7edf5!important}
+
+/* Student directory card palette from Stage 55 is intentionally retained. */
+#students .students-table tbody tr,
+#students .students-table .student-value,
+#students .students-table .student-primary-cell .student-name-value{
+ /* Stage 55 arctic-blue identity cards remain as designed. */
+}
+
+/* Print/report paper is intentionally white; preserve the paper-like output. */
+@media print{
+ .page{
+  --surface:#fff;--surface-soft:#fff;--card:#fff;--line:#ccc;
+  --ink:#111;--muted:#333;--navy:#111;
+ }
+ .page :is(
+  .followup-card,.rate-card,.upcoming-item,.daily-student,.daily-section-chip,
+  .voice-panel,.voice-query-item,.voice-query-summary,.quick-voice-tile,
+  .home-heading,.more-intro,.page-context-bar,.page-back-button,
+  .student-followup-panel,.student-followup-form,.student-followup-item,
+  .student-followup-history,.student-followup-observation,.student-followup-advanced,
+  .student-timeline-panel,.student-timeline-item,.student-timeline-stats button,
+  .student-profile-private-flags,.student-profile-private-flag,.student-profile-nav,
+  .analytics-chart,.analytics-ranking,.analytics-date-controls,.analytics-summary-card,
+  .analytics-justification,.analytics-bucket,.task-assistant-step,.task-assistant-result,
+  .global-student-search-result,.global-student-search-detail,.global-student-search-kpi,
+  .global-student-search-last,.yesterday-absence-item,.supervision-log-entry,
+  .agenda-month-day,.agenda-week-day,.agenda-event,.agenda-alternative-group,
+  .agenda-alternative-controls,.agenda-repeat-options,.agenda-notification-permission,
+  .agenda-reminder-options,.agenda-day-focus,.agenda-weekday,.agenda-conflict-item,
+  .csv-import-preview,.protected-backup-latest,.backup-count-table,.backup-count-row,
+  .backup-count-head,.backup-count-total,.protected-backup-panel,.protected-backup-item,
+  .absence-review-center,.absence-review-card,.absence-review-stat,.guardian-reception-entry,
+  .monthly-occurrence-details,.agenda-repeat-chip,.notice,.analytics-integrity-note,.absence-draft-mark,
+  .backup-loss-notice,.agenda-conflict-focus,#docsRows .documents-table tbody tr,
+  #violations .violations-table tbody tr,#violations .viol-field,#violations .viol-student>.student-name,
+  .report-summary-item,.student-report-section>h2,
+  .student-report-info-item,.student-report-kpi,.student-report-statuses
+ ){
+  background:#fff!important;color:#111!important;border-color:#bbb!important;box-shadow:none!important;
+ }
+ .page :is(.student-followup-panel,.student-followup-form,.student-followup-item,
+  .student-timeline-panel,.student-timeline-item,.analytics-chart,.analytics-ranking,
+  .backup-count-table,.protected-backup-panel,.protected-backup-item,
+  .absence-review-center,.absence-review-card) *{color:#111!important}
+ .print-preview-paper,#mushrifiPrintPreview{background:#fff!important;color:#111!important}
+}
+</style>
+
+
+<style id="mushrifi-universal-surface-stage57">
+/* Stage 57 — finish the night-glass palette across remaining live surfaces. */
+@media screen {
+ :root{
+  --bg:#071522;
+  --ink:#eaf7fc;
+  --muted:#a8c6d5;
+  --line:rgba(99,230,255,.22);
+ }
+ body{
+  background:
+   radial-gradient(ellipse at 13% 0%,rgba(25,124,157,.18),transparent 42%),
+   linear-gradient(155deg,#071522 0%,#0a2031 55%,#081927 100%)!important;
+  color:#eaf7fc;
+ }
+ .page{color:#eaf7fc;color-scheme:dark}
+
+ /* Generic panels and small statistic cards that were still plain white. */
+ .page :is(.panel,.stat,.tile){
+  background:linear-gradient(145deg,#0d3045 0%,#092438 100%)!important;
+  border-color:rgba(99,230,255,.22)!important;
+  color:#eaf7fc!important;
+  box-shadow:inset 0 1px 0 rgba(225,250,255,.045),0 8px 22px rgba(0,0,0,.16)!important;
+ }
+ .page :is(.panel,.stat,.tile) :is(h1,h2,h3,h4,legend,summary){
+  color:#eaf7fc!important;
+ }
+ .page :is(.panel,.stat,.tile) :is(label,.muted,.hint,.help-text){
+  color:#a8c6d5!important;
+ }
+
+ .page label{color:#b9d5e1!important}
+ .page .muted{color:#a8c6d5!important}
+ /* Text entry surfaces: no more bright white fields in dark pages. */
+ .page input:not([type=checkbox]):not([type=radio]):not([type=range]),
+ .page select,
+ .page textarea,
+ .page .student-search{
+  background:linear-gradient(145deg,#092438,#0b2d42)!important;
+  color:#eaf7fc!important;
+  border:1px solid rgba(105,205,231,.34)!important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.2)!important;
+  color-scheme:dark;
+ }
+ .page input::placeholder,
+ .page textarea::placeholder,
+ .page .student-search::placeholder{
+  color:#91afbd!important;
+  opacity:1;
+ }
+ .page input:focus,
+ .page select:focus,
+ .page textarea:focus,
+ .page .student-search:focus{
+  outline:2px solid rgba(99,230,255,.35)!important;
+  outline-offset:1px;
+  border-color:#63e6ff!important;
+ }
+ .page input[type=checkbox],
+ .page input[type=radio]{accent-color:#46dcca}
+ .page select option{background:#0b273a;color:#eaf7fc}
+
+ /* Secondary actions and primary actions remain distinct and readable. */
+ .page .btn:not(.primary):not(.danger):not(.success){
+  background:linear-gradient(145deg,#153e55,#0d2b40)!important;
+  border:1px solid rgba(99,230,255,.24)!important;
+  color:#dff5ff!important;
+ }
+ .page .btn.primary{
+  background:linear-gradient(130deg,#087e91,#10516e)!important;
+  border:1px solid rgba(99,230,255,.58)!important;
+  color:#fff!important;
+  box-shadow:0 5px 14px rgba(4,92,116,.24)!important;
+ }
+ .page .btn.danger{
+  background:linear-gradient(135deg,#672e38,#3d202b)!important;
+  border:1px solid rgba(255,145,138,.36)!important;
+  color:#ffd8d5!important;
+ }
+ .page .btn.success{
+  background:linear-gradient(135deg,#17664f,#104235)!important;
+  border:1px solid rgba(100,229,175,.34)!important;
+  color:#c7ffe4!important;
+ }
+
+ /* Attendance and other data tables use a calm dark surface; student identity
+    cards keep their separate Stage 55 arctic-blue design. */
+ .page table:not(.students-table) thead th{
+  background:#12394f!important;
+  color:#eaf7fc!important;
+  border-color:rgba(99,230,255,.2)!important;
+ }
+ .page table:not(.students-table) tbody tr{
+  background:#0b2a3e!important;
+ }
+ .page table:not(.students-table) tbody tr:nth-child(even){
+  background:#0e3045!important;
+ }
+ .page table:not(.students-table) tbody td{
+  background:transparent!important;
+  color:#dceef5!important;
+  border-color:rgba(99,230,255,.14)!important;
+ }
+ .page .attendance-table tr{
+  background:linear-gradient(145deg,#0d3045,#092438)!important;
+  border-color:rgba(99,230,255,.22)!important;
+ }
+ .page .attendance-table td{
+  color:#eaf7fc!important;
+  border-bottom-color:rgba(99,230,255,.16)!important;
+ }
+ .page .attendance-table td::before{
+  color:#a8c6d5!important;
+ }
+
+ /* The fixed bottom navigation is outside .page, so theme it explicitly. */
+ #nav{
+  background:linear-gradient(145deg,rgba(7,25,40,.98),rgba(9,40,58,.98))!important;
+  border:1px solid rgba(99,230,255,.24)!important;
+  border-bottom:0!important;
+  box-shadow:0 -8px 26px rgba(0,0,0,.28)!important;
+  backdrop-filter:blur(14px);
+ }
+ #nav>button{
+  background:linear-gradient(145deg,#12374e,#0a263a)!important;
+  border:1px solid rgba(99,230,255,.16)!important;
+  color:#bcd8e4!important;
+ }
+ #nav>button.active{
+  background:linear-gradient(130deg,#087b8e,#104d69)!important;
+  border-color:rgba(99,230,255,.55)!important;
+  color:#fff!important;
+  box-shadow:inset 0 -2px 0 #46efda,0 0 13px rgba(70,220,218,.12)!important;
+ }
+ #nav>button:focus-visible{
+  outline:2px solid #63e6ff!important;
+  outline-offset:2px;
+ }
+
+
+ /* Finish two legacy pale components that carry more specific selectors. */
+ .page .monthly-occurrence-dates span{
+  background:linear-gradient(145deg,#12384f,#0a293d)!important;
+  border-color:rgba(99,230,255,.22)!important;
+  color:#b9d5e1!important;
+ }
+ #reportOutput .student-profile-hub .student-profile-identity-grid>div{
+  background:linear-gradient(145deg,#10334a,#0a263a)!important;
+  border-color:rgba(99,230,255,.22)!important;
+  color:#eaf7fc!important;
+ }
+ #reportOutput .student-profile-hub .student-profile-identity-grid>div>small{
+  color:#a8c6d5!important;
+ }
+ #reportOutput .student-profile-hub .student-profile-identity-grid>div>strong{
+  color:#eaf7fc!important;
+ }
+ #reportOutput .student-profile-hub .student-profile-private-flags{
+  background:linear-gradient(145deg,#10334a,#0a263a)!important;
+  border-color:rgba(99,230,255,.22)!important;
+  color:#eaf7fc!important;
+ }
+ #reportOutput .student-profile-hub .student-profile-private-flags-head strong{
+  color:#eaf7fc!important;
+ }
+ #reportOutput .student-profile-hub .student-profile-private-flags-head small,
+ #reportOutput .student-profile-hub .student-profile-private-flags-list .muted{
+  color:#a8c6d5!important;
+ }
+ #reportOutput .student-profile-hub .student-profile-private-flag{
+  background:linear-gradient(145deg,#12384f,#0a293d)!important;
+  border-color:rgba(99,230,255,.28)!important;
+  color:#c9f1ff!important;
+ }
+ /* Avoid bright mini-surfaces inside import and backup summaries. */
+ .page .csv-import-preview .stat,
+ .page .protected-backup-panel .stat,
+ .page .backup-count-table .stat{
+  background:linear-gradient(145deg,#0d3045,#092438)!important;
+  color:#eaf7fc!important;
+  border-color:rgba(99,230,255,.22)!important;
+ }
+
+ @media(max-width:520px){
+  #nav{border-radius:15px 15px 0 0!important}
+  #nav>button{font-size:11px;padding-inline:4px}
+ }
+ @media(prefers-reduced-motion:reduce){
+  #nav>button,.page .btn{transition:none!important}
+ }
+}
+</style>
+
 </head>
 <body>
 <header><div><h1 class="app-title">مُشرفي</h1><p class="school-info" id="schoolHeaderName">ثانوية الشيخ بوعمامة</p><p class="school-info school-location" id="schoolHeaderLocation">بوسكن – ولاية المدية</p><div class="credit-wrap"><span class="credit-name-wrap"><p class="credit" dir="ltr">ABDOUCHE HACENE</p><svg class="credit-name-glint" viewBox="0 0 360 48" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="mushrifi-glint-glow" x="-180%" y="-180%" width="460%" height="460%"><feGaussianBlur stdDeviation="2.4" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-name-trace" d="M 5 27 C 22 19 40 20 57 26 S 91 33 111 26 S 145 19 165 25 S 199 33 220 26 S 255 19 276 25 S 316 32 337 25 S 350 23 356 25" fill="none"/><g class="glint-point"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-name-trace"/></animateMotion><path d="M0-7 L2-2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2-2 Z"/><circle class="glint-core" r="2.1"/></g></svg></span><span class="credit-rule" aria-hidden="true"></span><span class="credit-signature-wrap"><img class="credit-signature" src="./signature-color.png" alt="إمضاء Abdouche Hacene"><svg class="credit-signature-glint" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="mushrifi-signature-halo"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".18" stop-color="#fff9d9" stop-opacity=".98"/><stop offset=".46" stop-color="#ffd36a" stop-opacity=".72"/><stop offset="1" stop-color="#ffc247" stop-opacity="0"/></radialGradient><filter id="mushrifi-signature-glow" x="-300%" y="-300%" width="700%" height="700%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="soft"/><feGaussianBlur in="SourceGraphic" stdDeviation="5.2" result="wide"/><feMerge><feMergeNode in="wide"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-signature-upper" d="M 12 144 C 55 144 109 146 162 150 S 278 159 332 145 C 386 133 438 111 449 79 C 461 45 440 20 405 17 C 362 14 339 43 331 81 C 325 107 325 130 325 151" fill="none"/><path id="mushrifi-signature-left" d="M 55 314 C 40 306 43 268 55 235 C 78 183 111 115 140 58 C 155 28 170 18 183 34 C 203 60 214 120 215 170 C 216 196 217 213 218 224" fill="none"/><path id="mushrifi-signature-middle" d="M 118 305 C 136 268 159 242 177 248 C 196 253 211 294 229 310 C 245 287 258 250 277 249 C 295 247 315 286 333 310 C 344 327 357 339 370 342 C 358 300 352 249 348 198 C 345 175 344 158 344 148" fill="none"/><path id="mushrifi-signature-sweep" d="M 42 309 C 100 308 164 309 224 310 C 302 311 383 306 454 302 C 471 301 477 306 463 319 C 430 344 382 364 332 385 C 264 415 195 445 131 468 C 108 478 91 469 92 449 C 94 417 108 369 128 311" fill="none"/><g class="glint-point signature-glint-point" data-glint="1"><animateMotion dur="6.6s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="2"><animateMotion dur="6.6s" begin="-2.2s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="3"><animateMotion dur="6.6s" begin="-4.4s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="4"><animateMotion dur="7.1s" begin="-0.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="5"><animateMotion dur="7.1s" begin="-4.35s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="6"><animateMotion dur="6.4s" begin="-0.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="7"><animateMotion dur="6.4s" begin="-3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="8"><animateMotion dur="7.4s" begin="-0.7s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="9"><animateMotion dur="7.4s" begin="-3.15s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="10"><animateMotion dur="7.4s" begin="-5.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g></svg></span></div>
@@ -2896,7 +3488,29 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
   </details>
  </div>
 </section>
- <section class="panel yesterday-absence-review" id="yesterdayAbsenceReview" aria-labelledby="yesterdayAbsenceHeading">
+ <section class="institution-pulse-radar" id="institutionPulseRadar" aria-labelledby="institutionPulseHeading">
+ <div class="institution-pulse-head">
+  <div class="institution-pulse-head-copy">
+   <span class="institution-pulse-kicker">LIVE SIGNAL · المرصد الأسبوعي</span>
+   <h3 id="institutionPulseHeading">نبض المؤسسة</h3>
+   <p>صورة حيّة لحركة الغياب والتأخر خلال الأيام السبعة الأخيرة، مع مقارنة بالأسبوع السابق. اختر أي يوم لتفحص سجلاته الأصلية.</p>
+  </div>
+  <div class="institution-pulse-orb" aria-hidden="true"><span></span></div>
+ </div>
+ <div class="institution-pulse-summary" aria-live="polite">
+  <div class="institution-pulse-metric"><small>السجلات خلال 7 أيام</small><strong id="institutionPulseWeeklyTotal">0</strong></div>
+  <div class="institution-pulse-metric" data-tone="absence"><small>غيابات مسجلة</small><strong id="institutionPulseAbsenceTotal">0</strong></div>
+  <div class="institution-pulse-metric" data-tone="late"><small>تأخرات مسجلة</small><strong id="institutionPulseLateTotal">0</strong></div>
+  <div class="institution-pulse-metric" data-tone="trend" id="institutionPulseTrendMetric" data-trend="steady"><small>مقارنة بالأسبوع السابق</small><strong id="institutionPulseTrend">لا تغيير</strong></div>
+ </div>
+ <div class="institution-pulse-chart-heading"><strong>توزيع الحركة يوماً بيوم</strong><small id="institutionPulseRange">آخر سبعة أيام</small></div>
+ <div class="institution-pulse-days" id="institutionPulseDays" role="group" aria-label="اختر يوماً لعرض سجلات الغياب والتأخر"></div>
+ <div class="institution-pulse-legend" aria-label="مفتاح الرسم"><span><i class="legend-absence"></i>غياب</span><span><i class="legend-late"></i>تأخر</span></div>
+ <div class="institution-pulse-section-heading"><strong>بوصلة الأقسام</strong><small>اختر قسمًا لتصفية سجلات اليوم المحدد</small></div>
+ <div class="institution-pulse-sections" id="institutionPulseSections" role="group" aria-label="تصفية سجلات المرصد بحسب القسم" aria-live="polite"><p class="empty">جارٍ تحليل توزيع الأقسام...</p></div>
+ <div class="institution-pulse-detail" id="institutionPulseDetail" aria-live="polite"><p class="empty">جارٍ إعداد المرصد الأسبوعي...</p></div>
+</section>
+<section class="panel yesterday-absence-review" id="yesterdayAbsenceReview" aria-labelledby="yesterdayAbsenceHeading">
  <div class="yesterday-absence-head">
   <div><span class="home-eyebrow">متابعة يومية</span><h2 id="yesterdayAbsenceHeading">غيابات الأمس — للمراجعة اليوم</h2>
    <p class="muted" id="yesterdayAbsenceDate">تظهر هنا غيابات اليوم السابق لتسوية التبرير ومراجعة السجل.</p></div>
@@ -3437,7 +4051,7 @@ h1,h2,h3,h4{font-family:Tahoma,"Noto Sans Arabic",system-ui,Arial,sans-serif}
 </div>
 <div class="settings-pane hidden" id="settings-pane-data" role="tabpanel">
 <div class="panel"><h2>إعدادات المؤسسة</h2><p class="muted">أدخل معلومات مؤسستك يدوياً، وستظهر في أعلى واجهة التطبيق مباشرة فوق اسمك وإمضائك المتحركين.</p><label for="schoolName">اسم المؤسسة</label><input id="schoolName" type="text" maxlength="120" placeholder="أدخل اسم المؤسسة"><label for="schoolLocation">الموقع (البلدية والولاية)</label><input id="schoolLocation" type="text" maxlength="120" placeholder="أدخل البلدية والولاية"><button class="btn primary" id="saveSettings">حفظ الإعدادات</button></div>
-<div class="panel"><h2>النسخ الاحتياطي</h2><p class="muted">يمكنك قراءة النسخة ومعاينة محتوياتها أولاً. لن تتغير بيانات الهاتف عند اختيار الملف أو قراءته.</p><p class="notice"><b>تنبيه مهم لحماية بياناتك:</b> تُحفظ بيانات التلاميذ وسجلات المتابعة محلياً ومشفّرة على هذا الهاتف، وصلاحية الترخيص ليست نسخة احتياطية. قبل حذف التطبيق أو الانتقال إلى هاتف آخر، صدّر نسخة احتياطية واحفظها في مكان خارجي آمن. بعد إعادة التثبيت اختر «قراءة نسخة احتياطية» لاسترجاعها، ولا تحذف النسخة القديمة إلا بعد التأكد من نجاح الاستعادة.</p><p class="notice"><b>خصوصية بيانات التلاميذ:</b> قد تتضمن النسخة الاحتياطية عنوان الولي وعلامات الخصوصية. ملف النسخة بصيغة JSON غير مشفّر بكلمة مرور؛ احفظه في مكان خاص وآمن، ولا ترسله إلى غير المخوّلين.</p><div id="backupHealthStatus" class="notice" role="status" aria-live="polite">حالة النسخ الاحتياطي: لم يُسجّل بعد تصدير نسخة مؤكدة. أنشئ نسخة واحفظها خارج الهاتف.</div><div class="protected-backup-panel" aria-labelledby="protectedBackupHeading"><h3 id="protectedBackupHeading">أرشيف الحماية المحلي المشفّر</h3><p class="muted">ينشئ التطبيق نسخة تلقائية يومياً، ويحفظ نقطة إضافية قبل الاستيراد أو الحذف. يحتفظ بآخر 7 نسخ في ملف منفصل ومشفّر بمفتاح Android Keystore. اختر نسخة لمعاينتها؛ لن تُستبدل بياناتك قبل مراجعة المعاينة وتأكيد الاستعادة.</p><div id="protectedBackupStatus" class="notice" role="status" aria-live="polite">جارٍ التحقق من أرشيف الحماية المحلي...</div><div class="actions"><button type="button" class="btn primary" id="createProtectedBackupNow">إنشاء نقطة حماية الآن</button><button type="button" class="btn" id="refreshProtectedBackups">تحديث قائمة النسخ</button></div><div id="protectedBackupsList" class="protected-backup-list" aria-live="polite"></div><small class="muted">هذه النسخ داخل مساحة التطبيق وعلى هذا الهاتف؛ لا تعتمد عليها وحدها عند حذف التطبيق أو الانتقال إلى هاتف آخر. احتفظ أيضاً بملف خارجي محفوظ في مكان آمن.</small></div><button class="btn primary" id="exportData">تصدير نسخة احتياطية</button> <button class="btn" id="importBackupNative" type="button">قراءة نسخة احتياطية</button><input id="importData" type="file" accept=".json,application/json,.txt,text/plain" hidden><div id="backupPreview" class="panel hidden" aria-live="polite"></div></div>
+<div class="panel"><h2>النسخ الاحتياطي</h2><p class="muted">يمكنك قراءة النسخة ومعاينة محتوياتها أولاً. لن تتغير بيانات الهاتف عند اختيار الملف أو قراءته.</p><p class="notice"><b>تنبيه مهم لحماية بياناتك:</b> تُحفظ بيانات التلاميذ وسجلات المتابعة محلياً ومشفّرة على هذا الهاتف، وصلاحية الترخيص ليست نسخة احتياطية. قبل حذف التطبيق أو الانتقال إلى هاتف آخر، صدّر نسخة احتياطية واحفظها في مكان خارجي آمن. بعد إعادة التثبيت اختر «قراءة نسخة احتياطية» لاسترجاعها، ولا تحذف النسخة القديمة إلا بعد التأكد من نجاح الاستعادة.</p><p class="notice"><b>خصوصية بيانات التلاميذ:</b> قد تتضمن النسخة الاحتياطية عنوان الولي وعلامات الخصوصية. ملف النسخة بصيغة JSON غير مشفّر بكلمة مرور؛ احفظه في مكان خاص وآمن، ولا ترسله إلى غير المخوّلين.</p><div id="backupHealthStatus" class="notice" role="status" aria-live="polite">حالة النسخ الاحتياطي: لم يُسجّل بعد تصدير نسخة مؤكدة. أنشئ نسخة واحفظها خارج الهاتف.</div><div class="protected-backup-panel" aria-labelledby="protectedBackupHeading"><h3 id="protectedBackupHeading">أرشيف الحماية المحلي المشفّر</h3><p class="muted">ينشئ التطبيق نسخة تلقائية يومياً، ويحفظ نقطة إضافية قبل الاستيراد أو الحذف. يحتفظ بآخر 7 نسخ في ملف منفصل ومشفّر بمفتاح Android Keystore. اختر نسخة لمعاينتها؛ لن تُستبدل بياناتك قبل مراجعة المعاينة وتأكيد الاستعادة.</p><div id="protectedBackupStatus" class="notice" role="status" aria-live="polite">جارٍ التحقق من أرشيف الحماية المحلي...</div><div class="actions"><button type="button" class="btn primary" id="createProtectedBackupNow">إنشاء نقطة حماية الآن</button><button type="button" class="btn" id="refreshProtectedBackups">تحديث قائمة النسخ</button></div><div id="protectedBackupLatestSummary" class="protected-backup-latest" role="status" aria-live="polite"><strong>آخر نسخة حماية</strong><p class="muted">جارٍ قراءة الأرشيف المشفّر والتحقق من أعداده...</p></div><div id="protectedBackupsList" class="protected-backup-list" aria-live="polite"></div><small class="muted">هذه النسخ داخل مساحة التطبيق وعلى هذا الهاتف؛ لا تعتمد عليها وحدها عند حذف التطبيق أو الانتقال إلى هاتف آخر. احتفظ أيضاً بملف خارجي محفوظ في مكان آمن.</small></div><button class="btn primary" id="exportData">تصدير نسخة احتياطية</button> <button class="btn" id="importBackupNative" type="button">قراءة نسخة احتياطية</button><input id="importData" type="file" accept=".json,application/json,.txt,text/plain" hidden><div id="backupPreview" class="panel hidden" aria-live="polite"></div></div>
 <div class="panel" id="undoLastDeletePanel" hidden><h2>التراجع عن آخر حذف أو استعادة</h2><p class="muted" id="undoLastDeleteStatus">لا توجد عملية حذف محفوظة للتراجع عنها حالياً.</p><button class="btn" id="undoLastDelete" type="button">التراجع عن آخر عملية</button><p class="muted">تُحفظ نقطة التراجع مشفّرة على الهاتف، وتبقى متاحة إلى أن تحفظ تعديلاً جديداً. عندها تُلغى تلقائياً حتى لا تُستبدل بيانات أحدث.</p></div>
 <details class="panel attendance-log destructive-data-tools"><summary><span>إجراء متقدم: حذف قائمة التلاميذ</span><span class="pill">نادر الاستخدام</span></summary><div class="destructive-data-content"><p class="notice"><b>تنبيه:</b> يحذف هذا الإجراء جميع ملفات التلاميذ من القائمة فقط. لا يحذف سجلات الغياب أو التأخر أو المخالفات أو الوثائق. تُنشأ نسخة احتياطية كاملة قبل التنفيذ؛ لا تستخدمه إلا عند الحاجة الفعلية.</p><button class="btn danger" id="clearStudents" type="button">حذف قائمة التلاميذ كاملة</button><p id="clearStudentsStatus" class="muted">لم يتم حذف القائمة.</p></div></details>
 <div class="panel"><h2>استيراد قائمة التلاميذ من ملف التفويج CSV</h2><p class="muted">يعتمد على أعمدة ورقة «القائمة الكاملة» في ملف التفويج: الفضاء، رقم المقعد، رقم التعريف، اللقب، الاسم، السنة، الشعبة، القسم. تُستعمل بيانات الفضاء ورقم المقعد للتعرّف على مصدر القائمة ولا تُسجّل كبيانات متابعة. يُنشأ القسم داخل التطبيق بصيغة السنة / الشعبة / رقم القسم حتى لا تختلط الأقسام المتشابهة أرقامها. يقبل الفاصلة أو الفاصلة المنقوطة أو الجدولة.</p><label class="btn">اختيار ملف CSV<input id="csvImport" type="file" accept=".csv,text/csv,*/*" hidden></label><div id="csvImportPreview" class="csv-import-preview hidden" aria-live="polite"></div><p id="csvImportStatus" class="muted">لن تتغير البيانات عند اختيار الملف؛ ستظهر معاينة قبل الاعتماد.</p></div>
@@ -4807,6 +5421,156 @@ function initAgendaControls(){
 initAgendaControls();
 
 
+let institutionPulseSelectedDate='';
+let institutionPulseSelectedSection='';
+function institutionPulseRecordSectionLabel(record){
+ const source=record&&typeof record==='object'?record:{};
+ const studentId=String(source.student||'').trim();
+ const linked=studentId&&typeof student==='function'?student(studentId):null;
+ const linkedLabel=linked&&typeof attendanceGroupLabel==='function'?attendanceGroupLabel(linked):'';
+ const fallback=source.class||source.studentClass||source.sectionLabel;
+ return String(linkedLabel||fallback||'قسم غير محدد').replace(/\s+/g,' ').trim()||'قسم غير محدد';
+}
+function buildInstitutionPulseSectionBreakdown(records,start,today){
+ const groups=new Map(),rows=Array.isArray(records)?records:[];
+ rows.forEach(record=>{
+  if(!record||typeof record!=='object')return;
+  const date=String(record.date||''),type=String(record.type||'').trim().replace(/\s+/g,'');
+  if(!smartDashboardValidDate(date)||date<start||date>today||(type!=='غياب'&&type!=='تأخر'))return;
+  const label=institutionPulseRecordSectionLabel(record);
+  let section=groups.get(label);
+  if(!section){section={label,absences:0,lateness:0,total:0};groups.set(label,section);}
+  if(type==='غياب')section.absences++;else section.lateness++;
+  section.total++;
+ });
+ return [...groups.values()].sort((a,b)=>b.total-a.total||a.label.localeCompare(b.label,'ar',{numeric:true}));
+}
+function filterInstitutionPulseRecordsBySection(records,sectionLabel){
+ const rows=Array.isArray(records)?records:[],label=String(sectionLabel||'').trim();
+ return label?rows.filter(record=>institutionPulseRecordSectionLabel(record)===label):rows.slice();
+}
+function buildInstitutionPulseModel(records,today){
+ const empty={ok:false,days:[],sections:[],currentAbsences:0,currentLateness:0,currentTotal:0,previousTotal:0,trendLabel:'—',trendLevel:'steady',peakLabel:'لا توجد حركة مسجلة',rangeLabel:'—'};
+ if(typeof smartDashboardValidDate!=='function'||!smartDashboardValidDate(today))return empty;
+ const rows=Array.isArray(records)?records:[],start=smartDashboardDateShift(today,-6),previousStart=smartDashboardDateShift(today,-13),previousEnd=smartDashboardDateShift(today,-7),byDate=new Map();
+ let previousTotal=0,currentAbsences=0,currentLateness=0;
+ for(let offset=-6;offset<=0;offset++){
+  const date=smartDashboardDateShift(today,offset);
+  byDate.set(date,{date,absences:0,lateness:0,total:0,records:[]});
+ }
+ rows.forEach(record=>{
+  if(!record||typeof record!=='object')return;
+  const date=String(record.date||''),type=String(record.type||'').trim().replace(/\s+/g,'');
+  if(!smartDashboardValidDate(date)||(type!=='غياب'&&type!=='تأخر'))return;
+  if(date>=previousStart&&date<=previousEnd){previousTotal++;return;}
+  if(date<start||date>today)return;
+  const day=byDate.get(date);if(!day)return;
+  if(type==='غياب'){day.absences++;currentAbsences++;}else{day.lateness++;currentLateness++;}
+  day.total++;day.records.push(record);
+ });
+ const days=[...byDate.values()];
+ days.forEach(day=>day.records.sort((a,b)=>String(a.studentName||'').localeCompare(String(b.studentName||''),'ar',{numeric:true})||String(a.id||'').localeCompare(String(b.id||''))));
+ const currentTotal=currentAbsences+currentLateness;
+ let trendLabel='لا تغيير',trendLevel='steady';
+ if(currentTotal>previousTotal){
+  trendLevel='more';trendLabel=previousTotal===0?'ظهرت سجلات هذا الأسبوع':('زيادة '+(currentTotal-previousTotal)+' سجل');
+ }else if(currentTotal<previousTotal){
+  trendLevel='less';trendLabel='انخفاض '+(previousTotal-currentTotal)+' سجل';
+ }
+ const peak=days.reduce((best,day)=>day.total>best.total?day:best,{total:0});
+ const labelDate=value=>{
+  const parts=String(value||'').split('-').map(Number),date=new Date(parts[0],parts[1]-1,parts[2],12);
+  return Number.isFinite(date.getTime())?new Intl.DateTimeFormat('ar-DZ',{weekday:'long',day:'numeric',month:'long'}).format(date):String(value||'');
+ };
+ const sections=buildInstitutionPulseSectionBreakdown(rows,start,today);
+ return {ok:true,days,sections,currentAbsences,currentLateness,currentTotal,previousTotal,trendLabel,trendLevel,peakLabel:peak.total?labelDate(peak.date):'لا توجد حركة مسجلة',rangeLabel:days.length?labelDate(start)+' – '+labelDate(today):'—'};
+}
+function renderInstitutionPulseRadar(today){
+ const root=$('#institutionPulseRadar');if(!root)return;
+ const model=buildInstitutionPulseModel(db.attendance,today);if(!model.ok)return;
+ const put=(id,value)=>{const node=$('#'+id);if(node)node.textContent=String(value);};
+ put('institutionPulseWeeklyTotal',model.currentTotal.toLocaleString('ar-DZ'));
+ put('institutionPulseAbsenceTotal',model.currentAbsences.toLocaleString('ar-DZ'));
+ put('institutionPulseLateTotal',model.currentLateness.toLocaleString('ar-DZ'));
+ put('institutionPulseTrend',model.trendLabel);
+ put('institutionPulseRange',model.rangeLabel);
+ const trendMetric=$('#institutionPulseTrendMetric');if(trendMetric)trendMetric.dataset.trend=model.trendLevel;
+ if(institutionPulseSelectedSection&&!model.sections.some(section=>section.label===institutionPulseSelectedSection))institutionPulseSelectedSection='';
+ const sectionNode=$('#institutionPulseSections');
+ if(sectionNode){
+  const maxSection=Math.max(1,...model.sections.map(section=>section.total));
+  const allPressed=!institutionPulseSelectedSection;
+  const allButton='<button type="button" class="institution-pulse-section" data-pulse-section="" aria-pressed="'+(allPressed?'true':'false')+'"><span class="institution-pulse-section-copy"><strong>كل الأقسام</strong><small>إجمالي سجلات الأسبوع</small></span><b>'+model.currentTotal.toLocaleString('ar-DZ')+'</b><span class="institution-pulse-section-bar"><i style="width:100%"></i></span></button>';
+  const sectionButtons=model.sections.map(section=>{
+   const pressed=section.label===institutionPulseSelectedSection,share=Math.max(3,Math.round(section.total/maxSection*100));
+   const summary=section.absences.toLocaleString('ar-DZ')+' غياب · '+section.lateness.toLocaleString('ar-DZ')+' تأخر';
+   return '<button type="button" class="institution-pulse-section" data-pulse-section="'+esc(section.label)+'" aria-pressed="'+(pressed?'true':'false')+'"><span class="institution-pulse-section-copy"><strong>'+esc(section.label)+'</strong><small>'+esc(summary)+'</small></span><b>'+section.total.toLocaleString('ar-DZ')+'</b><span class="institution-pulse-section-bar"><i style="width:'+share+'%"></i></span></button>';
+  }).join('');
+  sectionNode.innerHTML=model.sections.length?allButton+sectionButtons:'<p class="empty">لا توجد سجلات غياب أو تأخر مرتبطة بالأقسام خلال الأيام السبعة الأخيرة.</p>';
+ }
+ const max=Math.max(1,...model.days.map(day=>day.total));
+ if(!model.days.some(day=>day.date===institutionPulseSelectedDate)){
+  const latest=[...model.days].reverse().find(day=>day.total>0);
+  institutionPulseSelectedDate=latest?latest.date:today;
+ }
+ const dayLabel=value=>{const p=String(value||'').split('-').map(Number),date=new Date(p[0],p[1]-1,p[2],12);return Number.isFinite(date.getTime())?new Intl.DateTimeFormat('ar-DZ',{weekday:'short'}).format(date):String(value||'');};
+ const daysNode=$('#institutionPulseDays');
+ if(daysNode)daysNode.innerHTML=model.days.map(day=>{
+  const height=day.total?Math.max(7,Math.round(day.total/max*100)):0;
+  const absenceShare=day.absences,lateShare=day.lateness;
+  const parts=day.date.split('-');
+  const dayNumber=String(Number(parts[2]));
+  const label=dayLabel(day.date);
+  const pressed=day.date===institutionPulseSelectedDate;
+  return '<button type="button" class="institution-pulse-day" data-pulse-date="'+esc(day.date)+'" aria-pressed="'+(pressed?'true':'false')+'" aria-label="'+esc(day.date+' · '+day.total+' سجل · '+day.absences+' غياب · '+day.lateness+' تأخر')+'"><span class="institution-pulse-day-name">'+esc(label)+'</span><span class="institution-pulse-track"><span class="institution-pulse-stack" style="height:'+height+'%;--absence-share:'+absenceShare+';--lateness-share:'+lateShare+'"><span class="pulse-bar-absence"></span><span class="pulse-bar-late"></span></span></span><span class="institution-pulse-day-number">'+esc(dayNumber)+'</span><span class="institution-pulse-day-total">'+day.total.toLocaleString('ar-DZ')+'</span></button>';
+ }).join('');
+ const selected=model.days.find(day=>day.date===institutionPulseSelectedDate)||model.days[model.days.length-1];
+ const detail=$('#institutionPulseDetail');if(!detail||!selected)return;
+ const selectedLabel=selected.date;
+ const records=filterInstitutionPulseRecordsBySection(selected.records,institutionPulseSelectedSection);
+ const items=records.length?records.map(record=>{
+  const id=String(record.id||''),studentId=String(record.student||'');
+  const linked=studentId?student(studentId):null;
+  const studentLabel=linked?name(linked.id):String(record.studentName||'تلميذ غير مرتبط بملف مؤكد');
+  const group=linked?attendanceGroupLabel(linked):String(record.class||record.studentClass||record.sectionLabel||'قسم غير محدد');
+  const type=String(record.type||'').trim()==='تأخر'?'تأخر':'غياب';
+  const state=String(record.justified||'غير مبرر');
+  const duration=type==='تأخر'?(record.minutes!==undefined&&record.minutes!==''?String(record.minutes)+' دقيقة':(record.hours!==undefined&&record.hours!==''?String(record.hours)+' ساعة':'المدة غير مسجلة')):(record.hours!==undefined&&record.hours!==''?String(record.hours)+' ساعة':(record.fullDay?'اليوم كاملاً':'المدة غير مسجلة'));
+  const studentAction=linked?'<button type="button" class="btn small" data-pulse-student-id="'+esc(linked.id)+'">فتح ملف التلميذ</button>':'';
+  const recordAction=id?'<button type="button" class="btn small primary" data-pulse-record-id="'+esc(id)+'">عرض السجل الأصلي</button>':'';
+  return '<article class="institution-pulse-record"><div class="institution-pulse-record-copy"><strong>'+esc(studentLabel)+' · '+esc(type)+'</strong><small>'+esc(group)+' · '+esc(record.period||'فترة غير محددة')+' · '+esc(duration)+'</small><small>حالة التبرير: '+esc(state)+'</small></div><div class="institution-pulse-record-actions">'+studentAction+recordAction+'</div></article>';
+ }).join(''):'<p class="empty">لا توجد سجلات غياب أو تأخر في هذا اليوم. اختر يوماً آخر من الرسم.</p>';
+ detail.innerHTML='<div class="institution-pulse-detail-head"><div><strong>'+esc(selectedLabel)+'</strong><small> · '+records.length.toLocaleString('ar-DZ')+' سجل'+(institutionPulseSelectedSection?' · '+esc(institutionPulseSelectedSection):' · كل الأقسام')+'</small></div><small>المصدر: سجلات المتابعة المحفوظة</small></div><div class="institution-pulse-records">'+items+'</div>';
+}
+function openInstitutionPulseAttendanceRecord(recordId){
+ const id=String(recordId||''),record=db.attendance.find(item=>item&&String(item.id||'')===id);
+ if(!record){alert('لم يعد السجل موجوداً في قاعدة البيانات. حدّث المرصد وحاول مجدداً.');return false;}
+ const rows=orderedRecords('attendance','date-desc'),index=rows.findIndex(item=>String(item.id||'')===id);
+ if(index<0){alert('تعذر تحديد موضع السجل في القائمة. لم تتغير أي بيانات.');return false;}
+ attendanceLogPage=Math.floor(index/ATTENDANCE_LOG_PAGE_SIZE);
+ showMushrifiWorkspace('attendance','history');
+ go('attendance');
+ const row=document.querySelector('tr[data-att-id="'+CSS.escape(id)+'"]');
+ if(row){row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('daily-task-focus');}
+ return true;
+}
+$('#institutionPulseDays')?.addEventListener('click',event=>{
+ const button=event.target&&event.target.closest?event.target.closest('[data-pulse-date]'):null;if(!button)return;
+ institutionPulseSelectedDate=String(button.dataset.pulseDate||'');renderInstitutionPulseRadar(dateISO());
+});
+$('#institutionPulseSections')?.addEventListener('click',event=>{
+ const button=event.target&&event.target.closest?event.target.closest('[data-pulse-section]'):null;if(!button)return;
+ institutionPulseSelectedSection=String(button.dataset.pulseSection||'').trim();
+ renderInstitutionPulseRadar(dateISO());
+});
+$('#institutionPulseDetail')?.addEventListener('click',event=>{
+ const profile=event.target&&event.target.closest?event.target.closest('[data-pulse-student-id]'):null;
+ if(profile){window.studentHistory(String(profile.dataset.pulseStudentId||''));return;}
+ const record=event.target&&event.target.closest?event.target.closest('[data-pulse-record-id]'):null;
+ if(record)openInstitutionPulseAttendanceRecord(record.dataset.pulseRecordId||'');
+});
+
+
 function smartDashboardDateShift(value,offset){const m=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return '';const y=Number(m[1]),mo=Number(m[2]),d=Number(m[3]),date=new Date(y,mo-1,d,12);if(date.getFullYear()!==y||date.getMonth()!==mo-1||date.getDate()!==d)return '';date.setDate(date.getDate()+Number(offset||0));return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');}
 function smartDashboardValidDate(v){const s=String(v||'');return /^\d{4}-\d{2}-\d{2}$/.test(s)&&smartDashboardDateShift(s,0)===s;}
 function smartDashboardMonthWindows(today){
@@ -5606,6 +6370,7 @@ if(activePage==='home'){
  // The immutable-by-commit home snapshot avoids repeated full-history scans while navigating.
  renderSmartDashboard(overview.date,overview.monthly);
  renderAttendancePatternInsights(overview.patterns);
+ renderInstitutionPulseRadar(overview.date);
  const leadership=getHomeLeadershipSnapshot(overview.date,Date.now());
  renderHomeLeadershipPulse(leadership.daily,leadership.date,leadership.now);
  renderDailyFollowupDashboard(leadership.date,leadership.now,leadership.daily);
@@ -7735,16 +8500,35 @@ function createLocalProtectedSnapshot(reason,id){
  }catch(error){return {ok:false,error:error&&error.message?error.message:'تعذر الاتصال بأرشيف الحماية.'};}
 }
 function refreshProtectedBackupSnapshots(){
- const status=$('#protectedBackupStatus'),list=$('#protectedBackupsList');
+ const status=$('#protectedBackupStatus'),list=$('#protectedBackupsList'),latestBox=$('#protectedBackupLatestSummary');
  if(!status||!list)return;
  if(!isAndroidApp||!window.AndroidBridge||typeof AndroidBridge.listProtectedBackupSnapshots!=='function'){
   status.textContent='أرشيف الحماية المشفّر متاح داخل تطبيق Android فقط.';
-  list.innerHTML='<p class="muted">صدّر نسخة خارجية يدوياً للاحتفاظ ببياناتك خارج التطبيق.</p>';return;
+  if(latestBox)latestBox.textContent='تتوفر النسخ المشفّرة داخل تطبيق Android؛ صدّر نسخة خارجية للاحتفاظ بها خارج الهاتف.';
+  list.innerHTML='<p class="muted">صدّر نسخة احتياطية خارجية يدوياً للاحتفاظ ببياناتك خارج التطبيق.</p>';return;
  }
  try{
   const snapshots=JSON.parse(String(AndroidBridge.listProtectedBackupSnapshots()||'[]'));
   if(!Array.isArray(snapshots))throw new Error('صيغة قائمة النسخ غير صالحة.');
+  const latest=snapshots.length?snapshots[0]:null;
   status.textContent='عدد نقاط الحماية المحفوظة: '+snapshots.length+' من 7. '+(snapshots.length?'يمكن معاينة أي نقطة قبل الاستعادة.':'سيُنشئ التطبيق أول نسخة تلقائياً عند وجود بيانات.');
+  if(latestBox){
+   if(!latest)latestBox.innerHTML='<strong>آخر نسخة حماية محلية</strong><p class="muted">لا توجد نسخة مشفّرة محفوظة بعد. أنشئ نقطة حماية الآن.</p>';
+   else{
+    const when=Number(latest.createdAt||0),date=when?new Date(when).toLocaleString('ar-DZ'):'وقت غير محدد';
+    let latestDetail='<p class="muted">تعذر فتح محتوى أحدث نقطة للتحقق من أعدادها. لا تعتمد عليها قبل إعادة الفحص.</p>';
+    try{
+     const raw=AndroidBridge.readProtectedBackupSnapshot(String(latest.id||''));
+     if(!raw)throw new Error('فشل فك تشفير أحدث نقطة أو التحقق من بصمتها.');
+     const archived=JSON.parse(String(raw)),comparison=buildBackupRestoreComparison(archived,db);
+     const currentLess=comparison.losses.filter(row=>row.key!=='auditLog');
+     const countWords=comparison.rows.filter(row=>row.key!=='auditLog').map(row=>'<span><b>'+esc(row.label)+'</b>: '+row.before.toLocaleString('ar-DZ')+' في النسخة · '+row.after.toLocaleString('ar-DZ')+' حالياً</span>').join('');
+     const warning=currentLess.length?'<p class="notice backup-loss-notice">رُصدت أعداد أقل حالياً من أحدث نسخة حماية في: '+currentLess.map(row=>esc(row.label)+' ('+row.before+' ← '+row.after+')').join('، ')+'. قد يكون ذلك بسبب حذف مقصود أو نقص يحتاج فحصاً قبل أي استعادة.</p>':'<p class="backup-count-ok">لم يظهر انخفاض في أعداد التلاميذ أو السجلات الأساسية مقارنة بأحدث نقطة حماية.</p>';
+     latestDetail='<div class="backup-latest-counts">'+countWords+'</div>'+warning;
+    }catch(error){latestDetail='<p class="notice backup-loss-notice">تعذر التحقق من محتوى أحدث نقطة حماية: '+esc(error&&error.message||'خطأ غير معروف')+'. احتفظ بالنسخ الأخرى ولا تحذف التطبيق.</p>';}
+    latestBox.innerHTML='<div class="backup-latest-heading"><div><strong>آخر نسخة حماية محلية مؤكدة</strong><small>'+esc(date)+' · '+esc(latest.reason||'نسخة حماية')+'</small></div><span class="pill">الأحدث</span></div>'+latestDetail;
+   }
+  }
   list.innerHTML=snapshots.length?snapshots.map(item=>{
    const when=Number(item.createdAt||0),date=when?new Date(when).toLocaleString('ar-DZ'):'وقت غير محدد';
    const size=Number(item.payloadBytes||0),sizeLabel=size>=1048576?(size/1048576).toFixed(1)+' ميغابايت':Math.max(1,Math.round(size/1024))+' كيلوبايت';
@@ -7752,6 +8536,7 @@ function refreshProtectedBackupSnapshots(){
   }).join(''):'<p class="muted">لا توجد نقاط حماية محلية حتى الآن.</p>';
  }catch(error){
   status.textContent='تعذر قراءة قائمة نقاط الحماية. لم تُحذف أي نسخة.';
+  if(latestBox)latestBox.textContent='تعذر التحقق من آخر نسخة حماية.';
   list.innerHTML='<p class="muted">أعد المحاولة بعد فحص قاعدة البيانات.</p>';
  }
 }
@@ -8001,10 +8786,15 @@ function showBackupPreview(data,bytes){
  const late=attendance.filter(x=>String(x.type||'').replace(/\\s/g,'')==='تأخر').length;
  const summons=documents.filter(x=>String(x.type||'').includes('استدعاء')).length;
  const currentCounts={students:db.students.length,attendance:db.attendance.length,documents:db.documents.length,violations:db.violations.length,agenda:Array.isArray(db.agenda)?db.agenda.length:0,followups:Array.isArray(db.followups)?db.followups.length:0,guardianReceptions:Array.isArray(db.guardianReceptions)?db.guardianReceptions.length:0,absenceReviews:Array.isArray(db.absenceReviews)?db.absenceReviews.length:0};
- const incomingCounts={students:students.length,attendance:attendance.length,documents:documents.length,violations:violations.length,agenda:Array.isArray(data.agenda)?data.agenda.length:(Array.isArray(db.agenda)?db.agenda.length:0),followups:Array.isArray(data.followups)?data.followups.length:(Array.isArray(db.followups)?db.followups.length:0),guardianReceptions:Array.isArray(data.guardianReceptions)?data.guardianReceptions.length:(Array.isArray(db.guardianReceptions)?db.guardianReceptions.length:0),absenceReviews:Array.isArray(data.absenceReviews)?absenceReviews.length:(Array.isArray(db.absenceReviews)?db.absenceReviews.length:0)};
- const reducedKeys=Object.keys(currentCounts).filter(k=>incomingCounts[k]<currentCounts[k]);
- const currentSummary=`التلاميذ: ${currentCounts.students} · الغياب والتأخر: ${currentCounts.attendance} · الوثائق: ${currentCounts.documents} · المخالفات: ${currentCounts.violations} · الأجندة: ${currentCounts.agenda} · المتابعات التربوية: ${currentCounts.followups} · استقبال الأولياء: ${currentCounts.guardianReceptions} · معالجة الغيابات: ${currentCounts.absenceReviews}`;
- const reducedWarning=reducedKeys.length?'<p class="notice"><b>تنبيه مهم:</b> تحتوي النسخة المختارة على سجلات أقل من الموجودة حالياً في الهاتف في بعض الأقسام. راجع الأعداد أدناه وتأكد من أنك اخترت النسخة الصحيحة قبل الاستعادة.</p>':'';
+ const incomingCounts={students:students.length,attendance:attendance.length,documents:documents.length,violations:violations.length,agenda:Array.isArray(data.agenda)?data.agenda.length:(Array.isArray(db.agenda)?db.agenda.length:0),followups:Array.isArray(data.followups)?data.followups.length:(Array.isArray(db.followups)?db.followups.length:0),guardianReceptions:Array.isArray(data.guardianReceptions)?data.guardianReceptions.length:(Array.isArray(db.guardianReceptions)?db.guardianReceptions.length:0),absenceReviews:Array.isArray(data.absenceReviews)?data.absenceReviews.length:(Array.isArray(db.absenceReviews)?db.absenceReviews.length:0)};
+ const comparison=buildBackupRestoreComparison(db,data);
+ const reducedKeys=comparison.losses.filter(row=>row.key!=='auditLog').map(row=>row.key);
+ const countRows=comparison.rows.filter(row=>row.key!=='auditLog').map(row=>{
+  const deltaLabel=row.delta===0?'دون تغيير':(row.delta>0?'زيادة +':'نقص ')+Math.abs(row.delta).toLocaleString('ar-DZ');
+  return '<div class="backup-count-row" data-count-change="'+(row.delta<0?'loss':row.delta>0?'gain':'same')+'"><strong>'+esc(row.label)+'</strong><span>'+row.before.toLocaleString('ar-DZ')+'</span><span>'+row.after.toLocaleString('ar-DZ')+'</span><b>'+esc(deltaLabel)+'</b></div>';
+ }).join('');
+ const currentSummary='<div class="backup-count-table" role="table" aria-label="مقارنة أعداد البيانات قبل وبعد الاستعادة"><div class="backup-count-row backup-count-head" role="row"><strong>القسم</strong><span>قبل</span><span>بعد</span><b>الفارق</b></div>'+countRows+'</div><p class="backup-count-total">مجموع السجلات التشغيلية: '+comparison.recordsBefore.toLocaleString('ar-DZ')+' قبل الاستعادة · '+comparison.recordsAfter.toLocaleString('ar-DZ')+' بعدها. عدد ملفات التلاميذ: '+comparison.studentsBefore+' ← '+comparison.studentsAfter+'.</p>';
+ const reducedWarning=reducedKeys.length?'<p class="notice backup-loss-notice"><b>تنبيه حماية:</b> النسخة المختارة تحتوي على أعداد أقل من الهاتف في: '+comparison.losses.filter(row=>row.key!=='auditLog').map(row=>esc(row.label)+' ('+row.before+' ← '+row.after+')').join('، ')+'. لن يُسمح بالاستعادة قبل تأكيد كتابي صريح.</p>':'<p class="backup-count-ok">لم يظهر انخفاض في أعداد القوائم مقارنة بالبيانات الحالية.</p>';
  const agendaRecoveryNote=pendingBackupInfo&&pendingBackupInfo.agendaMissingInBackup?'<p class="notice"><b>الأجندة:</b> النسخة المختارة قديمة ولا تحتوي على قسم الأجندة؛ احتفظ التطبيق بمواعيد الأجندة الموجودة حالياً على هذا الهاتف بدلاً من حذفها.</p>':'';
  const followupRecoveryNote=pendingBackupInfo&&pendingBackupInfo.followupsMissingInBackup?'<p class="notice"><b>سجل المتابعة التربوية:</b> النسخة المختارة لا تحتوي على هذا السجل؛ سيحتفظ التطبيق بالمتابعات الموجودة حالياً على الهاتف بدلاً من حذفها.</p>':'';
  const guardianReceptionRecoveryNote=pendingBackupInfo&&pendingBackupInfo.guardianReceptionsMissingInBackup?'<p class="notice"><b>دفتر استقبال الأولياء:</b> النسخة المختارة أقدم ولا تحتوي على هذا الدفتر؛ سيحتفظ التطبيق بسجلات الاستقبال الموجودة حالياً على الهاتف بدلاً من حذفها.</p>':'';
@@ -8035,11 +8825,11 @@ function showBackupPreview(data,bytes){
  '<div class="stat"><small>المخالفات</small><strong>'+violations.length+'</strong></div>'+
  '<div class="stat"><small>مواعيد الأجندة</small><strong>'+agenda.length+'</strong></div>'+
  '<div class="stat"><small>المتابعات التربوية</small><strong>'+followups.length+'</strong></div><div class="stat"><small>استقبالات الأولياء</small><strong>'+guardianReceptions.length+'</strong></div><div class="stat"><small>معالجة الغيابات</small><strong>'+absenceReviews.length+'</strong></div></div>'+
- '<h4>مقارنة مع بيانات الهاتف الحالية</h4><p>'+currentSummary+'</p>'+reducedWarning+manifestNote+agendaRecoveryNote+followupRecoveryNote+guardianReceptionRecoveryNote+absenceReviewRecoveryNote+recoveryNote+integrityNote+
+ '<h4>مقارنة أعداد البيانات قبل وبعد الاستعادة</h4>'+currentSummary+reducedWarning+manifestNote+agendaRecoveryNote+followupRecoveryNote+guardianReceptionRecoveryNote+absenceReviewRecoveryNote+recoveryNote+integrityNote+
  '<p><b>تفصيل الغياب:</b> '+abs+' غياب، '+late+' تأخر.</p><p><b>الاستدعاءات:</b> '+summons+'</p>'+
  '<p><b>الأقسام:</b> '+(classText||'لا توجد بيانات أقسام')+'</p><p><b>الصفات:</b> '+(attrText||'لا توجد بيانات صفات')+'</p>'+
  '<h4>عينة من أسماء التلاميذ</h4><ul>'+(sample||'<li>لا توجد أسماء في النسخة</li>')+'</ul>'+
- '<p class="notice">استعادة هذه النسخة ستستبدل البيانات الحالية على الهاتف ببيانات الملف. احتفظ بنسخة من بيانات الهاتف الحالية قبل المتابعة.</p>'+
+ '<p class="notice">قبل الاستعادة سينشئ مُشرِفي نقطة حماية مشفّرة من البيانات الحالية داخل أرشيف مستقل، ويحفظ نقطة تراجع. إذا فشل إنشاء نقطة الحماية ستُلغى العملية دون استبدال البيانات.</p>'+
  '<div class="actions"><button class="btn primary" id="restoreBackupNow" type="button">استعادة هذه النسخة</button><button class="btn" id="cancelBackupPreview" type="button">إلغاء</button></div>';
  box.classList.remove('hidden');
  $('#restoreBackupNow').onclick=restorePendingBackup;
@@ -8144,6 +8934,26 @@ function backupPayloadCounts(data){
  for(const key of keys)counts[key]=Array.isArray(data&&data[key])?data[key].length:null;
  return counts;
 }
+const BACKUP_RESTORE_COUNT_FIELDS=[
+ ['students','ملفات التلاميذ'],['attendance','سجلات الغياب والتأخر'],['documents','الوثائق والاستدعاءات'],['violations','المخالفات'],['agenda','مواعيد الأجندة'],['followups','المتابعات التربوية'],['supervisionLogs','مهام الإشراف'],['guardianReceptions','استقبال الأولياء'],['absenceReviews','معالجة الغيابات'],['auditLog','سجل العمليات']
+];
+function buildBackupRestoreComparison(currentData,incomingData){
+ const before=backupPayloadCounts(currentData||{}),after=backupPayloadCounts(incomingData||{});
+ const rows=BACKUP_RESTORE_COUNT_FIELDS.map(([key,label])=>{
+  const beforeCount=Number.isFinite(Number(before[key]))?Number(before[key]):0;
+  const afterCount=Number.isFinite(Number(after[key]))?Number(after[key]):0;
+  return {key,label,before:beforeCount,after:afterCount,delta:afterCount-beforeCount};
+ });
+ const operational=rows.filter(row=>row.key!=='students'&&row.key!=='auditLog'),sum=(items,field)=>items.reduce((total,row)=>total+row[field],0);
+ return {rows,losses:rows.filter(row=>row.delta<0),gains:rows.filter(row=>row.delta>0),studentsBefore:before.students||0,studentsAfter:after.students||0,recordsBefore:sum(operational,'before'),recordsAfter:sum(operational,'after'),recordDelta:sum(operational,'after')-sum(operational,'before')};
+}
+function verifyPersistedBackupCounts(expectedData,persistedData){
+ if(!expectedData||!persistedData)return {ok:false,mismatches:[{key:'database',label:'قاعدة البيانات',expected:0,actual:0}]};
+ const expected=backupPayloadCounts(expectedData),actual=backupPayloadCounts(persistedData),keys=BACKUP_RESTORE_COUNT_FIELDS.map(row=>row[0]).filter(key=>key!=='auditLog');
+ const mismatches=keys.filter(key=>(Number(expected[key])||0)!==(Number(actual[key])||0)).map(key=>({key,label:(BACKUP_RESTORE_COUNT_FIELDS.find(row=>row[0]===key)||[key,key])[1],expected:Number(expected[key]||0),actual:Number(actual[key]||0)}));
+ return {ok:mismatches.length===0,mismatches};
+}
+
 function backupUtf8ByteLength(value){
  return unescape(encodeURIComponent(String(value??''))).length;
 }
@@ -8285,9 +9095,16 @@ async function importBackupText(raw,bytes){
 let restoreInProgress=false;
 function restorePendingBackup(){
  if(!pendingBackupData||restoreInProgress)return;
- if(!confirm('هل تريد استعادة النسخة التي تمت معاينتها؟ سيتم استبدال البيانات الحالية على هذا الهاتف. ننصح بتصدير نسخة حالية أولاً.'))return;
+ const comparison=buildBackupRestoreComparison(db,pendingBackupData);
+ const losses=comparison.losses.filter(row=>row.key!=='auditLog');
+ if(losses.length){
+  const lossSummary=losses.map(row=>row.label+': '+row.before+' ← '+row.after).join('، ');
+  const accepted=prompt('اكتشف مُشرِفي انخفاضاً في أعداد بعض البيانات:\\n'+lossSummary+'\\n\\nلن تتم الاستعادة إلا بعد كتابة العبارة التالية كما هي:\\nأوافق على الاستعادة مع انخفاض السجلات');
+  if(accepted!=='أوافق على الاستعادة مع انخفاض السجلات'){alert('أُلغيت الاستعادة لأن تأكيد انخفاض السجلات لم يكتمل. بقيت البيانات الحالية دون تغيير.');return;}
+ }
+ if(!confirm('هل تريد استعادة النسخة التي تمت معاينتها؟ سيحفظ مُشرِفي نقطة حماية مشفّرة للبيانات الحالية أولاً، ثم يتحقق من أعداد البيانات بعد الحفظ.'))return;
  if(!confirm('تأكيد أخير: هل توافق على استبدال بيانات الهاتف بالنسخة التي تمت معاينتها؟'))return;
- if(!saveUndoSnapshot('استبدال البيانات عند استعادة نسخة احتياطية'))return;
+ if(!saveUndoSnapshot('قبل الاستعادة · '+db.students.length+' تلميذ · '+(db.attendance.length+db.documents.length+db.violations.length+(db.agenda?.length||0)+(db.followups?.length||0))+' سجل'))return;
  restoreInProgress=true;
  const restoreButton=$('#restoreBackupNow');
  if(restoreButton){restoreButton.disabled=true;restoreButton.textContent='جارٍ حفظ النسخة واستبدال البيانات...';}
@@ -8304,6 +9121,32 @@ function restorePendingBackup(){
    db=oldDb;resetRestoreState();refreshUndoPanel();render();
    alert('تعذر حفظ النسخة المستوردة؛ بقيت البيانات السابقة كما هي، وتم الإبقاء على نقطة الاسترجاع المشفّرة تحسباً لأي تعثر في التخزين. لا تحذف التطبيق.');return;
   }
+  let persistedDatabase=null,verification={ok:false,mismatches:[{label:'قاعدة البيانات',expected:0,actual:0}]};
+  try{
+   const persistedRaw=isAndroidApp?String(AndroidBridge.loadDatabase()||''):String(localStorage.getItem(DBKEY)||'');
+   if(!persistedRaw||persistedRaw==='!MUSHRIFI_DB_ERROR!')throw new Error('تعذرت إعادة قراءة قاعدة البيانات المحفوظة.');
+   persistedDatabase=parseMushrifiDatabase(persistedRaw);
+   verification=verifyPersistedBackupCounts(db,persistedDatabase);
+  }catch(verifyError){
+   verification={ok:false,mismatches:[{label:'إعادة القراءة بعد الحفظ',expected:1,actual:0,error:String(verifyError&&verifyError.message||'تعذر التحقق')}]};
+  }
+  if(!verification.ok){
+   db=oldDb;
+   preserveUndoOnNextSave=true;
+   const rollbackSaved=save({restore:true});
+   let rollbackVerified=false;
+   if(rollbackSaved){
+    try{
+     const rollbackRaw=isAndroidApp?String(AndroidBridge.loadDatabase()||''):String(localStorage.getItem(DBKEY)||'');
+     if(rollbackRaw&&rollbackRaw!=='!MUSHRIFI_DB_ERROR!')rollbackVerified=verifyPersistedBackupCounts(oldDb,parseMushrifiDatabase(rollbackRaw)).ok;
+    }catch(_){}
+   }
+   resetRestoreState();refreshUndoPanel();render();
+   pendingBackupData=null;pendingBackupInfo=null;$('#backupPreview').classList.add('hidden');$('#backupPreview').innerHTML='';
+   const detail=verification.mismatches.map(item=>item.label+': المتوقع '+item.expected+'، المحفوظ '+item.actual).join(' · ');
+   alert((rollbackVerified?'اكتشف مُشرِفي اختلافاً بعد الاستعادة، فأوقف العملية وأعاد البيانات السابقة بنجاح. ':'اكتشف مُشرِفي اختلافاً بعد الاستعادة. ')+detail+'. '+(rollbackVerified?'نقطة الحماية المشفّرة محفوظة أيضاً.':'تعذر تأكيد الرجوع التلقائي؛ لا تغلق التطبيق ولا تحذف بياناته. استخدم نقطة التراجع المشفّرة بعد الفحص.'));
+   return;
+  }
  }catch(err){
   db=oldDb;resetRestoreState();refreshUndoPanel();render();
   alert('تعذرت عملية الاستعادة قبل اكتمال الحفظ؛ بقيت البيانات السابقة كما هي ونقطة الاسترجاع المشفّرة محفوظة. '+(err&&err.message?err.message:''));return;
@@ -8312,7 +9155,8 @@ function restorePendingBackup(){
  resetRestoreState();
  if(window.AndroidBridge&&typeof AndroidBridge.clearSummonsReminders==='function')AndroidBridge.clearSummonsReminders();
  if(window.AndroidBridge&&typeof AndroidBridge.scheduleSummonsReminder==='function')db.documents.filter(d=>d.type==='استدعاء ولي'&&d.appointment).forEach(scheduleSummonsReminder);
- alert('تمت استعادة النسخة الاحتياطية بنجاح. عدد التلاميذ: '+db.students.length+'، وسجلات المتابعة: '+(db.attendance.length+db.documents.length+db.violations.length+(db.followups?.length||0))+'.');
+ const completedComparison=buildBackupRestoreComparison(oldDb,db);
+ alert('تمت استعادة النسخة الاحتياطية والتحقق من القراءة بعد الحفظ بنجاح.\\nالتلاميذ: '+completedComparison.studentsBefore+' ← '+completedComparison.studentsAfter+'\\nالسجلات التشغيلية: '+completedComparison.recordsBefore+' ← '+completedComparison.recordsAfter+'\\nتم الاحتفاظ بنقطة الحماية السابقة داخل أرشيف الهاتف.');
 }
 window.onNativeBackupLoaded=importBackupText;
 $('#importBackupNative').onclick=()=>{if(window.AndroidBridge&&typeof AndroidBridge.pickBackupFile==='function')AndroidBridge.pickBackupFile();else $('#importData').click();};
