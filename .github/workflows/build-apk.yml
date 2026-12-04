@@ -214,6 +214,8 @@ jobs:
         run: node tests/unified-dark-surfaces-stage56.test.cjs
       - name: Run Stage 57 universal surface and contrast tests
         run: node tests/unified-surface-completion-stage57.test.cjs
+      - name: Run Stage 58 blue-neon visual refresh tests
+        run: node tests/blue-neon-visual-refresh-stage58.test.cjs
       - name: Run actionable daily follow-up dashboard integrity tests
         run: node tests/daily-followup-dashboard.test.cjs
       - name: Run educational follow-up review dashboard safety tests
