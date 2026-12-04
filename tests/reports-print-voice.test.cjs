@@ -3,7 +3,7 @@ const fs = require('fs');
 const vm = require('vm');
 const html = fs.readFileSync('android/app/src/main/assets/index.html', 'utf8');
 const checks = [
-  ['top brand bar uses midnight blue', /<meta name="theme-color" content="#071522">[\s\S]*?header\{[\s\S]*?background:linear-gradient\(128deg,#0b1f33 0%,#102A43 54%,#183B63 100%\)/],
+  ['top brand bar uses the new sapphire-blue identity', /<meta name="theme-color" content="#031329">[\s\S]*?mushrifi-blue-neon-stage58[\s\S]*?header\{[\s\S]*?background:radial-gradient\(ellipse at 50% -40%/],
   ['author name and signature wrapper rotate in the original ten-second cycle', /header \.credit-wrap\{[\s\S]*?animation:mushrifi-credit-spin 10s linear infinite!important/],
   ['author name keeps its 3D depth while the wrapper rotates', /header \.credit-wrap p\.credit\{transform:translateZ\(12px\)!important\}/],
   ['signature image keeps its 3D depth while the wrapper rotates', /header \.credit-wrap \.credit-signature\{transform:translateZ\(18px\)!important/],
