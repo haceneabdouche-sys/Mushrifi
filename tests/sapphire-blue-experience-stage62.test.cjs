@@ -16,4 +16,15 @@ assert.match(css, /linear-gradient\(145deg,#020b19 0%,#061d3b 48%,#03142a 100%\)
 assert.match(css, /background:linear-gradient\(145deg,#0b3e6a,#041d3b\)/);
 assert.match(css, /color-scheme:dark/);
 assert.ok(!/localStorage|DBKEY|function\s+save|function\s+loadDatabase/.test(css), 'Stage 62 must remain CSS-only and must not touch data or storage');
-console.log('Mushrifi Stage 62 unified Sapphire visual contract: PASS');
+
+assert.ok(css.includes('Stage 63 — Android performance guard'), 'Android touch devices must receive the performance guard');
+const lowPower = css.slice(css.indexOf('Stage 63 — Android performance guard'));
+for (const rule of [
+  'header .credit-wrap{animation:none!important',
+  'header svg animateMotion{display:none!important}',
+  '.page:not(#home){animation:none!important',
+  '.students-table tbody tr,.student-value,.student-primary-cell .student-name-value){box-shadow:none!important',
+  '.mushrifi-orbit-ring'
+]) assert.ok(lowPower.includes(rule), `Missing Android performance rule: ${rule}`);
+assert.ok(!/localStorage|DBKEY|function\\s+save|function\\s+loadDatabase/.test(lowPower), 'Performance layer must not touch data or storage');
+console.log('Mushrifi Stage 63 Sapphire visual and Android performance contract: PASS');
