@@ -4702,6 +4702,147 @@ footer{color:#9ab6ce!important}
   #students .student-directory-detail-grid strong{color:#111!important}
 }
 </style>
+<style id="mushrifi-profile-simplification-stage65">
+/* Stage 65 — progressive disclosure for the actual individual student profile. */
+#reportOutput .student-profile-hub{
+ display:flex!important;flex-direction:column!important;gap:10px!important;
+ padding:14px!important
+}
+#reportOutput .student-profile-hub-head{
+ order:0!important;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:10px!important
+}
+#reportOutput .student-profile-hub-head .home-eyebrow{
+ margin:0 0 7px!important;font-size:14px!important
+}
+#reportOutput .student-profile-hub-head h2{
+ margin:0!important;font-size:clamp(22px,5.4vw,29px)!important;
+ text-align:right!important
+}
+#reportOutput .student-profile-hub-head p{margin:7px 0 0!important;font-size:12px!important}
+#reportOutput .student-profile-quick-meta{order:1!important;display:flex!important;align-items:center!important;gap:7px!important}
+#reportOutput .student-profile-attribute-pill{
+ display:inline-flex!important;align-items:center!important;gap:8px!important;
+ max-width:100%!important;padding:6px 11px!important;
+ color:#eaf8ff!important;background:rgba(8,82,130,.36)!important;
+ border:1px solid rgba(100,210,247,.4)!important;border-radius:20px!important
+}
+#reportOutput .student-profile-attribute-pill small{color:#b9deef!important;font-size:11px!important}
+#reportOutput .student-profile-attribute-pill strong{color:#fff!important;font-size:12px!important}
+#reportOutput .student-profile-kpis{
+ order:2!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:7px!important;margin:0!important
+}
+#reportOutput .student-profile-kpis>.stat{
+ min-width:0!important;padding:10px!important;border-radius:13px!important;
+ box-shadow:0 2px 8px rgba(0,0,0,.16)!important
+}
+#reportOutput .student-profile-kpis>.stat strong{font-size:22px!important}
+#reportOutput .student-profile-kpis>.stat small{font-size:11px!important}
+#reportOutput .student-profile-kpis>.stat span{font-size:10px!important;line-height:1.45!important}
+#reportOutput .student-profile-details-disclosure,
+#reportOutput .student-profile-operations-disclosure{
+ order:3!important;display:block!important;min-width:0!important;
+ margin:0!important;overflow:hidden!important;color:#eaf7ff!important;
+ background:linear-gradient(145deg,rgba(5,43,77,.96),rgba(3,24,48,.98))!important;
+ border:1px solid rgba(87,191,237,.36)!important;border-radius:14px!important;
+ box-shadow:0 2px 8px rgba(0,0,0,.14)!important
+}
+#reportOutput .student-profile-details-disclosure>summary,
+#reportOutput .student-profile-operations-disclosure>summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:10px!important;min-height:52px!important;padding:9px 12px!important;
+ color:#f0f9ff!important;cursor:pointer!important;list-style:none!important
+}
+#reportOutput .student-profile-details-disclosure>summary::-webkit-details-marker,
+#reportOutput .student-profile-operations-disclosure>summary::-webkit-details-marker{display:none!important}
+#reportOutput .student-profile-details-disclosure>summary>span:first-child,
+#reportOutput .student-profile-operations-disclosure>summary>span:first-child{
+ display:grid!important;gap:2px!important;min-width:0!important
+}
+#reportOutput .student-profile-details-disclosure>summary strong,
+#reportOutput .student-profile-operations-disclosure>summary strong{
+ color:#f2f9ff!important;font-size:13px!important
+}
+#reportOutput .student-profile-details-disclosure>summary small,
+#reportOutput .student-profile-operations-disclosure>summary small{
+ color:#a9cce0!important;font-size:10px!important;line-height:1.5!important
+}
+#reportOutput .student-profile-disclosure-icon{
+ flex:0 0 28px!important;display:grid!important;place-items:center!important;
+ width:28px!important;height:28px!important;color:#8cecff!important;
+ border:1px solid rgba(92,212,255,.42)!important;border-radius:50%!important;
+ background:rgba(9,87,139,.38)!important;font-size:18px!important
+}
+#reportOutput .student-profile-details-disclosure[open]>summary,
+#reportOutput .student-profile-operations-disclosure[open]>summary{
+ border-bottom:1px solid rgba(110,194,230,.22)!important;
+ background:rgba(7,48,83,.35)!important
+}
+#reportOutput .student-profile-details-disclosure[open] .student-profile-disclosure-icon,
+#reportOutput .student-profile-operations-disclosure[open] .student-profile-disclosure-icon{
+ font-size:0!important
+}
+#reportOutput .student-profile-details-disclosure[open] .student-profile-disclosure-icon::after,
+#reportOutput .student-profile-operations-disclosure[open] .student-profile-disclosure-icon::after{
+ content:"−"!important;font-size:19px!important
+}
+#reportOutput .student-profile-details-disclosure .student-profile-identity-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:7px!important;margin:0!important;padding:9px!important;
+ background:transparent!important;border:0!important;border-radius:0!important
+}
+#reportOutput .student-profile-details-disclosure .student-profile-identity-grid>div{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:3px!important;
+ min-width:0!important;margin:0!important;padding:8px!important;
+ background:rgba(11,64,102,.45)!important;border:1px solid rgba(104,192,231,.2)!important;
+ border-radius:10px!important
+}
+#reportOutput .student-profile-details-disclosure .student-profile-identity-grid>div>small{
+ color:#b9dced!important;font-size:10px!important
+}
+#reportOutput .student-profile-details-disclosure .student-profile-identity-grid>div>strong{
+ width:100%!important;min-height:34px!important;padding:6px 8px!important;
+ color:#f4faff!important;font-size:12px!important;background:rgba(13,70,111,.72)!important;
+ border:1px solid rgba(103,200,241,.33)!important;border-radius:8px!important;
+ box-shadow:none!important;overflow-wrap:anywhere!important
+}
+#reportOutput .student-profile-details-disclosure .student-profile-identity-grid>div:nth-child(6){
+ grid-column:1/-1!important
+}
+#reportOutput .student-profile-operations-disclosure{order:4!important}
+#reportOutput .student-profile-operations-disclosure .student-profile-actions{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:7px!important;margin:0!important;padding:9px!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important
+}
+#reportOutput .student-profile-operations-disclosure .student-profile-actions::before{display:none!important}
+#reportOutput .student-profile-operations-disclosure .student-profile-actions>.btn{
+ min-width:0!important;min-height:42px!important;padding:7px!important;font-size:11px!important;
+ border-radius:10px!important;box-shadow:none!important
+}
+#reportOutput .student-profile-private-flags{order:5!important;margin:0!important}
+#reportOutput #studentProfileActionStatus{order:6!important;margin:0!important;min-height:0!important}
+#reportOutput .student-profile-toolbar{order:7!important;margin:0!important}
+@media(max-width:400px){
+ #reportOutput .student-profile-hub{padding:11px!important;gap:8px!important}
+ #reportOutput .student-profile-hub-head h2{font-size:21px!important}
+ #reportOutput .student-profile-kpis{gap:6px!important}
+ #reportOutput .student-profile-kpis>.stat{padding:8px!important}
+ #reportOutput .student-profile-details-disclosure .student-profile-identity-grid{gap:5px!important;padding:7px!important}
+ #reportOutput .student-profile-details-disclosure .student-profile-identity-grid>div{padding:6px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #reportOutput .student-profile-details-disclosure,
+ #reportOutput .student-profile-operations-disclosure{animation:none!important;transition:none!important}
+}
+@media print{
+ #reportOutput .student-profile-details-disclosure,
+ #reportOutput .student-profile-operations-disclosure{display:block!important;color:#111!important;background:#fff!important}
+ #reportOutput .student-profile-details-disclosure>summary,
+ #reportOutput .student-profile-operations-disclosure>summary{color:#111!important;background:#fff!important}
+}
+</style>
 </head>
 <body>
 <header><div><h1 class="app-title">مُشرفي</h1><p class="school-info" id="schoolHeaderName">ثانوية الشيخ بوعمامة</p><p class="school-info school-location" id="schoolHeaderLocation">بوسكن – ولاية المدية</p><div class="credit-wrap"><span class="credit-name-wrap"><p class="credit" dir="ltr">ABDOUCHE HACENE</p><svg class="credit-name-glint" viewBox="0 0 360 48" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="mushrifi-glint-glow" x="-180%" y="-180%" width="460%" height="460%"><feGaussianBlur stdDeviation="2.4" result="halo"/><feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-name-trace" d="M 5 27 C 22 19 40 20 57 26 S 91 33 111 26 S 145 19 165 25 S 199 33 220 26 S 255 19 276 25 S 316 32 337 25 S 350 23 356 25" fill="none"/><g class="glint-point"><animateMotion dur="4.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-name-trace"/></animateMotion><path d="M0-7 L2-2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2-2 Z"/><circle class="glint-core" r="2.1"/></g></svg></span><span class="credit-rule" aria-hidden="true"></span><span class="credit-signature-wrap"><img class="credit-signature" src="./signature-color.png" alt="إمضاء Abdouche Hacene"><svg class="credit-signature-glint" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="mushrifi-signature-halo"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".18" stop-color="#fff9d9" stop-opacity=".98"/><stop offset=".46" stop-color="#ffd36a" stop-opacity=".72"/><stop offset="1" stop-color="#ffc247" stop-opacity="0"/></radialGradient><filter id="mushrifi-signature-glow" x="-300%" y="-300%" width="700%" height="700%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2.8" result="soft"/><feGaussianBlur in="SourceGraphic" stdDeviation="5.2" result="wide"/><feMerge><feMergeNode in="wide"/><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path id="mushrifi-signature-upper" d="M 12 144 C 55 144 109 146 162 150 S 278 159 332 145 C 386 133 438 111 449 79 C 461 45 440 20 405 17 C 362 14 339 43 331 81 C 325 107 325 130 325 151" fill="none"/><path id="mushrifi-signature-left" d="M 55 314 C 40 306 43 268 55 235 C 78 183 111 115 140 58 C 155 28 170 18 183 34 C 203 60 214 120 215 170 C 216 196 217 213 218 224" fill="none"/><path id="mushrifi-signature-middle" d="M 118 305 C 136 268 159 242 177 248 C 196 253 211 294 229 310 C 245 287 258 250 277 249 C 295 247 315 286 333 310 C 344 327 357 339 370 342 C 358 300 352 249 348 198 C 345 175 344 158 344 148" fill="none"/><path id="mushrifi-signature-sweep" d="M 42 309 C 100 308 164 309 224 310 C 302 311 383 306 454 302 C 471 301 477 306 463 319 C 430 344 382 364 332 385 C 264 415 195 445 131 468 C 108 478 91 469 92 449 C 94 417 108 369 128 311" fill="none"/><g class="glint-point signature-glint-point" data-glint="1"><animateMotion dur="6.6s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="2"><animateMotion dur="6.6s" begin="-2.2s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="3"><animateMotion dur="6.6s" begin="-4.4s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-upper"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="4"><animateMotion dur="7.1s" begin="-0.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="5"><animateMotion dur="7.1s" begin="-4.35s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-left"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="6"><animateMotion dur="6.4s" begin="-0.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="7"><animateMotion dur="6.4s" begin="-3.8s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-middle"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="8"><animateMotion dur="7.4s" begin="-0.7s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="9"><animateMotion dur="7.4s" begin="-3.15s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g><g class="glint-point signature-glint-point" data-glint="10"><animateMotion dur="7.4s" begin="-5.6s" repeatCount="indefinite" rotate="auto"><mpath href="#mushrifi-signature-sweep"/></animateMotion><circle r="8.5" fill="url(#mushrifi-signature-halo)"/><path d="M0-8 L2-2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2-2 Z" fill="#fff9df" stroke="#fff" stroke-width=".7"/><circle r="2.25" fill="#fff"/></g></svg></span></div>
@@ -9513,15 +9654,21 @@ window.studentHistory=(id,focusFollowupId)=>{
   $('#reportOutput').dataset.reportKind='student';$('#reportOutput').dataset.studentReportId=sid;
   $('#reportOutput').innerHTML=`<section class="student-profile-hub panel" aria-labelledby="studentProfileOverview">
    <div class="student-profile-hub-head">
-    <div><span class="home-eyebrow">مركز ملف التلميذ</span><h2 id="studentProfileOverview">${esc([s.last||'',s.first||''].join(' ').trim()||s.name||s.fullName||'—')}</h2>
+    <div><span class="home-eyebrow">بطاقة التلميذ</span><h2 id="studentProfileOverview">${esc([s.last||'',s.first||''].join(' ').trim()||s.name||s.fullName||'—')}</h2>
      <p class="muted">${esc([studentAcademicParts(s).schoolYear,studentAcademicParts(s).branch,studentAcademicParts(s).sectionNumber||s.class].filter(Boolean).join(' · ')||'القسم غير محدد')}</p>
     </div><span class="pill">ملف موحد</span>
    </div>
-   <div class="student-profile-identity-grid">
-    <div><small>الاسم</small><strong>${esc(s.first||'—')}</strong></div><div><small>اللقب</small><strong>${esc(s.last||'—')}</strong></div>
-    <div><small>الصفة</small><strong>${esc(s.attribute||s.status||'—')}</strong></div><div><small>اسم الولي</small><strong>${esc(s.guardian||'—')}</strong></div>
-    <div><small>رقم الهاتف</small><strong dir="ltr">${esc(s.phone||'—')}</strong></div><div><small>عنوان الولي</small><strong>${esc(s.guardianAddress||'—')}</strong></div><div><small>تاريخ الميلاد</small><strong>${esc(s.birthDate||'—')}</strong></div>
+   <div class="student-profile-quick-meta" aria-label="الصفة">
+    <span class="student-profile-attribute-pill"><small>الصفة</small><strong>${esc(s.attribute||s.status||'غير محددة')}</strong></span>
    </div>
+   <details class="student-profile-details-disclosure">
+    <summary><span><strong>البيانات الشخصية وبيانات الولي</strong><small>الاسم، تاريخ الميلاد، الاتصال والعنوان</small></span><span class="student-profile-disclosure-icon" aria-hidden="true">＋</span></summary>
+    <div class="student-profile-identity-grid">
+     <div><small>الاسم</small><strong>${esc(s.first||'—')}</strong></div><div><small>اللقب</small><strong>${esc(s.last||'—')}</strong></div>
+     <div><small>الصفة</small><strong>${esc(s.attribute||s.status||'—')}</strong></div><div><small>اسم الولي</small><strong>${esc(s.guardian||'—')}</strong></div>
+     <div><small>رقم الهاتف</small><strong dir="ltr">${esc(s.phone||'—')}</strong></div><div><small>عنوان الولي</small><strong>${esc(s.guardianAddress||'—')}</strong></div><div><small>تاريخ الميلاد</small><strong>${esc(s.birthDate||'—')}</strong></div>
+    </div>
+   </details>
    <div class="student-profile-private-flags no-print" aria-label="علامات الخصوصية الخاصة بالتلميذ">
     <div class="student-profile-private-flags-head"><strong>علامات الخصوصية</strong><small>تظهر داخل ملف التلميذ فقط</small></div>
     <div class="student-profile-private-flags-list">${privacyFlagMarkup}</div>
@@ -9533,6 +9680,8 @@ window.studentHistory=(id,focusFollowupId)=>{
     <div class="stat" data-profile-kpi-target="studentProfileDocuments" role="button" tabindex="0" aria-label="عرض الاستدعاءات والوثائق"><small>الوثائق</small><strong>${d.length.toLocaleString('ar-DZ')}</strong><span>${summons.length.toLocaleString('ar-DZ')} استدعاء</span></div>
     <div class="stat" data-profile-kpi-target="studentProfileFollowups" role="button" tabindex="0" aria-label="عرض تفاصيل المتابعات التربوية"><small>متابعات قيد العمل</small><strong>${followupView.pending.toLocaleString('ar-DZ')}</strong><span>من أصل ${followupView.total.toLocaleString('ar-DZ')}</span></div>
    </div>
+   <details class="student-profile-operations-disclosure no-print">
+    <summary><span><strong>العمليات</strong><small>تسجيل ومتابعة وتواصل وطباعة</small></span><span class="student-profile-disclosure-icon" aria-hidden="true">＋</span></summary>
    <div class="student-profile-actions no-print" id="studentProfileActions" aria-label="الإجراءات السريعة">
     <button type="button" class="btn primary" data-profile-action="absence"${licenseReadOnly?' disabled aria-disabled="true"':''}>تسجيل غياب</button>
     <button type="button" class="btn" data-profile-action="late"${licenseReadOnly?' disabled aria-disabled="true"':''}>تسجيل تأخر</button>
@@ -9542,6 +9691,7 @@ window.studentHistory=(id,focusFollowupId)=>{
     <button type="button" class="btn" data-profile-action="whatsapp" onclick="openGuardianWhatsApp('${s.id}')">مراسلة الولي عبر واتساب</button>
     <button type="button" class="btn" data-profile-action="print">طباعة التقرير</button>
    </div>
+   </details>
    <p id="studentProfileActionStatus" class="muted no-print" role="status" aria-live="polite"></p>
    
    <div class="no-print student-profile-toolbar">
