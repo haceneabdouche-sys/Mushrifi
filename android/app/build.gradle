@@ -44,8 +44,8 @@ android {
         debug {
             // Stage 65 preview is isolated from production and all earlier debug installs.
             applicationIdSuffix '.stage65preview'
-            versionNameSuffix '-stage65-preview'
-            manifestPlaceholders = [appLabel: 'مُشرِفي - معاينة 65']
+            versionNameSuffix '-stage66-preview'
+            manifestPlaceholders = [appLabel: 'مُشرِفي - معاينة 66']
             signingConfig signingConfigs.mushrifiStage65Preview
         }
         release {
