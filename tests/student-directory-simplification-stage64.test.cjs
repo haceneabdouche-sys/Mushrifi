@@ -108,3 +108,5 @@ assert.ok(js.includes('AndroidBridge.saveDatabase(json)'),'native database bridg
 assert.ok(js.includes('preserveUndoOnNextSave'),'undo/recovery save protection remains present');
 
 console.log('PASS: Stage 64 compact student cards, progressive disclosure, safe action routing and one-row mobile navigation.');
+
+// CI re-run marker after correcting the renderer VM fixture.
