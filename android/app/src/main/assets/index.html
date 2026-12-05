@@ -6647,7 +6647,13 @@ function buildInstitutionPulseModel(records,today){
 }
 function renderInstitutionPulseRadar(today){
  const root=$('#institutionPulseRadar');if(!root)return;
- const model=buildInstitutionPulseModel(db.attendance,today);if(!model.ok)return;
+ const cache=homeOverviewCache;
+ let model;
+ if(cache&&cache.date===today&&cache.attendance===db.attendance&&cache.attendanceCount===db.attendance.length){
+  if(!cache.institutionPulseModel)cache.institutionPulseModel=buildInstitutionPulseModel(db.attendance,today);
+  model=cache.institutionPulseModel;
+ }else model=buildInstitutionPulseModel(db.attendance,today);
+ if(!model.ok)return;
  const put=(id,value)=>{const node=$('#'+id);if(node)node.textContent=String(value);};
  put('institutionPulseWeeklyTotal',model.currentTotal.toLocaleString('ar-DZ'));
  put('institutionPulseAbsenceTotal',model.currentAbsences.toLocaleString('ar-DZ'));
