@@ -23,7 +23,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/daily-command-center-stage51') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/mushrifi-2.6-sapphire-blue-redesign')
+    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/daily-command-center-stage51') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/mushrifi-2.6-sapphire-blue-redesign') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/mushrifi-2.6-simple-workspace-stage64')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -122,6 +122,8 @@ jobs:
         run: node tests/cinematic-command-deck-stage61.test.cjs
       - name: Run Stage 62/63 Sapphire visual and Android performance regression tests
         run: node tests/sapphire-blue-experience-stage62.test.cjs
+      - name: Run Stage 64 compact student directory and simple navigation tests
+        run: node tests/student-directory-simplification-stage64.test.cjs
       - name: Run science-fiction command deck visual regression tests
         run: node tests/scifi-command-deck.test.cjs
       - name: Run Stage 43 fire-orange and Matrix-green visual regression tests
