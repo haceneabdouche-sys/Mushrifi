@@ -34,7 +34,7 @@ assert.ok(verifyStart>=0&&verifyEnd>verifyStart,'the built APK is verified befor
 const verifyStep=workflow.slice(verifyStart,verifyEnd);
 assert.ok(verifyStep.includes('"$APKSIGNER" verify --verbose --print-certs') && verifyStep.includes('find "$SDK_ROOT/build-tools" -type f -name apksigner'),'Android verifies the actual APK signature with the SDK apksigner binary');
 assert.ok(verifyStep.includes('mushrifi-stage65-preview.sha256'),'the built APK is compared with the persistent preview certificate fingerprint');
-assert.ok(verifyStep.includes('aapt dump badging'),'the actual APK manifest package name is inspected');
+assert.ok(verifyStep.includes('"$AAPT" dump badging') && verifyStep.includes('find "$SDK_ROOT/build-tools" -type f -name aapt'),'the actual APK manifest package name is inspected with the Android SDK aapt binary');
 assert.ok(verifyStep.includes('dz.mushrifi.app.offline.stage65preview'),'the uploaded package ID must be the isolated Stage 65 preview ID');
 const releaseStart=gradle.indexOf('        release {',gradle.indexOf('        debug {'));
 const releaseEnd=gradle.indexOf('\n        }\n    }',releaseStart);
