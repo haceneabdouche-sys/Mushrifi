@@ -28,7 +28,7 @@ for(const token of [
  'id="homeDailyCommandCenter"','id="mushrifiOrbit"','id="institutionPulseRadar"',
  'id="yesterdayAbsenceReview"','id="dailyTasksDetails"','id="homeAgendaDetails"',
  'function renderAppRoute(route)','function go(page,addHistory=true)',
- 'function updateHomeCommandCenter','function renderInstitutionPulseRadar'
+ 'function buildHomeCommandCenterMetrics','function renderInstitutionPulseRadar'
 ])assert.ok(html.includes(token),'existing functional element '+token);
 const forbidden=['localStorage.clear(','indexedDB.deleteDatabase(','db.students=[]','db.absences=[]'];
 for(const token of forbidden)assert.ok(!css.includes(token),'CSS must remain presentation-only: '+token);
