@@ -52,8 +52,8 @@ for(const id of navPages){
   assert.doesNotMatch(profile.match(re)[0],/\sopen(?:\s|>)/,'historical panel starts collapsed: '+id);
  }
 }
-assert.equal((profile.match(/<details\\b/g)||[]).length,8,'five historical panels, follow-up advanced details, personal details and secondary operations are collapsed by default');
-assert.equal((profile.match(/<\\/details>/g)||[]).length,8,'every historical, follow-up and progressive-disclosure panel closes correctly');
+assert.equal(profile.split('<details').length-1,8,'five historical panels, follow-up advanced details, personal details and secondary operations are collapsed by default');
+assert.equal(profile.split('</details>').length-1,8,'every historical, follow-up and progressive-disclosure panel closes correctly');
 
 const navHandlerStart=html.indexOf("const profileNav=$('#studentProfileNav');");
 const navHandlerEnd=html.indexOf("const followupForm=$('#studentFollowupForm')",navHandlerStart);
