@@ -137,6 +137,8 @@ jobs:
         run: node tests/student-directory-simplification-stage64.test.cjs
       - name: Run Stage 65 individual student profile simplification tests
         run: node tests/student-profile-simplification-stage65.test.cjs
+      - name: Run Stage 66 progressive dashboard disclosure and lazy analytics tests
+        run: node tests/home-progressive-disclosure-stage66.test.cjs
       - name: Run science-fiction command deck visual regression tests
         run: node tests/scifi-command-deck.test.cjs
       - name: Run Stage 43 fire-orange and Matrix-green visual regression tests
