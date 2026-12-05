@@ -347,7 +347,7 @@ jobs:
         run: node tests/debug-signing-stage65-preview.test.cjs
       - name: Build Build-75-compatible update APK
         run: gradle --no-daemon -p android assembleDebug
-      - name: Verify Stage 65 preview APK signature and package identity
+      - name: Verify Stage 66 preview APK signature and package identity
         shell: bash
         run: |
           set -euo pipefail
