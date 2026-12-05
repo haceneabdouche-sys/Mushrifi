@@ -70,4 +70,47 @@ assert.equal(sandbox.calls,1,'pattern analyzer runs once on demand and is cached
 assert.equal(first,second,'repeated requests reuse the exact derived snapshot');
 assert.equal(overview.patterns,first,'derived insight cache is attached only after the panel requests it');
 
-console.log('PASS: Stage 66 progressive dashboard disclosure defers secondary analytics, retains quick access and preserves read-only analysis.');
+const dailyNodes=new Map();
+let dailyButtonBindingCalls=0;
+const nodeFor=selector=>{
+  if(!dailyNodes.has(selector)){
+    dailyNodes.set(selector,{
+      open:false,textContent:'',innerHTML:selector==='#dailyTasksList'?'existing placeholder':'',
+      querySelectorAll:()=>{dailyButtonBindingCalls++;return [];},
+      insertAdjacentHTML:()=>{}
+    });
+  }
+  return dailyNodes.get(selector);
+};
+const dailyContext={
+  $:nodeFor,
+  esc:value=>String(value??''),
+  name:id=>'اسم '+id,
+  getYesterdayAbsenceRecords:()=>({items:[{id:'y1'},{id:'y2'}]}),
+  buildHomeCommandCenterMetrics:(snapshot,yesterday)=>({
+    yesterdayAbsences:yesterday,guardianSummons:snapshot.summonsNext24h,
+    studentsNeedingFollowup:2,dailyActions:snapshot.totalTasks
+  }),
+  openDailyDashboardTask:()=>{}
+};
+vm.createContext(dailyContext);
+vm.runInContext(extractFunction('renderDailyFollowupDashboard','getHomeLeadershipSnapshot'),dailyContext);
+const dailySnapshot={
+  today:{absences:1,lateness:2,unjustified:1,pending:3,violations:0},
+  followupReviews:{overdue:1,dueToday:2,upcoming7Days:3,unlinked:0},
+  summonsNext24h:1,agendaToday:1,unlinkedPending:0,unlinkedSummons:0,
+  sections:[{label:'السنة الأولى — 1',absences:1,lateness:0,students:1}],
+  tasks:[{kind:'pending',studentId:'s1',followupId:'f1',page:'attendance',recordId:'r1',title:'تبرير ينتظر المراجعة',detail:'سجل غياب',priority:'urgent'}],
+  totalTasks:1
+};
+const dailyList=nodeFor('#dailyTasksList');
+dailyContext.renderDailyFollowupDashboard('2026-12-05',Date.parse('2026-12-05T09:00:00'),dailySnapshot);
+assert.equal(dailyList.innerHTML,'existing placeholder','closed task panel does not generate or replace task-card markup');
+assert.equal(dailyButtonBindingCalls,0,'closed task panel does not create action-button event bindings');
+assert.notEqual(nodeFor('#homeCommandTasksCount').textContent,'','top-level daily command metrics still refresh while task details are closed');
+nodeFor('#dailyTasksDetails').open=true;
+dailyContext.renderDailyFollowupDashboard('2026-12-05',Date.parse('2026-12-05T09:01:00'),dailySnapshot);
+assert.ok(dailyList.innerHTML.includes('تبرير ينتظر المراجعة'),'opening the task panel renders the current prioritized task');
+assert.equal(dailyButtonBindingCalls,1,'task action event bindings are created only after expansion');
+
+console.log('PASS: Stage 66 progressive dashboard disclosure defers secondary analytics and task DOM, retains quick access and preserves read-only analysis.');
