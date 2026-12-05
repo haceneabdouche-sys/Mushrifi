@@ -7714,6 +7714,10 @@ function refreshHomeDisclosure(target){
  }else if(target==='agenda'){
   if(!$('#homeAgendaDetails')?.open)return;
   renderAgendaHome(today);
+ }else if(target==='tasks'){
+  if(!$('#dailyTasksDetails')?.open)return;
+  const leadership=getHomeLeadershipSnapshot(today,Date.now());
+  renderDailyFollowupDashboard(leadership.date,leadership.now,leadership.daily);
  }
 }
 
@@ -11402,6 +11406,7 @@ $('#homePulseOpenTasks')?.addEventListener('click',openHomePulseTasks);
 $('#attendancePatternDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('patterns'));
 $('#institutionPulseDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('radar'));
 $('#homeAgendaDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('agenda'));
+$('#dailyTasksDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('tasks'));
 
 
 // Stage 33 — guided task assistant. It prepares existing forms but never saves records.
