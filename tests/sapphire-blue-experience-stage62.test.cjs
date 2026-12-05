@@ -4,6 +4,7 @@ const html = fs.readFileSync('android/app/src/main/assets/index.html', 'utf8');
 const start = html.indexOf('<style id="mushrifi-sapphire-experience-stage62">');
 const end = html.indexOf('</style>', start);
 assert.ok(start > 0 && end > start, 'Stage 62 final visual layer must be embedded in the Android WebView asset');
+assert.ok(end < html.indexOf('</head>'), 'Stage 62 must load in the document head after all legacy visual layers');
 const css = html.slice(start, end);
 for (const selector of [
   'body::before', 'mushrifiStarDrift62', '#nav>button.active',
