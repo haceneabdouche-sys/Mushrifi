@@ -378,14 +378,14 @@ jobs:
             echo "::error::Unexpected preview APK package ID: ${PACKAGE:-missing}"
             exit 1
           fi
-          echo "Verified Stage 65 APK package and SHA-256 signer: $PACKAGE / $ACTUAL_SHA256"
-      - name: Name isolated Stage 65 preview APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Mushrifi-2.6-stage65-preview.apk
-      - name: Upload isolated Stage 65 preview APK
+          echo "Verified Stage 66 preview APK package and SHA-256 signer: $PACKAGE / $ACTUAL_SHA256"
+      - name: Name isolated Stage 66 preview APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Mushrifi-2.6-stage66-preview.apk
+      - name: Upload isolated Stage 66 preview APK
         uses: actions/upload-artifact@v4
         with:
-          name: mushrifi-stage65-preview-isolated
-          path: Mushrifi-2.6-stage65-preview.apk
+          name: mushrifi-stage66-preview-isolated
+          path: Mushrifi-2.6-stage66-preview.apk
           if-no-files-found: error
           retention-days: 30
 
