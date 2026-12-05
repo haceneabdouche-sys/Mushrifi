@@ -23,8 +23,13 @@ assert.ok(html.includes("if($('#homeAgendaDetails')?.open)renderAgendaHome(leade
   'agenda preview rendering is skipped while its detail panel is closed');
 assert.ok(html.includes("$('#attendancePatternDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('patterns'));") &&
   html.includes("$('#institutionPulseDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('radar'));") &&
-  html.includes("$('#homeAgendaDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('agenda'));"),
+  html.includes("$('#homeAgendaDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('agenda'));") &&
+  html.includes("$('#dailyTasksDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('tasks'));"),
   'opening each panel triggers its corresponding lazy renderer');
+assert.ok(html.includes("if($('#dailyTasksDetails')?.open){"),
+  'daily task cards and event bindings are generated only while the panel is open');
+assert.ok(html.includes("renderDailyFollowupDashboard(leadership.date,leadership.now,leadership.daily);"),
+  'opening the task panel reuses the cached daily snapshot rather than rebuilding the source records');
 assert.ok(!html.includes('snapshot.patterns=buildAttendancePatternInsights(db.attendance,today,id=>student(id));'),
   'pattern analysis is not attached to every initial home snapshot');
 assert.ok(html.includes("else if(target==='appointments')panel=$('#homeAgendaDetails');") &&
