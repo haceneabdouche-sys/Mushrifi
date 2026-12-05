@@ -9686,11 +9686,8 @@ window.studentHistory=(id,focusFollowupId)=>{
     <div class="student-profile-private-flags-list">${privacyFlagMarkup}</div>
    </div>
    </details>
-   <div class="student-profile-private-flags no-print" aria-label="علامات الخصوصية الخاصة بالتلميذ">
-    <div class="student-profile-private-flags-head"><strong>علامات الخصوصية</strong><small>تظهر داخل ملف التلميذ فقط</small></div>
-    <div class="student-profile-private-flags-list">${privacyFlagMarkup}</div>
-   </div>
-LocaleString('ar-DZ')} ساعة معروفة</span></div>
+   <div class="student-profile-kpis" id="studentProfileKpis" aria-label="ملخص سجلات التلميذ">
+    <div class="stat" data-profile-kpi-target="studentProfileAbsences" role="button" tabindex="0" aria-label="عرض تفاصيل الغيابات"><small>الغيابات</small><strong>${abs.length.toLocaleString('ar-DZ')}</strong><span>${absHours.toLocaleString('ar-DZ')} ساعة معروفة</span></div>
     <div class="stat" data-profile-kpi-target="studentProfileLateness" role="button" tabindex="0" aria-label="عرض تفاصيل التأخرات"><small>التأخرات</small><strong>${late.length.toLocaleString('ar-DZ')}</strong><span>${lateMinutes.toLocaleString('ar-DZ')} دقيقة معروفة</span></div>
     <div class="stat" data-profile-kpi-target="studentProfileViolations" role="button" tabindex="0" aria-label="عرض تفاصيل المخالفات"><small>المخالفات</small><strong>${v.length.toLocaleString('ar-DZ')}</strong><span>سجلات مرتبطة بالملف</span></div>
     <div class="stat" data-profile-kpi-target="studentProfileDocuments" role="button" tabindex="0" aria-label="عرض الاستدعاءات والوثائق"><small>الوثائق</small><strong>${d.length.toLocaleString('ar-DZ')}</strong><span>${summons.length.toLocaleString('ar-DZ')} استدعاء</span></div>
