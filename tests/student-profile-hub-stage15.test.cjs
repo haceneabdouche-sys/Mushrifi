@@ -23,7 +23,7 @@ for(const id of [
   'student profile hub identifier is unique: '+id);
 }
 
-assert.ok(profile.includes('مركز ملف التلميذ'),'profile opens with a unified student identity heading');
+assert.ok(profile.includes('بطاقة التلميذ'),'profile opens with the simplified student identity heading');
 assert.ok(profile.includes('student-profile-identity-grid'),'identity details are grouped into a compact information card');
 assert.ok(profile.includes('student-profile-kpis'),'absence, lateness, violations, documents and pending follow-ups have a summary view');
 assert.ok(profile.includes('مدد غير مسجلة: ${unknownLatenessMinutes}</small></div><div class="stat"><small>إجمالي الإشعارات والوثائق</small>'),
@@ -52,8 +52,8 @@ for(const id of navPages){
   assert.doesNotMatch(profile.match(re)[0],/\sopen(?:\s|>)/,'historical panel starts collapsed: '+id);
  }
 }
-assert.equal((profile.match(/<details\b/g)||[]).length,6,'the five long historical panels and optional follow-up workflow details are collapsed by default');
-assert.equal((profile.match(/<\/details>/g)||[]).length,6,'every historical and follow-up details panel closes correctly');
+assert.equal((profile.match(/<details\\b/g)||[]).length,8,'five historical panels, follow-up advanced details, personal details and secondary operations are collapsed by default');
+assert.equal((profile.match(/<\\/details>/g)||[]).length,8,'every historical, follow-up and progressive-disclosure panel closes correctly');
 
 const navHandlerStart=html.indexOf("const profileNav=$('#studentProfileNav');");
 const navHandlerEnd=html.indexOf("const followupForm=$('#studentFollowupForm')",navHandlerStart);
