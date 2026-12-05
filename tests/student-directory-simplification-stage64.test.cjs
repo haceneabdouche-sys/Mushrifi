@@ -83,7 +83,7 @@ const sandbox={
 vm.createContext(sandbox);
 vm.runInContext(renderer,sandbox);
 vm.runInContext('renderStudentDirectory()',sandbox);
-assert.ok(studentRows.innerHTML.includes('وائل عيسو'),'student name remains visible');
+assert.ok(studentRows.innerHTML.includes('عيسو وائل'),'student name remains visible');
 assert.ok(studentRows.innerHTML.includes('رشيد')&&studentRows.innerHTML.includes('0775671775'),'guardian and phone remain available in details');
 assert.ok(studentRows.innerHTML.includes('ج م ع ت')&&studentRows.innerHTML.includes('القسم 1'),'academic identity remains visible');
 assert.equal((studentRows.innerHTML.match(/<details/g)||[]).length,2,'each card has separate details and action disclosures');
