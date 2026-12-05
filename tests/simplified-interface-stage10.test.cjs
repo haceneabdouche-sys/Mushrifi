@@ -42,10 +42,10 @@ assert.ok(home.indexOf('id="absenceStageDetails"')>0&&home.indexOf('id="absenceS
  'official absence notices remain available inside a collapsed disclosure');
 assert.ok(home.indexOf('id="homeMonthlyDetails"')>0&&home.indexOf('class="panel home-monthly-summary"')>home.indexOf('id="homeMonthlyDetails"'),
  'monthly analytics remain available inside a collapsed disclosure');
-assert.ok(home.includes('<details class="panel daily-tasks-panel" id="dailyTasksDetails" open'),
- 'daily task analytics remain available as an expandable section');
-assert.ok(home.includes('<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails" open>')&&home.includes('<section class="panel agenda-home-panel"'),
- 'upcoming appointments are visible in the Stage 51 home command center');
+assert.ok(home.includes('<details class="panel daily-tasks-panel" id="dailyTasksDetails"')&&!home.includes('<details class="panel daily-tasks-panel" id="dailyTasksDetails" open'),
+ 'daily task analytics remain available but collapsed until requested');
+assert.ok(home.includes('<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails">')&&!home.includes('<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails" open>')&&home.includes('<section class="panel agenda-home-panel"'),
+ 'upcoming appointments remain reachable from the collapsed Stage 51 home command center');
 assert.ok(home.includes('<details class="panel attendance-log home-advanced-panel"'),
  'secondary home shortcuts are retained behind the existing expandable section');
 assert.ok(home.includes('<details class="panel attendance-log home-stat-details"'),
