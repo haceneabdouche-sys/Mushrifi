@@ -19,8 +19,11 @@ for(const id of ['homeCommandYesterdayCount','homeCommandSummonsCount','homeComm
 for(const target of ['yesterday','appointments','students','tasks'])assert.ok(html.includes('data-home-command-target="'+target+'"'));
 assert.ok(html.includes('function openHomeCommandTarget(target){'));
 assert.ok(html.includes("getYesterdayAbsenceRecords(db.attendance,today).items.length"));
-assert.ok(html.includes('homeAgendaDetails" open'));
-assert.match(html,/<details class="panel daily-tasks-panel" id="dailyTasksDetails"[^>]*\bopen(?:\s|>)/);
+assert.match(html,/<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails">/,'weekly agenda details are collapsed until requested');
+assert.match(html,/<details class="panel daily-tasks-panel" id="dailyTasksDetails" aria-labelledby="dailyTasksHeading">/,'daily action details are collapsed until requested');
+assert.ok(!html.includes('id="homeAgendaDetails" open'),'agenda is not expanded on initial home load');
+assert.ok(!html.includes('id="dailyTasksDetails" open'),'daily details are not expanded on initial home load');
+assert.ok(html.includes("else if(target==='appointments')panel=$('#homeAgendaDetails');")&&html.includes("else if(target==='tasks')panel=$('#dailyTasksDetails');"),'command cards still point to their matching detail panels');
 assert.equal((html.match(/id="homeDailyCommandCenter"/g)||[]).length,1);
 assert.equal((html.match(/id="yesterdayAbsenceReview"/g)||[]).length,1);
 assert.equal((html.match(/id="dailyTasksDetails"/g)||[]).length,1);
