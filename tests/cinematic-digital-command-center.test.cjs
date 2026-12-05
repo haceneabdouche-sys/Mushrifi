@@ -31,4 +31,17 @@ for(const token of ['--hud-green:#46ef9a','--hud-orange:#ff9b55','tile[data-go="
 assert.ok(accentCss.includes('rgba(99,230,255,.42)'),'electric-blue upcoming state remains part of the palette');
 assert.ok(accentCss.includes('@media(prefers-reduced-motion:reduce)'),'accent layer respects reduced-motion preferences');
 
+
+const stage61Tag='<style id="mushrifi-cinematic-command-deck-stage61">';
+assert.equal((html.match(/id="mushrifi-cinematic-command-deck-stage61"/g)||[]).length,1,'Stage 61 command-deck composition exists exactly once');
+const stage61Start=html.indexOf(stage61Tag),stage61End=html.indexOf('</style>',stage61Start);
+assert.ok(stage61Start>=0&&stage61End>stage61Start,'Stage 61 composition style is closed');
+const stage61Css=html.slice(stage61Start+stage61Tag.length,stage61End);
+for(const token of ['#home:not(.hidden){','#home:not(.hidden)::before','#home:not(.hidden)>.home-heading','#home:not(.hidden)>.home-daily-command','#home:not(.hidden)>.mushrifi-orbit','#home:not(.hidden)>.institution-pulse-radar','#home:not(.hidden)>.yesterday-absence-review','#home:not(.hidden)>.daily-tasks-panel','#home:not(.hidden)>.home-agenda-disclosure','grid-template-columns:repeat(12,minmax(0,1fr))','@media(max-width:700px)','@media(prefers-reduced-motion:reduce)','@media print']){
+ assert.ok(stage61Css.includes(token),'Stage 61 command-deck feature exists: '+token);
+}
+for(const token of ['id="homeDailyCommandCenter"','id="mushrifiOrbit"','id="institutionPulseRadar"','id="yesterdayAbsenceReview"','id="dailyTasksDetails"','id="homeAgendaDetails"','function renderAppRoute(route)','function go(page,addHistory=true)','function buildHomeCommandCenterMetrics','function renderInstitutionPulseRadar']){
+ assert.ok(html.includes(token),'existing data and navigation feature remains intact: '+token);
+}
+
 console.log('PASS: cinematic dashboard theme, responsive motion, original signature stars and core interaction hooks.');
