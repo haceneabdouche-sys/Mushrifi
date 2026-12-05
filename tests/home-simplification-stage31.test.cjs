@@ -27,8 +27,10 @@ for(const label of ['البحث عن تلميذ','تسجيل الغياب','إش
 
 assert.match(html,/<details class="home-secondary-disclosure home-today-stats" id="homeTodayStats">/,'daily counts are collapsed by default');
 assert.match(html,/<details class="home-pulse-details">\s*<summary>تفاصيل المتابعة<\/summary>/,'leadership metrics are behind a clear disclosure');
-assert.match(html,/<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails" open>/,'upcoming agenda is visible in the Stage 51 daily command center');
-assert.match(html,/<details class="panel daily-tasks-panel" id="dailyTasksDetails"[^>]*\bopen(?:\s|>)/,'priority tasks are expanded on the home screen');
+assert.match(html,/<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails">/,'upcoming agenda remains available in the collapsed Stage 51 daily command center');
+assert.doesNotMatch(html,/<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails" open>/,'upcoming agenda does not expand on initial home load');
+assert.match(html,/<details class="panel daily-tasks-panel" id="dailyTasksDetails"/,'priority tasks remain available in an expandable home panel');
+assert.doesNotMatch(html,/<details class="panel daily-tasks-panel" id="dailyTasksDetails"[^>]*\bopen(?:\s|>)/,'priority tasks are not expanded on initial home load');
 assert.match(html,/<section class="home-daily-command" id="homeDailyCommandCenter"/,'the Stage 51 command center is first on Home');
 const mobileBrandOverride=html.slice(html.lastIndexOf('/* Final Android motion settings:'));
 assert.match(mobileBrandOverride,/header \.credit-name-glint,header \.credit-signature-glint\{\s*display:block!important;visibility:visible!important/,'name and signature star overlays remain visible on phones');
