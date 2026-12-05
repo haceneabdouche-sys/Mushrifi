@@ -50,6 +50,8 @@ assert.equal((hub.match(/class="student-profile-private-flags no-print"/g)||[]).
 const quickAbsence=hub.indexOf('data-profile-action="absence"');
 const otherOperations=hub.indexOf('student-profile-operations-disclosure');
 assert.ok(quickAbsence>=0&&quickAbsence<otherOperations,'daily absence action is visible before the secondary operations disclosure');
+const summaryActionRegion=hub.slice(0,otherOperations);
+assert.equal((summaryActionRegion.match(/data-profile-action=/g)||[]).length,1,'only one primary action is exposed before the user opens secondary operations');
 assert.ok(hub.includes('data-profile-action="late"')&&hub.indexOf('data-profile-action="late"')>otherOperations,'secondary actions stay in the operations disclosure');
 assert.ok(!/<details[^>]*\sopen(?:\s|=|>)/.test(hub),'personal details and operations remain closed by default');
 for(const action of ['absence','late','violation','summons','edit','whatsapp','print'])
