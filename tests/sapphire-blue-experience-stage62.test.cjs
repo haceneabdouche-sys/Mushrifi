@@ -33,4 +33,13 @@ assert.ok(lowPower.includes('@media(prefers-reduced-motion:no-preference)'), 'No
 assert.ok(lowPower.includes('.page #home .mushrifi-orbit-ring.ring-one{animation:mushrifiOrbitSpin 52s linear infinite!important'), 'Only one low-cost transform-based orbit remains animated');
 assert.ok(lowPower.includes('@media(prefers-reduced-motion:reduce)'), 'Reduced-motion users keep all animations disabled');
 assert.ok(!/localStorage|DBKEY|function\s+save|function\s+loadDatabase/.test(lowPower), 'Performance layer must not touch data or storage');
+
+const pulseStart = html.indexOf('function renderInstitutionPulseRadar(today){');
+const pulseEnd = html.indexOf('\nfunction ', pulseStart + 1);
+assert.ok(pulseStart > 0 && pulseEnd > pulseStart, 'Institution pulse renderer remains available');
+const pulseRenderer = html.slice(pulseStart, pulseEnd);
+assert.ok(pulseRenderer.includes('cache.institutionPulseModel'), 'Weekly pulse analysis is cached rather than rescanned on every home render');
+assert.ok(pulseRenderer.includes('cache.attendance===db.attendance&&cache.attendanceCount===db.attendance.length'), 'Pulse cache is tied to the current attendance snapshot');
+assert.ok(html.includes("if(['students','attendance','documents','violations'].some(entity=>changedEntities.has(entity)))homeOverviewCache=null;"), 'Saving attendance changes invalidates the shared home snapshot and pulse cache');
+
 console.log('Mushrifi Stage 62/63 Sapphire visual and Android performance contract: PASS');
