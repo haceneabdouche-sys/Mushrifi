@@ -4537,6 +4537,11 @@ footer{color:#9ab6ce!important}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+/* Preserve one quiet orbital rotation on normal-motion Android devices. */
+@media(prefers-reduced-motion:no-preference){
+ .page #home .mushrifi-orbit-ring.ring-one{animation:mushrifiOrbitSpin 52s linear infinite!important;filter:none!important}
+}
 </style>
 
 <!-- /MUSHRIFI SAPPHIRE BLUE EXPERIENCE — STAGE 62 -->
