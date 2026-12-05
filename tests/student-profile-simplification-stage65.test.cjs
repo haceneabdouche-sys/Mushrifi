@@ -16,7 +16,9 @@ for(const selector of [
   '#reportOutput .student-profile-details-disclosure',
   '#reportOutput .student-profile-operations-disclosure',
   '#reportOutput .student-profile-details-disclosure .student-profile-identity-grid',
-  '#reportOutput .student-profile-operations-disclosure .student-profile-actions',
+  '#reportOutput .student-profile-actions{',
+  '#reportOutput .student-profile-primary-action',
+  '#reportOutput .student-profile-extra-actions',
   '@media(max-width:400px)',
   '@media(prefers-reduced-motion:reduce)',
   '@media print'
@@ -39,6 +41,16 @@ for(const field of [
 assert.ok(hub.includes('student-profile-details-disclosure')&&hub.includes('<details'),'personal details use collapsed progressive disclosure');
 assert.ok(hub.includes('student-profile-quick-meta'),'the student attribute is visible in the compact profile summary');
 assert.ok(hub.includes('student-profile-operations-disclosure'),'operations are placed inside a separate disclosure');
+const personalDetailsStart=hub.indexOf('<details class="student-profile-details-disclosure">');
+const personalDetailsEnd=hub.indexOf('</details>',personalDetailsStart);
+const privacyFlags=hub.indexOf('class="student-profile-private-flags no-print"');
+assert.ok(personalDetailsStart>=0&&personalDetailsEnd>personalDetailsStart,'personal details disclosure is structurally complete');
+assert.ok(privacyFlags>personalDetailsStart&&privacyFlags<personalDetailsEnd,'privacy markers are only visible after opening personal details');
+assert.equal((hub.match(/class="student-profile-private-flags no-print"/g)||[]).length,1,'privacy markers are not duplicated');
+const quickAbsence=hub.indexOf('data-profile-action="absence"');
+const otherOperations=hub.indexOf('student-profile-operations-disclosure');
+assert.ok(quickAbsence>=0&&quickAbsence<otherOperations,'daily absence action is visible before the secondary operations disclosure');
+assert.ok(hub.includes('data-profile-action="late"')&&hub.indexOf('data-profile-action="late"')>otherOperations,'secondary actions stay in the operations disclosure');
 assert.ok(!/<details[^>]*\sopen(?:\s|=|>)/.test(hub),'personal details and operations remain closed by default');
 for(const action of ['absence','late','violation','summons','edit','whatsapp','print'])
   assert.ok(hub.includes('data-profile-action="'+action+'"'),'existing profile action remains rendered: '+action);
