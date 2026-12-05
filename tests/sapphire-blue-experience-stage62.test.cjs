@@ -1,0 +1,18 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const html = fs.readFileSync('android/app/src/main/assets/index.html', 'utf8');
+const start = html.indexOf('<style id="mushrifi-sapphire-experience-stage62">');
+const end = html.indexOf('</style>', start);
+assert.ok(start > 0 && end > start, 'Stage 62 final visual layer must be embedded in the Android WebView asset');
+const css = html.slice(start, end);
+for (const selector of [
+  'body::before', 'mushrifiStarDrift62', '#nav>button.active',
+  '.page :is(.panel,.stat,.tile', '#students .students-table tbody tr',
+  '#reportOutput .student-profile-hub', '@media(prefers-reduced-motion:reduce)',
+  '@media print'
+]) assert.ok(css.includes(selector), `Missing final visual contract: ${selector}`);
+assert.match(css, /linear-gradient\(145deg,#020b19 0%,#061d3b 48%,#03142a 100%\)/);
+assert.match(css, /background:linear-gradient\(145deg,#0b3e6a,#041d3b\)/);
+assert.match(css, /color-scheme:dark/);
+assert.ok(!/localStorage|DBKEY|function\s+save|function\s+loadDatabase/.test(css), 'Stage 62 must remain CSS-only and must not touch data or storage');
+console.log('Mushrifi Stage 62 unified Sapphire visual contract: PASS');
