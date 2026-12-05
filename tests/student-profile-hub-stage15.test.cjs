@@ -102,3 +102,4 @@ assert.ok(!directory.includes('onclick="studentHistory(\'\u0024{s.id}\')"'),
  'student list navigation no longer depends on an inline global handler');
 
 console.log('PASS: Stage 15 unified student profile, identity preservation, direct actions, internal navigation, collapsed historical sections and print separation.');
+// Re-run the complete regression suite after Stage 65 disclosure compatibility update.
