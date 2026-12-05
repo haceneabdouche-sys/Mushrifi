@@ -22,6 +22,14 @@ android {
             keyAlias 'mushrifi'
             keyPassword 'android'
         }
+        // Stage 65 preview uses a distinct cached key because its package ID is isolated.
+        mushrifiStage65Preview {
+            storeFile file(System.getProperty('user.home') + '/.android/mushrifi-stage65-preview/mushrifi-stage65-preview.keystore')
+            storeType 'JKS'
+            storePassword 'android'
+            keyAlias 'mushrifi-stage65'
+            keyPassword 'android'
+        }
         // Release signing is enabled only from protected CI secrets; never commit a keystore.
         release {
             if (System.getenv('MUSHRIFI_KEYSTORE_PATH')) {
@@ -34,11 +42,11 @@ android {
     }
     buildTypes {
         debug {
-            // Keep the test build installable beside the user's production app.
-            applicationIdSuffix '.debug'
-            versionNameSuffix '-debug'
-            manifestPlaceholders = [appLabel: 'مُشرِفي - اختبار']
-            signingConfig signingConfigs.mushrifiDebug
+            // Stage 65 preview is isolated from production and all earlier debug installs.
+            applicationIdSuffix '.stage65preview'
+            versionNameSuffix '-stage65-preview'
+            manifestPlaceholders = [appLabel: 'مُشرِفي - معاينة 65']
+            signingConfig signingConfigs.mushrifiStage65Preview
         }
         release {
             if (System.getenv('MUSHRIFI_KEYSTORE_PATH')) {
