@@ -22,10 +22,10 @@ assert.ok(gradle.includes("applicationId 'dz.mushrifi.app.offline'"),
   'production application ID remains unchanged');
 assert.ok(gradle.includes("applicationIdSuffix '.stage65preview'"),
   'preview package is isolated from both production and previous debug builds');
-assert.ok(gradle.includes("versionNameSuffix '-stage65-preview'"),
-  'preview app is visibly marked as a Stage 65 build');
-assert.ok(gradle.includes("manifestPlaceholders = [appLabel: 'مُشرِفي - معاينة 65']"),
-  'launcher name clearly identifies the preview build');
+assert.ok(gradle.includes("versionNameSuffix '-stage66-preview'"),
+  'preview app is visibly marked as a Stage 66 build');
+assert.ok(gradle.includes("manifestPlaceholders = [appLabel: 'مُشرِفي - معاينة 66']"),
+  'launcher name clearly identifies the updated preview build');
 assert.ok(gradle.includes('signingConfig signingConfigs.mushrifiStage65Preview'),
   'only the preview build uses the new preview signing identity');
 const verifyStart=workflow.indexOf('      - name: Verify Stage 65 preview APK signature and package identity');
