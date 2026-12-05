@@ -5,6 +5,7 @@ on:
     branches:
       - fix/backup-student-roster-recovery
       - feature/mushrifi-2.6-profile-ux-stage65
+      - feature/mushrifi-stage64-final-trigger
     paths:
       - 'android/**'
       - 'tests/**'
@@ -25,7 +26,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || github.ref == 'refs/heads/feature/mushrifi-2.6-profile-ux-stage65' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/daily-command-center-stage51') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/mushrifi-2.6-sapphire-blue-redesign') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/mushrifi-2.6-profile-ux-stage65') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'feature/mushrifi-2.6-sapphire-blue-redesign' && github.event.pull_request.head.ref == 'feature/mushrifi-stage64-ci-rerun') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/mushrifi-2.6-simple-workspace-stage64')
+    if: github.ref == 'refs/heads/fix/backup-student-roster-recovery' || github.ref == 'refs/heads/feature/mushrifi-2.6-profile-ux-stage65' || github.ref == 'refs/heads/feature/mushrifi-stage64-final-trigger' || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/voice-supervisor-assistant-stage50') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/daily-command-center-stage51') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/mushrifi-2.6-sapphire-blue-redesign') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/mushrifi-2.6-profile-ux-stage65') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/mushrifi-stage64-final-trigger') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'feature/mushrifi-2.6-sapphire-blue-redesign' && github.event.pull_request.head.ref == 'feature/mushrifi-stage64-ci-rerun') || (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'fix/backup-student-roster-recovery' && github.event.pull_request.head.ref == 'feature/mushrifi-2.6-simple-workspace-stage64')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -39,30 +40,38 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Restore persistent Mushrifi debug signing key
+      - name: Restore Stage 65 preview signing identity
         uses: actions/cache@v4
         with:
-          path: ~/.android/mushrifi-debug.keystore
-          key: mushrifi-android-debug-signing-v1
-      - name: Verify the persistent Mushrifi debug signing identity
+          path: ~/.android/mushrifi-stage65-preview
+          key: mushrifi-stage65-preview-signing-v1
+      - name: Initialize or verify Stage 65 preview signing identity
         shell: bash
         run: |
           set -euo pipefail
-          KEYSTORE="$HOME/.android/mushrifi-debug.keystore"
+          KEY_DIR="$HOME/.android/mushrifi-stage65-preview"
+          KEYSTORE="$KEY_DIR/mushrifi-stage65-preview.keystore"
+          FINGERPRINT_FILE="$KEY_DIR/mushrifi-stage65-preview.sha256"
+          mkdir -p "$KEY_DIR"
           if [ ! -s "$KEYSTORE" ]; then
-            echo "::error::The saved Mushrifi debug keystore was not restored. Refusing to generate a replacement key because Android would reject it as a package-signature conflict."
+            keytool -genkeypair -v -alias mushrifi-stage65 -keyalg RSA -keysize 2048 -validity 10000 -storetype JKS -keystore "$KEYSTORE" -storepass android -keypass android -dname "CN=Mushrifi Stage 65 Preview, OU=Android Test, O=Hacene Abdouche, C=DZ"
+          fi
+          ACTUAL_SHA256="$(keytool -list -v -keystore "$KEYSTORE" -storepass android -alias mushrifi-stage65 2>/dev/null | sed -n 's/^[[:space:]]*SHA256: //p' | head -n 1)"
+          if [ -z "$ACTUAL_SHA256" ]; then
+            echo "::error::The isolated Stage 65 preview key could not be inspected."
             exit 1
           fi
-          ACTUAL_SHA256="$(keytool -list -v -keystore "$KEYSTORE" -storepass android -alias mushrifi 2>/dev/null | sed -n 's/^[[:space:]]*SHA256: //p' | head -n 1)"
-          EXPECTED_SHA256="D2:6A:A6:EB:A4:BF:B9:1D:70:12:C1:93:28:F9:01:12:51:84:BA:20:01:17:71:75:43:93:61:92:30:F5:FE:43"
-          if [ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]; then
-            echo "::error::The restored debug signing certificate does not match the existing Mushrifi test installation. Refusing to build an incompatible APK."
-            echo "Expected SHA-256: $EXPECTED_SHA256"
-            echo "Actual SHA-256: ${ACTUAL_SHA256:-missing}"
-            exit 1
+          if [ -s "$FINGERPRINT_FILE" ]; then
+            EXPECTED_SHA256="$(cat "$FINGERPRINT_FILE")"
+            if [ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]; then
+              echo "::error::The Stage 65 preview signing identity changed unexpectedly."
+              exit 1
+            fi
+          else
+            printf '%s\n' "$ACTUAL_SHA256" > "$FINGERPRINT_FILE"
           fi
-          chmod 600 "$KEYSTORE"
-          echo "Verified the existing Mushrifi debug signing certificate: $ACTUAL_SHA256"
+          chmod 600 "$KEYSTORE" "$FINGERPRINT_FILE"
+          echo "Verified isolated Stage 65 preview signing certificate: $ACTUAL_SHA256"
       - name: Prepare transparent full-color signature logo
         run: |
           python -m pip install --quiet pillow numpy
@@ -332,17 +341,17 @@ jobs:
           grep -q 'window.openStudentProfileAttendanceEdit' android/app/src/main/assets/index.html
       - name: Run debug package isolation regression test
         run: node tests/debug-package-isolation.test.cjs
-      - name: Run Stage 45 persistent debug signing identity regression test
-        run: node tests/debug-signing-stability-stage45.test.cjs
+      - name: Run Stage 65 preview signing identity regression test
+        run: node tests/debug-signing-stage65-preview.test.cjs
       - name: Build Build-75-compatible update APK
         run: gradle --no-daemon -p android assembleDebug
-      - name: Name isolated cinematic debug APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Mushrifi-2.6-cinematic-debug.apk
-      - name: Upload isolated cinematic debug APK
+      - name: Name isolated Stage 65 preview APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Mushrifi-2.6-stage65-preview.apk
+      - name: Upload isolated Stage 65 preview APK
         uses: actions/upload-artifact@v4
         with:
-          name: mushrifi-cinematic-debug-isolated
-          path: Mushrifi-2.6-cinematic-debug.apk
+          name: mushrifi-stage65-preview-isolated
+          path: Mushrifi-2.6-stage65-preview.apk
           if-no-files-found: error
           retention-days: 30
 
