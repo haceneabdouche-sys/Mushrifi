@@ -4742,7 +4742,7 @@ footer{color:#9ab6ce!important}
 #reportOutput .student-profile-kpis>.stat span{font-size:10px!important;line-height:1.45!important}
 #reportOutput .student-profile-details-disclosure,
 #reportOutput .student-profile-operations-disclosure{
- order:3!important;display:block!important;min-width:0!important;
+ order:4!important;display:block!important;min-width:0!important;
  margin:0!important;overflow:hidden!important;color:#eaf7ff!important;
  background:linear-gradient(145deg,rgba(5,43,77,.96),rgba(3,24,48,.98))!important;
  border:1px solid rgba(87,191,237,.36)!important;border-radius:14px!important;
@@ -4810,18 +4810,31 @@ footer{color:#9ab6ce!important}
 #reportOutput .student-profile-details-disclosure .student-profile-identity-grid>div:nth-child(6){
  grid-column:1/-1!important
 }
-#reportOutput .student-profile-operations-disclosure{order:4!important}
-#reportOutput .student-profile-operations-disclosure .student-profile-actions{
- display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
- gap:7px!important;margin:0!important;padding:9px!important;
- background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important
+#reportOutput .student-profile-actions{
+ order:3!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ gap:8px!important;margin:0!important;padding:0!important;background:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important
 }
-#reportOutput .student-profile-operations-disclosure .student-profile-actions::before{display:none!important}
-#reportOutput .student-profile-operations-disclosure .student-profile-actions>.btn{
+#reportOutput .student-profile-actions::before{display:none!important}
+#reportOutput .student-profile-primary-action{
+ width:100%!important;min-height:48px!important;margin:0!important;
+ color:#033344!important;background:linear-gradient(135deg,#74f4e5,#17c8b4 58%,#078e9e)!important;
+ border:1px solid #9fffee!important;border-radius:13px!important;box-shadow:0 2px 8px rgba(0,0,0,.14)!important;
+ font-size:14px!important;font-weight:900!important
+}
+#reportOutput .student-profile-operations-disclosure{order:4!important}
+#reportOutput .student-profile-extra-actions{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:7px!important;margin:0!important;padding:9px!important
+}
+#reportOutput .student-profile-extra-actions>.btn{
  min-width:0!important;min-height:42px!important;padding:7px!important;font-size:11px!important;
  border-radius:10px!important;box-shadow:none!important
 }
-#reportOutput .student-profile-private-flags{order:5!important;margin:0!important}
+#reportOutput .student-profile-details-disclosure .student-profile-private-flags{
+ margin:0 9px 9px!important
+}
+#reportOutput .student-profile-private-flags{margin:0!important}
 #reportOutput #studentProfileActionStatus{order:6!important;margin:0!important;min-height:0!important}
 #reportOutput .student-profile-toolbar{order:7!important;margin:0!important}
 @media(max-width:400px){
@@ -9665,33 +9678,38 @@ window.studentHistory=(id,focusFollowupId)=>{
     <summary><span><strong>البيانات الشخصية وبيانات الولي</strong><small>الاسم، تاريخ الميلاد، الاتصال والعنوان</small></span><span class="student-profile-disclosure-icon" aria-hidden="true">＋</span></summary>
     <div class="student-profile-identity-grid">
      <div><small>الاسم</small><strong>${esc(s.first||'—')}</strong></div><div><small>اللقب</small><strong>${esc(s.last||'—')}</strong></div>
-     <div><small>الصفة</small><strong>${esc(s.attribute||s.status||'—')}</strong></div><div><small>اسم الولي</small><strong>${esc(s.guardian||'—')}</strong></div>
+<div><small>اسم الولي</small><strong>${esc(s.guardian||'—')}</strong></div>
      <div><small>رقم الهاتف</small><strong dir="ltr">${esc(s.phone||'—')}</strong></div><div><small>عنوان الولي</small><strong>${esc(s.guardianAddress||'—')}</strong></div><div><small>تاريخ الميلاد</small><strong>${esc(s.birthDate||'—')}</strong></div>
     </div>
+   <div class="student-profile-private-flags no-print" aria-label="علامات الخصوصية الخاصة بالتلميذ">
+    <div class="student-profile-private-flags-head"><strong>علامات الخصوصية</strong><small>تظهر داخل ملف التلميذ فقط</small></div>
+    <div class="student-profile-private-flags-list">${privacyFlagMarkup}</div>
+   </div>
    </details>
    <div class="student-profile-private-flags no-print" aria-label="علامات الخصوصية الخاصة بالتلميذ">
     <div class="student-profile-private-flags-head"><strong>علامات الخصوصية</strong><small>تظهر داخل ملف التلميذ فقط</small></div>
     <div class="student-profile-private-flags-list">${privacyFlagMarkup}</div>
    </div>
-   <div class="student-profile-kpis" id="studentProfileKpis" aria-label="ملخص سجلات التلميذ">
-    <div class="stat" data-profile-kpi-target="studentProfileAbsences" role="button" tabindex="0" aria-label="عرض تفاصيل الغيابات"><small>الغيابات</small><strong>${abs.length.toLocaleString('ar-DZ')}</strong><span>${absHours.toLocaleString('ar-DZ')} ساعة معروفة</span></div>
+LocaleString('ar-DZ')} ساعة معروفة</span></div>
     <div class="stat" data-profile-kpi-target="studentProfileLateness" role="button" tabindex="0" aria-label="عرض تفاصيل التأخرات"><small>التأخرات</small><strong>${late.length.toLocaleString('ar-DZ')}</strong><span>${lateMinutes.toLocaleString('ar-DZ')} دقيقة معروفة</span></div>
     <div class="stat" data-profile-kpi-target="studentProfileViolations" role="button" tabindex="0" aria-label="عرض تفاصيل المخالفات"><small>المخالفات</small><strong>${v.length.toLocaleString('ar-DZ')}</strong><span>سجلات مرتبطة بالملف</span></div>
     <div class="stat" data-profile-kpi-target="studentProfileDocuments" role="button" tabindex="0" aria-label="عرض الاستدعاءات والوثائق"><small>الوثائق</small><strong>${d.length.toLocaleString('ar-DZ')}</strong><span>${summons.length.toLocaleString('ar-DZ')} استدعاء</span></div>
     <div class="stat" data-profile-kpi-target="studentProfileFollowups" role="button" tabindex="0" aria-label="عرض تفاصيل المتابعات التربوية"><small>متابعات قيد العمل</small><strong>${followupView.pending.toLocaleString('ar-DZ')}</strong><span>من أصل ${followupView.total.toLocaleString('ar-DZ')}</span></div>
    </div>
-   <details class="student-profile-operations-disclosure no-print">
-    <summary><span><strong>العمليات</strong><small>تسجيل ومتابعة وتواصل وطباعة</small></span><span class="student-profile-disclosure-icon" aria-hidden="true">＋</span></summary>
    <div class="student-profile-actions no-print" id="studentProfileActions" aria-label="الإجراءات السريعة">
-    <button type="button" class="btn primary" data-profile-action="absence"${licenseReadOnly?' disabled aria-disabled="true"':''}>تسجيل غياب</button>
-    <button type="button" class="btn" data-profile-action="late"${licenseReadOnly?' disabled aria-disabled="true"':''}>تسجيل تأخر</button>
-    <button type="button" class="btn" data-profile-action="violation"${licenseReadOnly?' disabled aria-disabled="true"':''}>تسجيل مخالفة</button>
-    <button type="button" class="btn" data-profile-action="summons"${licenseReadOnly?' disabled aria-disabled="true"':''}>إنشاء استدعاء</button>
-    <button type="button" class="btn" data-profile-action="edit"${licenseReadOnly?' disabled aria-disabled="true"':''}>تعديل البطاقة</button>
-    <button type="button" class="btn" data-profile-action="whatsapp" onclick="openGuardianWhatsApp('${s.id}')">مراسلة الولي عبر واتساب</button>
-    <button type="button" class="btn" data-profile-action="print">طباعة التقرير</button>
+    <button type="button" class="btn primary student-profile-primary-action" data-profile-action="absence"${licenseReadOnly?' disabled aria-disabled="true"':''}>تسجيل غياب اليوم</button>
+    <details class="student-profile-operations-disclosure no-print">
+     <summary><span><strong>بقية العمليات</strong><small>تسجيل التأخر والمخالفات والتواصل والطباعة</small></span><span class="student-profile-disclosure-icon" aria-hidden="true">＋</span></summary>
+     <div class="student-profile-extra-actions">
+      <button type="button" class="btn" data-profile-action="late"${licenseReadOnly?' disabled aria-disabled="true"':''}>تسجيل تأخر</button>
+      <button type="button" class="btn" data-profile-action="violation"${licenseReadOnly?' disabled aria-disabled="true"':''}>تسجيل مخالفة</button>
+      <button type="button" class="btn" data-profile-action="summons"${licenseReadOnly?' disabled aria-disabled="true"':''}>إنشاء استدعاء</button>
+      <button type="button" class="btn" data-profile-action="edit"${licenseReadOnly?' disabled aria-disabled="true"':''}>تعديل البطاقة</button>
+      <button type="button" class="btn" data-profile-action="whatsapp" onclick="openGuardianWhatsApp('${s.id}')">مراسلة الولي عبر واتساب</button>
+      <button type="button" class="btn" data-profile-action="print">طباعة التقرير</button>
+     </div>
+    </details>
    </div>
-   </details>
    <p id="studentProfileActionStatus" class="muted no-print" role="status" aria-live="polite"></p>
    
    <div class="no-print student-profile-toolbar">
