@@ -109,8 +109,3 @@ assert.ok(js.includes('preserveUndoOnNextSave'),'undo/recovery save protection r
 
 console.log('PASS: Stage 64 compact student cards, progressive disclosure, safe action routing and one-row mobile navigation.');
 
-// CI re-run marker after correcting the renderer VM fixture.
-// Stacked CI verification marker; no application behavior changes.
-// Final release-candidate CI trigger for the Stage 64 UX pass.
-// Fresh PR-open event to validate the corrected Stage 64 contract.
-// Synchronize final validation after name-order fixture correction.
