@@ -28,6 +28,14 @@ assert.ok(gradle.includes("manifestPlaceholders = [appLabel: 'مُشرِفي - �
   'launcher name clearly identifies the preview build');
 assert.ok(gradle.includes('signingConfig signingConfigs.mushrifiStage65Preview'),
   'only the preview build uses the new preview signing identity');
+const verifyStart=workflow.indexOf('      - name: Verify Stage 65 preview APK signature and package identity');
+const verifyEnd=workflow.indexOf('      - name: Name isolated Stage 65 preview APK',verifyStart);
+assert.ok(verifyStart>=0&&verifyEnd>verifyStart,'the built APK is verified before it is uploaded');
+const verifyStep=workflow.slice(verifyStart,verifyEnd);
+assert.ok(verifyStep.includes('apksigner verify --verbose --print-certs'),'Android verifies the actual APK signature');
+assert.ok(verifyStep.includes('mushrifi-stage65-preview.sha256'),'the built APK is compared with the persistent preview certificate fingerprint');
+assert.ok(verifyStep.includes('aapt dump badging'),'the actual APK manifest package name is inspected');
+assert.ok(verifyStep.includes('dz.mushrifi.app.offline.stage65preview'),'the uploaded package ID must be the isolated Stage 65 preview ID');
 const releaseStart=gradle.indexOf('        release {',gradle.indexOf('        debug {'));
 const releaseEnd=gradle.indexOf('\n        }\n    }',releaseStart);
 assert.ok(releaseStart>=0&&releaseEnd>releaseStart,'release build type remains declared');
