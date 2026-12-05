@@ -7625,15 +7625,17 @@ function renderDailyFollowupDashboard(today,nowValue,snapshot){
  $('#dailyTasksSubCount').textContent='استدعاءات قريبة: '+s.summonsNext24h.toLocaleString('ar-DZ')+' · مواعيد اليوم: '+s.agendaToday.toLocaleString('ar-DZ')+' · مراجعات تربوية: '+(s.followupReviews.overdue+s.followupReviews.dueToday+s.followupReviews.upcoming7Days).toLocaleString('ar-DZ')+(s.unlinkedPending||s.unlinkedSummons||s.followupReviews.unlinked?' · سجلات تحتاج تحقق هوية: '+(s.unlinkedPending+s.unlinkedSummons+s.followupReviews.unlinked).toLocaleString('ar-DZ'):'');
  const chips=$('#dailySectionBreakdown');chips.innerHTML=s.sections.length?s.sections.slice(0,8).map(x=>'<span class="daily-section-chip">'+esc(x.label)+'<b>غياب '+x.absences+' · تأخر '+x.lateness+' · '+x.students+' تلميذ</b></span>').join('')+'<span class="muted">'+(s.sections.length>8?'عرض 8 من '+s.sections.length+' أقسام. ':'')+'عدد الأقسام ذات الحركة: '+s.sections.length+'</span>':'<span class="muted">لا توجد حركة مسجلة اليوم.</span>';
  const list=$('#dailyTasksList');
- list.innerHTML=s.tasks.length?s.tasks.slice(0,10).map(x=>{
-  const kindLabel=x.kind==='pending'?'قيد التبرير':x.kind==='unlinked'?'تحقق من الهوية':x.kind==='summons'?'استدعاء قريب':x.kind==='today'?'متابعة اليوم':x.kind==='agenda'?'مهمة أجندة':x.kind==='followup-overdue'?'مراجعة تربوية متأخرة':x.kind==='followup-dueToday'?'مراجعة تربوية اليوم':x.kind==='followup-upcoming7Days'?'مراجعة تربوية قريبة':'تحقق من متابعة تربوية';
-  const followupAction=x.followupId&&x.studentId?'<button type="button" class="btn small primary" data-daily-student-id="'+esc(x.studentId)+'" data-daily-followup-id="'+esc(x.followupId)+'">فتح سجل المتابعة</button>':'';
-  const profileAction=x.studentId&&!x.followupId?'<button type="button" class="btn small" data-daily-student-id="'+esc(x.studentId)+'">فتح ملفه</button>':'';
-  const pageAction=!followupAction?'<button type="button" class="btn small primary" data-daily-page="'+esc(x.page)+'" data-daily-record-id="'+esc(x.recordId||'')+'" data-daily-document-id="'+esc(x.documentId||'')+'" data-daily-agenda-date="'+esc(x.agendaDate||today)+'">'+esc(x.kind==='followup-unlinked'?'مراجعة الهوية':x.page==='documents'?'فتح الاستدعاء':x.page==='attendance'?'مراجعة السجل':x.page==='agenda'?'فتح الأجندة':'عرض')+'</button>':'';
-  return '<div class="daily-task-item" data-task-priority="'+esc(x.priority)+'"><div class="task-copy"><span class="daily-task-kind">'+esc(kindLabel)+'</span><strong>'+esc(x.title)+'</strong><small>'+esc(x.studentId?name(x.studentId):'')+(x.studentId?' · ':'')+esc(x.detail)+'</small></div><div class="task-actions">'+profileAction+followupAction+pageAction+'</div></div>';
- }).join(''):'<p class="empty">لا توجد مهام تحتاج إجراءً اليوم. أحسنت، المتابعة مكتملة.</p>';
- list.querySelectorAll('[data-daily-page],[data-daily-student-id]').forEach(b=>b.addEventListener('click',()=>openDailyDashboardTask(b)));
- if(s.totalTasks>10)list.insertAdjacentHTML('beforeend','<p class="muted daily-task-overflow">يُعرض أعلى 10 إجراءات حسب الأولوية من أصل '+s.totalTasks.toLocaleString('ar-DZ')+'؛ بقية السجلات ما زالت محفوظة في صفحاتها الأصلية.</p>');
+ if($('#dailyTasksDetails')?.open){
+  list.innerHTML=s.tasks.length?s.tasks.slice(0,10).map(x=>{
+   const kindLabel=x.kind==='pending'?'قيد التبرير':x.kind==='unlinked'?'تحقق من الهوية':x.kind==='summons'?'استدعاء قريب':x.kind==='today'?'متابعة اليوم':x.kind==='agenda'?'مهمة أجندة':x.kind==='followup-overdue'?'مراجعة تربوية متأخرة':x.kind==='followup-dueToday'?'مراجعة تربوية اليوم':x.kind==='followup-upcoming7Days'?'مراجعة تربوية قريبة':'تحقق من متابعة تربوية';
+   const followupAction=x.followupId&&x.studentId?'<button type="button" class="btn small primary" data-daily-student-id="'+esc(x.studentId)+'" data-daily-followup-id="'+esc(x.followupId)+'">فتح سجل المتابعة</button>':'';
+   const profileAction=x.studentId&&!x.followupId?'<button type="button" class="btn small" data-daily-student-id="'+esc(x.studentId)+'">فتح ملفه</button>':'';
+   const pageAction=!followupAction?'<button type="button" class="btn small primary" data-daily-page="'+esc(x.page)+'" data-daily-record-id="'+esc(x.recordId||'')+'" data-daily-document-id="'+esc(x.documentId||'')+'" data-daily-agenda-date="'+esc(x.agendaDate||today)+'">'+esc(x.kind==='followup-unlinked'?'مراجعة الهوية':x.page==='documents'?'فتح الاستدعاء':x.page==='attendance'?'مراجعة السجل':x.page==='agenda'?'فتح الأجندة':'عرض')+'</button>':'';
+   return '<div class="daily-task-item" data-task-priority="'+esc(x.priority)+'"><div class="task-copy"><span class="daily-task-kind">'+esc(kindLabel)+'</span><strong>'+esc(x.title)+'</strong><small>'+esc(x.studentId?name(x.studentId):'')+(x.studentId?' · ':'')+esc(x.detail)+'</small></div><div class="task-actions">'+profileAction+followupAction+pageAction+'</div></div>';
+  }).join(''):'<p class="empty">لا توجد مهام تحتاج إجراءً اليوم. أحسنت، المتابعة مكتملة.</p>';
+  list.querySelectorAll('[data-daily-page],[data-daily-student-id]').forEach(b=>b.addEventListener('click',()=>openDailyDashboardTask(b)));
+  if(s.totalTasks>10)list.insertAdjacentHTML('beforeend','<p class="muted daily-task-overflow">يُعرض أعلى 10 إجراءات حسب الأولوية من أصل '+s.totalTasks.toLocaleString('ar-DZ')+'؛ بقية السجلات ما زالت محفوظة في صفحاتها الأصلية.</p>');
+ }
  return s;
 }
 function getHomeLeadershipSnapshot(today,nowValue){
