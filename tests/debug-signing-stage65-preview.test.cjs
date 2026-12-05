@@ -42,4 +42,7 @@ assert.ok(releaseStart>=0&&releaseEnd>releaseStart,'release build type remains d
 assert.ok(!gradle.slice(releaseStart,releaseEnd).includes('applicationIdSuffix'),
   'production release package ID is not changed');
 
-console.log('PASS: Stage 65 preview has its own cached signing identity and an isolated Android package; production and previous debug installations remain untouched.');
+assert.ok(workflow.includes('name: mushrifi-stage66-preview-isolated') &&
+  workflow.includes('Mushrifi-2.6-stage66-preview.apk'),
+  'the uploaded build artifact is labelled as the Stage 66 preview');
+console.log('PASS: Stage 66 preview retains its isolated cached signing identity and Android package; production and previous debug installations remain untouched.');
