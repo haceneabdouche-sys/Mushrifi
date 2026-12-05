@@ -345,6 +345,38 @@ jobs:
         run: node tests/debug-signing-stage65-preview.test.cjs
       - name: Build Build-75-compatible update APK
         run: gradle --no-daemon -p android assembleDebug
+      - name: Verify Stage 65 preview APK signature and package identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          if [ ! -s "$APK" ] || [ -z "$SDK_ROOT" ] || [ ! -d "$SDK_ROOT/build-tools" ]; then
+            echo "::error::APK or Android build-tools were not found for post-build verification."
+            exit 1
+          fi
+          APKSIGNER="$(find "$SDK_ROOT/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          AAPT="$(find "$SDK_ROOT/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          if [ -z "$APKSIGNER" ] || [ -z "$AAPT" ]; then
+            echo "::error::Android apksigner/aapt tools are missing."
+            exit 1
+          fi
+          REPORT="/tmp/mushrifi-stage65-apk-signature.txt"
+          "$APKSIGNER" verify --verbose --print-certs "$APK" | tee "$REPORT"
+          ACTUAL_SHA256="$(sed -n 's/.*certificate SHA-256 digest: *//p' "$REPORT" | head -n 1 | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')"
+          EXPECTED_SHA256="$(tr -d ':[:space:]' < "$HOME/.android/mushrifi-stage65-preview/mushrifi-stage65-preview.sha256" | tr '[:upper:]' '[:lower:]')"
+          if [ -z "$ACTUAL_SHA256" ] || [ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]; then
+            echo "::error::The APK signer does not match the persistent Stage 65 preview identity."
+            echo "Expected: $EXPECTED_SHA256"
+            echo "Actual: ${ACTUAL_SHA256:-missing}"
+            exit 1
+          fi
+          PACKAGE="$("$AAPT" dump badging "$APK" | sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p" | head -n 1)"
+          if [ "$PACKAGE" != "dz.mushrifi.app.offline.stage65preview" ]; then
+            echo "::error::Unexpected preview APK package ID: ${PACKAGE:-missing}"
+            exit 1
+          fi
+          echo "Verified Stage 65 APK package and SHA-256 signer: $PACKAGE / $ACTUAL_SHA256"
       - name: Name isolated Stage 65 preview APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Mushrifi-2.6-stage65-preview.apk
       - name: Upload isolated Stage 65 preview APK
