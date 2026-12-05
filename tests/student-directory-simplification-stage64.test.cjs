@@ -81,7 +81,7 @@ const sandbox={
   console
 };
 vm.createContext(sandbox);
-vm.runInContext('function renderStudentDirectory(){'+renderer.slice('function renderStudentDirectory(){'.length)+'\n}',sandbox);
+vm.runInContext(renderer,sandbox);
 vm.runInContext('renderStudentDirectory()',sandbox);
 assert.ok(studentRows.innerHTML.includes('وائل عيسو'),'student name remains visible');
 assert.ok(studentRows.innerHTML.includes('رشيد')&&studentRows.innerHTML.includes('0775671775'),'guardian and phone remain available in details');
