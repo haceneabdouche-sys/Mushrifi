@@ -37,6 +37,7 @@ for(const field of [
   'name','last','attribute','guardian','phone','guardianAddress','birthDate'
 ])assert.ok(hub.includes('s.'+field),'student identity field remains available: '+field);
 assert.ok(hub.includes('student-profile-details-disclosure')&&hub.includes('<details'),'personal details use collapsed progressive disclosure');
+assert.ok(hub.includes('student-profile-quick-meta'),'the student attribute is visible in the compact profile summary');
 assert.ok(hub.includes('student-profile-operations-disclosure'),'operations are placed inside a separate disclosure');
 assert.ok(!/<details[^>]*\sopen(?:\s|=|>)/.test(hub),'personal details and operations remain closed by default');
 for(const action of ['absence','late','violation','summons','edit','whatsapp','print'])
