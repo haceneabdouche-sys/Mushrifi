@@ -83,6 +83,7 @@ const nodeFor=selector=>{
   return dailyNodes.get(selector);
 };
 const dailyContext={
+  db:{attendance:[]},
   $:nodeFor,
   esc:value=>String(value??''),
   name:id=>'اسم '+id,
