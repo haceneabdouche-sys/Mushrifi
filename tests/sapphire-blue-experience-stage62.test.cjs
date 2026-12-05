@@ -32,5 +32,5 @@ for (const rule of [
 assert.ok(lowPower.includes('@media(prefers-reduced-motion:no-preference)'), 'Normal-motion devices retain a restrained orbit animation');
 assert.ok(lowPower.includes('.page #home .mushrifi-orbit-ring.ring-one{animation:mushrifiOrbitSpin 52s linear infinite!important'), 'Only one low-cost transform-based orbit remains animated');
 assert.ok(lowPower.includes('@media(prefers-reduced-motion:reduce)'), 'Reduced-motion users keep all animations disabled');
-assert.ok(!/localStorage|DBKEY|function\\s+save|function\\s+loadDatabase/.test(lowPower), 'Performance layer must not touch data or storage');
+assert.ok(!/localStorage|DBKEY|function\s+save|function\s+loadDatabase/.test(lowPower), 'Performance layer must not touch data or storage');
 console.log('Mushrifi Stage 62/63 Sapphire visual and Android performance contract: PASS');
