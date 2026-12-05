@@ -4958,6 +4958,8 @@ footer{color:#9ab6ce!important}
   </div>
  </section>
 
+<details class="home-secondary-disclosure home-radar-disclosure" id="institutionPulseDetails">
+ <summary><span><strong>نبض المؤسسة</strong><small>تحليل حركة الغياب والتأخر خلال الأيام السبعة الأخيرة</small></span><span class="pill">المرصد الأسبوعي</span></summary>
  <section class="institution-pulse-radar" id="institutionPulseRadar" aria-labelledby="institutionPulseHeading">
  <div class="institution-pulse-head">
   <div class="institution-pulse-head-copy">
@@ -4980,6 +4982,7 @@ footer{color:#9ab6ce!important}
  <div class="institution-pulse-sections" id="institutionPulseSections" role="group" aria-label="تصفية سجلات المرصد بحسب القسم" aria-live="polite"><p class="empty">جارٍ تحليل توزيع الأقسام...</p></div>
  <div class="institution-pulse-detail" id="institutionPulseDetail" aria-live="polite"><p class="empty">جارٍ إعداد المرصد الأسبوعي...</p></div>
 </section>
+</details>
 <section class="panel yesterday-absence-review" id="yesterdayAbsenceReview" aria-labelledby="yesterdayAbsenceHeading">
  <div class="yesterday-absence-head">
   <div><span class="home-eyebrow">متابعة يومية</span><h2 id="yesterdayAbsenceHeading">غيابات الأمس — للمراجعة اليوم</h2>
@@ -4989,7 +4992,7 @@ footer{color:#9ab6ce!important}
  <div id="yesterdayAbsenceQueue" class="yesterday-absence-queue" aria-live="polite"><p class="empty">جارٍ تحميل غيابات الأمس...</p></div>
 </section>
 
-<details class="panel daily-tasks-panel" id="dailyTasksDetails" open aria-labelledby="dailyTasksHeading">
+<details class="panel daily-tasks-panel" id="dailyTasksDetails" aria-labelledby="dailyTasksHeading">
 <summary class="daily-tasks-summary"><span><strong id="dailyTasksHeading">لوحة المتابعة اليومية الذكية</strong><small>المؤشرات والمهام التي تحتاج إلى إجراء</small></span><span class="pill" id="dailyTasksCount">0 متابعة</span></summary>
 <div class="daily-tasks-content">
 <p class="muted">ملخص حيّ لعمل اليوم: الغياب والتأخر، التبريرات المنتظرة، الاستدعاءات القريبة، ومهام الأجندة. الأرقام تُحسب من السجلات ولا تغيّرها هذه اللوحة.</p>
@@ -5011,7 +5014,7 @@ footer{color:#9ab6ce!important}
 
 </div>
 </details>
-<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails" open>
+<details class="home-secondary-disclosure home-agenda-disclosure" id="homeAgendaDetails">
  <summary><span><strong>مواعيدي ومهامي القادمة</strong><small>عرض المواعيد المسجلة خلال الأيام السبعة القادمة</small></span></summary>
  <section class="panel agenda-home-panel" aria-labelledby="upcomingAgendaHeading">
   <div class="panel-title-row"><h2 id="upcomingAgendaHeading">مواعيدي ومهامي القادمة</h2><button type="button" class="btn small" data-go="agenda">فتح الأجندة</button></div>
@@ -7691,6 +7694,27 @@ function renderAttendancePatternInsights(snapshot){
  list.querySelectorAll('[data-pattern-student-id]').forEach(button=>button.addEventListener('click',()=>window.studentHistory(button.dataset.patternStudentId)));
 }
 
+function getHomeAttendancePatternSnapshot(overview){
+ if(!overview||typeof overview!=='object')return {items:[],studentCount:0,window:null};
+ if(!overview.patterns)overview.patterns=buildAttendancePatternInsights(db.attendance,overview.date,id=>student(id));
+ return overview.patterns;
+}
+function refreshHomeDisclosure(target){
+ if(document.querySelector('.page:not(.hidden)')?.id!=='home')return;
+ const today=dateISO();
+ if(target==='patterns'){
+  const panel=$('#attendancePatternDetails');if(!panel?.open)return;
+  const overview=getHomeOverviewSnapshot(today);
+  renderAttendancePatternInsights(getHomeAttendancePatternSnapshot(overview));
+ }else if(target==='radar'){
+  if(!$('#institutionPulseDetails')?.open)return;
+  renderInstitutionPulseRadar(today);
+ }else if(target==='agenda'){
+  if(!$('#homeAgendaDetails')?.open)return;
+  renderAgendaHome(today);
+ }
+}
+
 function renderSmartDashboard(today,snapshot,patternSnapshot){
  const s=snapshot||buildSmartDashboardSnapshot(db.attendance,db.violations,today,id=>student(id));
  $('#smartMonthAbsences').textContent=s.current.absences.toLocaleString('ar-DZ');$('#smartMonthLateness').textContent=s.current.lateness.toLocaleString('ar-DZ');$('#smartMonthViolations').textContent=s.current.violations.toLocaleString('ar-DZ');
@@ -7890,8 +7914,7 @@ function getHomeOverviewSnapshot(today){
  const c=homeOverviewCache;
  if(c&&c.date===today&&c.students===db.students&&c.attendance===db.attendance&&c.documents===db.documents&&c.violations===db.violations&&c.studentCount===db.students.length&&c.attendanceCount===db.attendance.length&&c.documentsCount===db.documents.length&&c.violationsCount===db.violations.length)return c.snapshot;
  const snapshot=buildHomeOverviewSnapshot(today);
- // Keep expensive pattern analysis in the same identity-aware cache, outside the pure overview aggregator.
- snapshot.patterns=buildAttendancePatternInsights(db.attendance,today,id=>student(id));
+
  homeOverviewCache={date:today,students:db.students,attendance:db.attendance,documents:db.documents,violations:db.violations,studentCount:db.students.length,attendanceCount:db.attendance.length,documentsCount:db.documents.length,violationsCount:db.violations.length,snapshot};
  return snapshot;
 }
@@ -7914,13 +7937,13 @@ if(activePage==='home'){
  $('#todayAbs').textContent=overview.todayAbs;$('#todayLate').textContent=overview.todayLate;$('#todayViol').textContent=overview.todayViol;$('#todaySummons').textContent=overview.todaySummons;
  // The immutable-by-commit home snapshot avoids repeated full-history scans while navigating.
  renderSmartDashboard(overview.date,overview.monthly);
- renderAttendancePatternInsights(overview.patterns);
- renderInstitutionPulseRadar(overview.date);
+ if($('#attendancePatternDetails')?.open)renderAttendancePatternInsights(getHomeAttendancePatternSnapshot(overview));
+ if($('#institutionPulseDetails')?.open)renderInstitutionPulseRadar(overview.date);
  const leadership=getHomeLeadershipSnapshot(overview.date,Date.now());
  renderHomeLeadershipPulse(leadership.daily,leadership.date,leadership.now);
  renderDailyFollowupDashboard(leadership.date,leadership.now,leadership.daily);
  renderYesterdayAbsenceQueue(overview.date);
- renderAgendaHome(leadership.date);
+ if($('#homeAgendaDetails')?.open)renderAgendaHome(leadership.date);
  const recent=overview.recent;
  $('#recentCount').textContent=recent.length+' عملية';$('#recent').className=recent.length?'':'empty';$('#recent').innerHTML=recent.length?`<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>التلميذ</th><th>نوع العملية</th></tr></thead><tbody>${recent.map(item=>`<tr><td>${esc(item.date)}</td><td>${esc(item.t)}</td><td><span class="pill">${esc(item.desc)}</span></td></tr>`).join('')}</tbody></table></div>`:'لا توجد عمليات مسجلة بعد.';
  }
@@ -11374,6 +11397,9 @@ $('#guardianReceptionCancelEdit')?.addEventListener('click',()=>resetGuardianRec
 
 render();refreshUndoPanel();
 $('#homePulseOpenTasks')?.addEventListener('click',openHomePulseTasks);
+$('#attendancePatternDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('patterns'));
+$('#institutionPulseDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('radar'));
+$('#homeAgendaDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('agenda'));
 
 
 // Stage 33 — guided task assistant. It prepares existing forms but never saves records.
