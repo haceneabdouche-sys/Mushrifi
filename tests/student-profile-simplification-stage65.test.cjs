@@ -65,3 +65,4 @@ assert.ok(js.includes('preserveUndoOnNextSave'),'undo and recovery protection re
 
 console.log('PASS: Stage 65 profile-first layout, collapsed details/operations and existing student actions.');
 // Ensure the profile simplification test is present in this build candidate.
+// Re-run the PR verification after the final UI review.
