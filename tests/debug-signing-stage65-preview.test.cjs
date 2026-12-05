@@ -28,8 +28,8 @@ assert.ok(gradle.includes("manifestPlaceholders = [appLabel: 'مُشرِفي - �
   'launcher name clearly identifies the updated preview build');
 assert.ok(gradle.includes('signingConfig signingConfigs.mushrifiStage65Preview'),
   'only the preview build uses the new preview signing identity');
-const verifyStart=workflow.indexOf('      - name: Verify Stage 65 preview APK signature and package identity');
-const verifyEnd=workflow.indexOf('      - name: Name isolated Stage 65 preview APK',verifyStart);
+const verifyStart=workflow.indexOf('      - name: Verify Stage 66 preview APK signature and package identity');
+const verifyEnd=workflow.indexOf('      - name: Name isolated Stage 66 preview APK',verifyStart);
 assert.ok(verifyStart>=0&&verifyEnd>verifyStart,'the built APK is verified before it is uploaded');
 const verifyStep=workflow.slice(verifyStart,verifyEnd);
 assert.ok(verifyStep.includes('"$APKSIGNER" verify --verbose --print-certs') && verifyStep.includes('find "$SDK_ROOT/build-tools" -type f -name apksigner'),'Android verifies the actual APK signature with the SDK apksigner binary');
