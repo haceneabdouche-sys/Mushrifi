@@ -61,10 +61,11 @@ const invalid=sandbox.buildAttendancePatternInsights(records,'2026-02-31',resolv
 assert.deepEqual(JSON.parse(JSON.stringify(invalid)),{items:[],studentCount:0,window:null},'invalid current date returns a safe empty result');
 assert.ok(html.includes('id="attendancePatternDetails"'),'the new insights panel is present');
 assert.ok(html.includes('id="attendancePatternCount"')&&html.includes('id="attendancePatternList"'),'count and actionable list are present');
-assert.ok(html.includes('function renderAttendancePatternInsights(snapshot){')&&html.includes('renderAttendancePatternInsights(overview.patterns);'),'the UI displays cached local analyzer output');
+assert.ok(html.includes('function renderAttendancePatternInsights(snapshot){')&&html.includes('function getHomeAttendancePatternSnapshot(overview){'),'the UI retains cached local analyzer output');
 assert.ok(html.includes('renderSmartDashboard(overview.date,overview.monthly);'),'the existing monthly dashboard call remains compatible');
-assert.ok(html.includes('renderAttendancePatternInsights(overview.patterns);'),'the cached pattern snapshot is rendered separately');
-assert.ok(html.includes('snapshot.patterns=buildAttendancePatternInsights(db.attendance,today,id=>student(id));'),'pattern analysis is attached to the identity-aware cached snapshot, not the pure recent-activity aggregator');
+assert.ok(html.includes("if($('#attendancePatternDetails')?.open)renderAttendancePatternInsights(getHomeAttendancePatternSnapshot(overview));"),'pattern analysis is rendered only when its disclosure is open');
+assert.ok(html.includes("$('#attendancePatternDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('patterns'));"),'opening the pattern panel triggers its analysis');
+assert.ok(!html.includes('snapshot.patterns=buildAttendancePatternInsights(db.attendance,today,id=>student(id));'),'pattern analysis is not eagerly attached to every home snapshot');
 assert.ok(html.includes('ليست أحكامًا على التلميذ'),'the UI labels results as review-only');
 assert.match(gradle,/versionCode\s+82/,'APK version code increases to 82');
 assert.ok(gradle.includes("versionName '2.6'"),'public version remains 2.6');
