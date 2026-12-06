@@ -43,19 +43,19 @@ console.log('PASS: mobile rendering preserves lightweight sparkle while avoiding
 
 // Stage 63 — mobile touch rendering policy: keep the sapphire identity while
 // removing continuous 3D/SVG motion and expensive live compositing on phones.
-const stage63Match = html.match(/<style id="mushrifi-mobile-performance-stage63">([\\s\\S]*?)<\\/style>/);
+const stage63Match = html.match(/<style id="mushrifi-mobile-performance-stage63">([\s\S]*?)<\/style>/);
 assert.ok(stage63Match, 'Stage 63 mobile performance stylesheet exists');
 const stage63Css = stage63Match[1];
-assert.match(stage63Css, /@media screen and \\(max-width:760px\\) and \\(hover:none\\)/,
+assert.match(stage63Css, /@media screen and \(max-width:760px\) and \(hover:none\)/,
   'the lighter profile is limited to compact touch devices');
-assert.match(stage63Css, /body::before\\{opacity:\\.18!important;mix-blend-mode:normal!important;filter:none!important\\}/,
+assert.match(stage63Css, /body::before\{opacity:\.18!important;mix-blend-mode:normal!important;filter:none!important\}/,
   'the fixed decorative layer avoids blend-mode and filter compositing on phones');
-assert.match(stage63Css, /header \\.credit-wrap\\{[\\s\\S]*?animation:none!important/,
+assert.match(stage63Css, /header \.credit-wrap\{[\s\S]*?animation:none!important/,
   'the 3D author plaque does not rotate continuously on touch phones');
-assert.match(stage63Css, /header svg animateMotion,[\\s\\S]*?display:none!important/,
+assert.match(stage63Css, /header svg animateMotion,[\s\S]*?display:none!important/,
   'path-following SVG motion is suspended on touch phones');
 assert.match(stage63Css, /backdrop-filter:none!important/);
-assert.match(stage63Css, /box-shadow:0 3px 10px rgba\\(0,0,0,\\.18\\)!important/,
+assert.match(stage63Css, /box-shadow:0 3px 10px rgba\(0,0,0,\.18\)!important/,
   'large mobile cards use one restrained shadow instead of layered glow shadows');
 assert.match(stage63Css, /touch-action:manipulation/);
 assert.ok(html.includes('@keyframes mushrifi-credit-spin') &&
