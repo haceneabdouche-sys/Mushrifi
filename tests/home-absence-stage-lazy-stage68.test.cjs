@@ -30,15 +30,17 @@ const refreshEnd=js.indexOf('\nfunction renderSmartDashboard',refreshStart);
 assert.ok(refreshStart>=0&&refreshEnd>refreshStart,'the Home progressive-disclosure dispatcher is present');
 const refresh=js.slice(refreshStart,refreshEnd);
 assert.ok(refresh.includes("}else if(target==='absenceStages'){") &&
-  refresh.includes("if(!$('#absenceStageDetails')?.open)return;") &&
+  refresh.includes("const panel=$('#absenceStageDetails');if(!panel)return;") &&
+  refresh.includes("if(!panel.open){const badge=$('#absenceStageAlertCount');if(badge)badge.textContent='افتح للتحليل';return;}") &&
   refresh.includes('renderAbsenceStageDashboard();'),
   'absence-stage analysis runs only when its own details panel is open');
 assert.ok(js.includes("$('#absenceStageDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('absenceStages'));"),
   'opening the legal follow-up disclosure triggers the lazy renderer');
 
-const lazyRender="if(activePage==='home'&&$('#absenceStageDetails')?.open)renderAbsenceStageDashboard();";
-assert.ok(js.includes(lazyRender),
+assert.ok(js.includes("if(absenceStagesPanel?.open)renderAbsenceStageDashboard();"),
   'Home refreshes the analysis only while the user has chosen to keep its panel open');
+assert.ok(js.includes("else{const badge=$('#absenceStageAlertCount');if(badge)badge.textContent='افتح للتحليل';}"),
+  'a closed panel never shows a stale cached case count after Home refresh');
 assert.ok(!js.includes("if(activePage==='home')renderAbsenceStageDashboard();"),
   'the previous unconditional analysis on every Home render is removed');
 
@@ -60,16 +62,18 @@ assert.ok(!/db\.(attendance|documents|students)\.(?:push|splice|pop|shift)\s*\(/
   'the read-only dashboard never creates or deletes student or attendance records');
 
 let currentPage='home',panelOpen=false,renderCount=0;
+const badge={textContent:'4 حالة'};
 const sandbox={
   document:{querySelector:()=>({id:currentPage})},
   dateISO:()=> '2026-12-06',
-  $:selector=>selector==='#absenceStageDetails'?{open:panelOpen}:null,
-  renderAbsenceStageDashboard:()=>{renderCount++;}
+  $:selector=>selector==='#absenceStageDetails'?{open:panelOpen}:selector==='#absenceStageAlertCount'?badge:null,
+  renderAbsenceStageDashboard:()=>{renderCount++;badge.textContent='3 حالة';}
 };
 vm.createContext(sandbox);
 vm.runInContext(refresh,sandbox);
 sandbox.refreshHomeDisclosure('absenceStages');
 assert.equal(renderCount,0,'a closed panel performs no legal follow-up analysis');
+assert.equal(badge.textContent,'افتح للتحليل','closing the panel clears the potentially stale count without scanning records');
 panelOpen=true;
 sandbox.refreshHomeDisclosure('absenceStages');
 assert.equal(renderCount,1,'opening the panel triggers the analysis exactly on demand');
