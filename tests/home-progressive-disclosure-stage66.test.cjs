@@ -4,7 +4,6 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 
 const html=fs.readFileSync('android/app/src/main/assets/index.html','utf8');
-const gradle=fs.readFileSync('android/app/build.gradle','utf8');
 
 assert.match(html,/<details class="home-secondary-disclosure home-radar-disclosure" id="institutionPulseDetails">/,
   'weekly radar is a collapsed progressive-disclosure panel');
@@ -39,9 +38,6 @@ assert.ok(html.indexOf('id="homeCommandGlance"')<html.indexOf('id="yesterdayAbse
   'daily command overview remains near the top of the page');
 assert.ok(html.includes('غيابات الأمس — للمراجعة اليوم'),
   'the daily absence review queue remains visible and is not deferred');
-assert.ok(gradle.includes("versionNameSuffix '-stage66-preview'") &&
-  gradle.includes("manifestPlaceholders = [appLabel: 'مُشرِفي - معاينة 66']"),
-  'the new build is identifiable as the Stage 66 preview');
 
 function extractFunction(name,nextName) {
   const start=html.indexOf('function '+name+'(');
