@@ -7724,7 +7724,8 @@ function refreshHomeDisclosure(target){
   const leadership=getHomeLeadershipSnapshot(today,Date.now());
   renderDailyFollowupDashboard(leadership.date,leadership.now,leadership.daily);
  }else if(target==='absenceStages'){
-  if(!$('#absenceStageDetails')?.open)return;
+  const panel=$('#absenceStageDetails');if(!panel)return;
+  if(!panel.open){const badge=$('#absenceStageAlertCount');if(badge)badge.textContent='افتح للتحليل';return;}
   renderAbsenceStageDashboard();
  }
 }
@@ -7962,7 +7963,11 @@ if(activePage==='home'){
  $('#recentCount').textContent=recent.length+' عملية';$('#recent').className=recent.length?'':'empty';$('#recent').innerHTML=recent.length?`<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>التلميذ</th><th>نوع العملية</th></tr></thead><tbody>${recent.map(item=>`<tr><td>${esc(item.date)}</td><td>${esc(item.t)}</td><td><span class="pill">${esc(item.desc)}</span></td></tr>`).join('')}</tbody></table></div>`:'لا توجد عمليات مسجلة بعد.';
  }
 
-if(activePage==='home'&&$('#absenceStageDetails')?.open)renderAbsenceStageDashboard();
+if(activePage==='home'){
+ const absenceStagesPanel=$('#absenceStageDetails');
+ if(absenceStagesPanel?.open)renderAbsenceStageDashboard();
+ else{const badge=$('#absenceStageAlertCount');if(badge)badge.textContent='افتح للتحليل';}
+}
 if(activePage==='students')renderStudentDirectory();
 refreshActiveStudentSelectors(activePage);
 if(activePage==='attendance'&&activeFollowupView==='attendance')renderAbsenceReviewCenter();
