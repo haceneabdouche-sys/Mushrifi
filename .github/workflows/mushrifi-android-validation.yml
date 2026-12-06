@@ -9,8 +9,9 @@ permissions:
 
 jobs:
   signed-build:
-    if: github.repository == 'haceneabdouche-sys/Mushrifi'
+    if: github.repository == 'haceneabdouche-sys/Mushrifi' && github.ref == 'refs/heads/test/mushrifi-2.6-storage-validation'
     runs-on: ubuntu-24.04
+    environment: mushrifi-test-signing
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -28,27 +29,34 @@ jobs:
         run: node --test tests/*.test.cjs
       - name: Compile Android before signing gate
         run: gradle --no-daemon -p android -PmushrifiValidationBuild=true :app:compileDebugJavaWithJavac :app:mergeDebugAssets
-      - name: Restore approved debug signing material
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.android/mushrifi-debug.keystore
-          key: mushrifi-android-debug-signing-v1
-      - name: Refuse any other signing identity
+      - name: Build with the protected original debug signing key
         shell: bash
+        env:
+          MUSH_DEBUG_KEYSTORE_B64: ${{ secrets.MUSH_DEBUG_KEYSTORE_B64 }}
         run: |
           set -euo pipefail
           export LC_ALL=C
-          key="$HOME/.android/mushrifi-debug.keystore"
-          expected="D2:6A:A6:EB:A4:BF:B9:1D:70:12:C1:93:28:F9:01:12:51:84:BA:20:01:17:71:75:43:93:61:92:30:F5:FE:43"
-          if [[ ! -s "$key" ]]; then
-            echo "::error::The approved signing key is not available to this test branch."
+          umask 077
+          if [[ -z "$MUSH_DEBUG_KEYSTORE_B64" ]]; then
+            echo '::error::The signing environment secret is not configured.'
             exit 1
           fi
-          actual="$(keytool -list -v -keystore "$key" -storepass android -alias mushrifi | sed -n 's/^[[:space:]]*SHA256: //p' | head -1)"
-          [[ "$actual" == "$expected" ]]
-          chmod 600 "$key"
-      - name: Build signed Android test candidate
-        run: gradle --no-daemon -p android -PmushrifiValidationBuild=true assembleDebug
+          mkdir -p "$HOME/.android"
+          key="$HOME/.android/mushrifi-debug.keystore"
+          if [[ -e "$key" || -L "$key" ]]; then
+            echo '::error::Unexpected existing keystore on the runner.'
+            exit 1
+          fi
+          trap 'rm -f -- "$key"' EXIT
+          printf '%s' "$MUSH_DEBUG_KEYSTORE_B64" | base64 --decode > "$key"
+          unset MUSH_DEBUG_KEYSTORE_B64
+          expected='D2:6A:A6:EB:A4:BF:B9:1D:70:12:C1:93:28:F9:01:12:51:84:BA:20:01:17:71:75:43:93:61:92:30:F5:FE:43'
+          actual="$(keytool -list -v -keystore "$key" -storepass android -alias mushrifi | sed -n 's/^[[:space:]]*SHA256: //p')"
+          if [[ "$actual" != "$expected" ]]; then
+            echo '::error::The supplied keystore does not match the stable reference APK.'
+            exit 1
+          fi
+          gradle --no-daemon -p android -PmushrifiValidationBuild=true assembleDebug
       - name: Verify APK identity
         shell: bash
         run: |
