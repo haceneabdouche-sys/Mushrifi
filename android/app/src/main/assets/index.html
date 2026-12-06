@@ -5115,7 +5115,7 @@ footer{color:#9ab6ce!important}
  <small class="data-shield-footnote">لا يعتبر تشابه أسماء التلاميذ تكراراً. لا ينفّذ الدرع أي إصلاح تلقائي؛ يعرض الخلل المثبت والحل المقترح فقط.</small>
 </section>
 <details class="home-secondary-disclosure" id="absenceStageDetails">
- <summary><span><strong id="absenceStageDashboardHeading">متابعة الغياب: مساران مستقلان</strong><small>المادة 17 للتكرار الشهري · المادة 21 للغياب المتواصل</small></span><span class="pill" id="absenceStageAlertCount">0 حالة</span></summary>
+ <summary><span><strong id="absenceStageDashboardHeading">متابعة الغياب: مساران مستقلان</strong><small>المادة 17 للتكرار الشهري · المادة 21 للغياب المتواصل</small></span><span class="pill" id="absenceStageAlertCount">افتح للتحليل</span></summary>
  <section class="panel" id="absenceStageDashboard" aria-labelledby="absenceStageDashboardHeading">
  <p class="muted">يفصل مُشرِفي هنا بين مسارين لا يختلطان: المادة 17 للإنذار الكتابي بسبب التكرار خلال الشهر، والمادة 21 لإشعارات الغياب المتواصل والإعذار المضمون. التبليغ الفعلي وإثباته وردّ الولي تُسجل يدوياً؛ ولا يُتخذ قرار شطب آلي.</p>
  <div id="absenceStageDashboardList" class="followup-list" aria-live="polite"><p class="empty">جارٍ فحص سجلات الغياب...</p></div>
@@ -7723,6 +7723,9 @@ function refreshHomeDisclosure(target){
   if(!$('#dailyTasksDetails')?.open)return;
   const leadership=getHomeLeadershipSnapshot(today,Date.now());
   renderDailyFollowupDashboard(leadership.date,leadership.now,leadership.daily);
+ }else if(target==='absenceStages'){
+  if(!$('#absenceStageDetails')?.open)return;
+  renderAbsenceStageDashboard();
  }
 }
 
@@ -7959,7 +7962,7 @@ if(activePage==='home'){
  $('#recentCount').textContent=recent.length+' عملية';$('#recent').className=recent.length?'':'empty';$('#recent').innerHTML=recent.length?`<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>التلميذ</th><th>نوع العملية</th></tr></thead><tbody>${recent.map(item=>`<tr><td>${esc(item.date)}</td><td>${esc(item.t)}</td><td><span class="pill">${esc(item.desc)}</span></td></tr>`).join('')}</tbody></table></div>`:'لا توجد عمليات مسجلة بعد.';
  }
 
-if(activePage==='home')renderAbsenceStageDashboard();
+if(activePage==='home'&&$('#absenceStageDetails')?.open)renderAbsenceStageDashboard();
 if(activePage==='students')renderStudentDirectory();
 refreshActiveStudentSelectors(activePage);
 if(activePage==='attendance'&&activeFollowupView==='attendance')renderAbsenceReviewCenter();
@@ -11412,6 +11415,7 @@ $('#attendancePatternDetails')?.addEventListener('toggle',()=>refreshHomeDisclos
 $('#institutionPulseDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('radar'));
 $('#homeAgendaDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('agenda'));
 $('#dailyTasksDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('tasks'));
+$('#absenceStageDetails')?.addEventListener('toggle',()=>refreshHomeDisclosure('absenceStages'));
 
 
 // Stage 33 — guided task assistant. It prepares existing forms but never saves records.
