@@ -118,6 +118,8 @@ jobs:
           node --check /tmp/mushrifi-inline.js
       - name: Run cinematic digital command center visual regression tests
         run: node tests/cinematic-digital-command-center.test.cjs
+      - name: Run Mushrifi Orbit and screenshot UI regression tests
+        run: node tests/mushrifi-orbit-command-visual.test.cjs
       - name: Run Stage 61 cinematic command deck composition regression test
         run: node tests/cinematic-command-deck-stage61.test.cjs
       - name: Run science-fiction command deck visual regression tests
