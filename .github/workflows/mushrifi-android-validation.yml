@@ -1,0 +1,67 @@
+name: Mushrifi Android validation (test branch)
+
+on:
+  push:
+    branches: [test/mushrifi-2.6-storage-validation]
+
+permissions:
+  contents: read
+
+jobs:
+  signed-build:
+    if: github.repository == 'haceneabdouche-sys/Mushrifi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+          cache-disabled: true
+      - name: Check application and storage regressions
+        run: node --test tests/*.test.cjs
+      - name: Restore approved debug signing material
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.android/mushrifi-debug.keystore
+          key: mushrifi-android-debug-signing-v1
+      - name: Refuse any other signing identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          key="$HOME/.android/mushrifi-debug.keystore"
+          expected="D2:6A:A6:EB:A4:BF:B9:1D:70:12:C1:93:28:F9:01:12:51:84:BA:20:01:17:71:75:43:93:61:92:30:F5:FE:43"
+          if [[ ! -s "$key" ]]; then
+            echo "::error::The approved signing key is not available to this test branch."
+            exit 1
+          fi
+          actual="$(keytool -list -v -keystore "$key" -storepass android -alias mushrifi | sed -n 's/^[[:space:]]*SHA256: //p' | head -1)"
+          [[ "$actual" == "$expected" ]]
+          chmod 600 "$key"
+      - name: Build signed Android test candidate
+        run: gradle --no-daemon -p android -PmushrifiValidationBuild=true assembleDebug
+      - name: Verify APK identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$(find "${ANDROID_HOME:?}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          actual="$("$tools/apksigner" verify --print-certs "$apk" | awk '/Signer #1 certificate SHA-256 digest:/{print $NF}')"
+          [[ "$actual" == d26aa6eba4bfb91d7012c19328f901125184ba20011771754393619230f5fe43 ]]
+          package="$("$tools/aapt" dump badging "$apk" | sed -n '/^package:/p')"
+          [[ "$package" == *"name='dz.mushrifi.app.offline.debug'"* && "$package" == *"versionCode='83'"* ]]
+          sha256sum "$apk"
+      - name: Save test candidate (not for production)
+        uses: actions/upload-artifact@v4
+        with:
+          name: mushrifi-signed-test-candidate
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7

@@ -239,7 +239,64 @@ public class MainActivity extends Activity {
             ensureRecoveryTable(db);
         }
         private void ensureRecoveryTable(SQLiteDatabase db) { db.execSQL("CREATE TABLE IF NOT EXISTS recovery_snapshot (id INTEGER PRIMARY KEY CHECK(id=1), json TEXT NOT NULL, updated_at INTEGER NOT NULL)"); }
-        synchronized String read() { try (Cursor c = getReadableDatabase().rawQuery("SELECT json FROM appdata WHERE id=1", null)) { return c.moveToFirst() ? decryptData(c.getString(0)) : null; } catch (Exception e) { return "!MUSHRIFI_DB_ERROR!"; } }
+        private boolean freshDatabaseSeen;
+        private boolean databaseReadBlocked;
+        private android.content.SharedPreferences storageState() {
+            return databaseContext.getSharedPreferences("mushrifi_storage_state", Context.MODE_PRIVATE);
+        }
+        private boolean hasDurableDatabaseEvidence() throws Exception {
+            return storageState().getBoolean("verified_main_record", false)
+                || hasDataEncryptionKey()
+                || databaseContext.getSharedPreferences("mushrifi_backup_status", Context.MODE_PRIVATE)
+                    .getLong("last_verified_backup", 0L) > 0L;
+        }
+        private void rememberVerifiedMainRecord() {
+            freshDatabaseSeen = false;
+            databaseReadBlocked = false;
+            try {
+                if (!storageState().getBoolean("verified_main_record", false)) {
+                    storageState().edit().putBoolean("verified_main_record", true).apply();
+                }
+            } catch (RuntimeException error) {
+                android.util.Log.w("MushrifiDB", "Could not persist the database presence marker", error);
+            }
+        }
+        private static IOException missingMainRecord() {
+            return new IOException("سجل قاعدة البيانات الرئيسي مفقود؛ أُوقف الفتح والحفظ لحماية إمكانية الاستعادة.");
+        }
+        private void requireOrdinaryWriteTarget(SQLiteDatabase database) throws Exception {
+            try (Cursor cursor = database.rawQuery("SELECT 1 FROM appdata WHERE id=1", null)) {
+                if (!cursor.moveToFirst() && !freshDatabaseSeen) throw missingMainRecord();
+            }
+        }
+        synchronized String read() {
+            try {
+                // Do not even create a new SQLite file if the old installation has evidence of use.
+                if (!databaseContext.getDatabasePath("mushrifi_local.db").exists()
+                    && hasDurableDatabaseEvidence()) throw missingMainRecord();
+                SQLiteDatabase database = getReadableDatabase();
+                try (Cursor cursor = database.rawQuery("SELECT json FROM appdata WHERE id=1", null)) {
+                    if (cursor.moveToFirst()) {
+                        String json = decryptData(cursor.getString(0));
+                        if (json == null || json.trim().isEmpty()) throw missingMainRecord();
+                        rememberVerifiedMainRecord();
+                        return json;
+                    }
+                }
+                if (hasDurableDatabaseEvidence()) throw missingMainRecord();
+                try (Cursor recovery = database.rawQuery("SELECT 1 FROM recovery_snapshot WHERE id=1", null)) {
+                    if (recovery.moveToFirst()) throw missingMainRecord();
+                }
+                freshDatabaseSeen = true;
+                databaseReadBlocked = false;
+                return null;
+            } catch (Exception error) {
+                freshDatabaseSeen = false;
+                databaseReadBlocked = true;
+                lastError = error.getClass().getSimpleName() + ": " + String.valueOf(error.getMessage());
+                return "!MUSHRIFI_DB_ERROR!";
+            }
+        }
         private String lastError = "";
         synchronized String getLastError() { return lastError; }
         synchronized boolean write(String json) {
@@ -255,12 +312,16 @@ public class MainActivity extends Activity {
                     throw new IOException("بيانات الحفظ فارغة.");
                 }
 
-                // Encrypt before opening the transaction. Any encryption/key failure
-                // therefore leaves the currently stored row untouched.
-                String encryptedJson = encryptData(json);
+                if (databaseReadBlocked || (!freshDatabaseSeen
+                    && !databaseContext.getDatabasePath("mushrifi_local.db").exists())) {
+                    throw missingMainRecord();
+                }
                 database = getWritableDatabase();
                 database.beginTransaction();
                 transactionStarted = true;
+                requireOrdinaryWriteTarget(database);
+                // Do not create a new encryption key before checking the write target.
+                String encryptedJson = encryptData(json);
 
                 android.content.ContentValues values = new android.content.ContentValues();
                 values.put("id", 1);
@@ -311,6 +372,7 @@ public class MainActivity extends Activity {
             }
 
             if (saved) lastError = "";
+            if (saved) rememberVerifiedMainRecord();
             return saved;
         }
         synchronized boolean restoreSafely(String json) {
@@ -401,6 +463,7 @@ public class MainActivity extends Activity {
                     }
                 }
             }
+            if (restored) rememberVerifiedMainRecord();
             return restored;
         }
         private void validateRecoverySnapshotJson(String json) throws Exception {
