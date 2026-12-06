@@ -22,14 +22,14 @@ assert.ok(gradle.includes("applicationId 'dz.mushrifi.app.offline'"),
   'production application ID remains unchanged');
 assert.ok(gradle.includes("applicationIdSuffix '.stage65preview'"),
   'preview package is isolated from both production and previous debug builds');
-assert.ok(gradle.includes("versionNameSuffix '-stage67-preview'"),
-  'preview app is visibly marked as a Stage 67 build');
-assert.ok(gradle.includes("manifestPlaceholders = [appLabel: 'مُشرِفي - معاينة 67']"),
+assert.ok(gradle.includes("versionNameSuffix '-stage68-preview'"),
+  'preview app is visibly marked as a Stage 68 build');
+assert.ok(gradle.includes("manifestPlaceholders = [appLabel: 'مُشرِفي - معاينة 68']"),
   'launcher name clearly identifies the updated preview build');
 assert.ok(gradle.includes('signingConfig signingConfigs.mushrifiStage65Preview'),
   'only the preview build uses the new preview signing identity');
-const verifyStart=workflow.indexOf('      - name: Verify Stage 67 preview APK signature and package identity');
-const verifyEnd=workflow.indexOf('      - name: Name isolated Stage 67 preview APK',verifyStart);
+const verifyStart=workflow.indexOf('      - name: Verify Stage 68 preview APK signature and package identity');
+const verifyEnd=workflow.indexOf('      - name: Name isolated Stage 68 preview APK',verifyStart);
 assert.ok(verifyStart>=0&&verifyEnd>verifyStart,'the built APK is verified before it is uploaded');
 const verifyStep=workflow.slice(verifyStart,verifyEnd);
 assert.ok(verifyStep.includes('"$APKSIGNER" verify --verbose --print-certs') && verifyStep.includes('find "$SDK_ROOT/build-tools" -type f -name apksigner'),'Android verifies the actual APK signature with the SDK apksigner binary');
@@ -42,7 +42,7 @@ assert.ok(releaseStart>=0&&releaseEnd>releaseStart,'release build type remains d
 assert.ok(!gradle.slice(releaseStart,releaseEnd).includes('applicationIdSuffix'),
   'production release package ID is not changed');
 
-assert.ok(workflow.includes('name: mushrifi-stage67-preview-isolated') &&
-  workflow.includes('Mushrifi-2.6-stage67-preview.apk'),
-  'the uploaded build artifact is labelled as the Stage 67 preview');
-console.log('PASS: Stage 67 preview retains its isolated cached signing identity and Android package; production and previous debug installations remain untouched.');
+assert.ok(workflow.includes('name: mushrifi-stage68-preview-isolated') &&
+  workflow.includes('Mushrifi-2.6-stage68-preview.apk'),
+  'the uploaded build artifact is labelled as the Stage 68 preview');
+console.log('PASS: Stage 68 preview retains its isolated cached signing identity and Android package; production and previous debug installations remain untouched.');
