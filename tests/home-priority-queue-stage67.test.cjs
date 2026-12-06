@@ -39,6 +39,14 @@ assert.ok(html.includes('.home-daily-command .yesterday-absence-review'),
 assert.ok(html.includes('#home .home-daily-command .home-command-card:focus-visible') &&
   html.includes('#home .home-daily-command .home-priority-queue button:focus-visible'),
   'keyboard focus remains visible on quick actions and queue controls');
+const styleStart=html.indexOf('<style id="mushrifi-home-priority-stage67">');
+const styleEnd=html.indexOf('</style>',styleStart);
+assert.ok(styleStart>=0&&styleEnd>styleStart,'the Stage 67 focus and priority styles are present in a complete style block');
+const priorityStyle=html.slice(styleStart,styleEnd);
+assert.ok(priorityStyle.includes('\\n#home .home-daily-command>.home-priority-queue'),
+  'Stage 67 priority CSS starts on a valid new line');
+assert.equal(priorityStyle.includes(String.fromCharCode(92)+'n'),false,
+  'the style block contains real line breaks rather than literal backslash-n text');
 
 const glanceEnd=html.indexOf('</div>',glanceStart);
 const glance=html.slice(glanceStart,glanceEnd);
