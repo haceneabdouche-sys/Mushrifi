@@ -6,7 +6,7 @@ const html=fs.readFileSync('android/app/src/main/assets/index.html','utf8');
 const homeStart=html.indexOf('<section id="home"');
 const commandStart=html.indexOf('<section class="home-daily-command" id="homeDailyCommandCenter"',homeStart);
 const glanceStart=html.indexOf('<div class="home-command-glance" id="homeCommandGlance"',commandStart);
-const queueStart=html.indexOf('<section class="panel yesterday-absence-review home-priority-queue" id="yesterdayAbsenceReview"',commandStart);
+const queueStart=html.indexOf('<section class="panel yesterday-absence-review home-priority-queue"',commandStart);
 const pulseStart=html.indexOf('<section class="home-leadership-pulse"',commandStart);
 const globalSearchStart=html.indexOf('<section class="panel global-student-search"',commandStart);
 const commandEnd=html.lastIndexOf('</section>',globalSearchStart);
