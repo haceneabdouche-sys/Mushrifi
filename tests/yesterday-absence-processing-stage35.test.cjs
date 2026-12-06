@@ -60,7 +60,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(sandbox.getYesterdayAbsenceRecords(sa
 assert.equal(sandbox.getYesterdayAbsenceRecords(sample,'2026-01-01').date,'2025-12-31','date arithmetic handles the year boundary');
 assert.deepEqual(JSON.parse(JSON.stringify(sandbox.getYesterdayAbsenceRecords(sample,'invalid'))),{date:'',items:[]},'invalid current dates yield a safe empty list');
 
-const markupStart=html.indexOf('<section class="panel yesterday-absence-review" id="yesterdayAbsenceReview"');
+const markupStart=html.indexOf('<section class="panel yesterday-absence-review',html.indexOf('<section id="home"'));
 const markupEnd=html.indexOf('</section>',markupStart);
 assert.ok(markupStart>=0&&markupEnd>markupStart,'the yesterday absence queue is visible as a home page panel');
 const markup=html.slice(markupStart,markupEnd);
