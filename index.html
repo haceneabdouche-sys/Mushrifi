@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173b58"><title>مُشرفي | تسيير الحياة المدرسية</title>
+<meta name="theme-color" content="#031329"><title>مُشرفي | تسيير الحياة المدرسية</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--navy:#173b58;--blue:#2878a8;--bg:#f3f6f9;--ink:#172b3a;--muted:#667987;--line:#dce5eb;--white:#fff;--red:#b74646;--green:#21845f}
@@ -30,7 +30,292 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}header h1{font-size:22px}.attendance-table,.attendance-table tbody{display:block;width:100%}.attendance-table thead{display:none}.attendance-table tr{display:block;width:100%;margin:10px 0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}.attendance-table td{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:start;column-gap:10px;box-sizing:border-box;min-width:0;width:100%;padding:9px 2px;white-space:normal;border-bottom:1px solid var(--line);overflow-wrap:anywhere;text-align:right}.attendance-table td:last-child{border-bottom:0}.attendance-table td::before{content:attr(data-label);display:block;min-width:0;font-weight:bold;color:var(--muted);font-size:12px;white-space:normal;overflow-wrap:anywhere}.attendance-table td>*{min-width:0;max-width:100%;overflow-wrap:anywhere}.attendance-table td:first-child{display:block}.attendance-table td:first-child::before{display:none}.attendance-table .actions{flex-wrap:wrap}.attendance-table .actions .btn{flex:0 0 auto}}
 @media print{header,nav,.no-print,footer{display:none!important}body{background:white}.wrap{max-width:none;padding:0}.panel,.stat{border:0}.print-title{display:block!important}}
 .app-title{display:flex;align-items:center;justify-content:center;gap:8px}.header-signature{display:inline-block;width:38px;height:32px;object-fit:contain;background:#fff;border-radius:5px;padding:2px;vertical-align:middle;flex:0 0 auto}
+
+/* MUSH RIFI 2.6 — SAPPHIRE NIGHT / unified visual layer (visual-only) */
+:root{
+ --navy:#071a35;--blue:#168fca;--bg:#061329;--ink:#eaf4ff;--muted:#9bb1c9;
+ --line:rgba(122,177,218,.22);--white:#102744;--red:#b94a58;--green:#28a982;
+ --primary:#28b8ed;--surface:#0d2340;--surface-2:#122d4e;--gold:#f2c76b;
+ color-scheme:dark;
+}
+html{background:#061329}
+body{
+ background:radial-gradient(ellipse at 50% -12%,rgba(23,112,173,.34),transparent 48%),
+ radial-gradient(ellipse at 100% 42%,rgba(17,76,132,.16),transparent 42%),
+ linear-gradient(155deg,#071a35 0%,#061329 55%,#081b36 100%)!important;
+ color:#eaf4ff!important;
+}
+body::before{opacity:.035!important;mix-blend-mode:screen!important;filter:grayscale(1) brightness(1.8)}
+header{
+ background:linear-gradient(118deg,#06152d 0%,#0b2b50 48%,#07385d 100%)!important;
+ color:#f4f9ff!important;border-bottom:1px solid rgba(91,190,239,.32);
+ box-shadow:0 12px 34px rgba(0,0,0,.28),inset 0 -1px 0 rgba(114,207,255,.12);
+}
+header h1{color:#f4f9ff;text-shadow:0 0 22px rgba(61,183,239,.28)}
+header p{color:#b9d6eb!important}
+header p.credit{color:#f2cf80!important;text-shadow:0 0 16px rgba(242,199,107,.28)}
+.wrap{color:#eaf4ff}
+.notice{background:linear-gradient(135deg,#2a2a31,#202a3a)!important;border:1px solid rgba(242,199,107,.35)!important;color:#f5e8c8!important}
+nav{
+ background:rgba(7,24,47,.84);border:1px solid rgba(101,178,224,.2);
+ border-radius:17px;padding:8px!important;margin:8px 0 14px;
+ box-shadow:0 8px 26px rgba(0,0,0,.2);backdrop-filter:blur(14px);
+}
+nav button,.btn{
+ background:linear-gradient(145deg,#183957,#102b49)!important;color:#dceeff!important;
+ border:1px solid rgba(113,183,226,.24)!important;border-radius:12px!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 12px rgba(0,0,0,.16);
+ transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+nav button.active,.btn.primary{
+ background:linear-gradient(120deg,#087eae,#13a9d5 58%,#43c5e9)!important;
+ color:#03182d!important;border-color:rgba(111,224,255,.55)!important;
+ box-shadow:0 0 0 1px rgba(61,198,241,.16),0 7px 20px rgba(0,151,207,.25),inset 0 1px 0 rgba(255,255,255,.42)!important;
+}
+.btn.danger{background:linear-gradient(135deg,#702d42,#a33d4c)!important;color:#fff!important;border-color:rgba(255,135,145,.32)!important}
+.btn.small{border-radius:10px!important}
+.grid,.tiles{gap:11px}
+.stat,.panel,.followup-card,.rate-card,.absence-review-center,.protected-backup-panel{
+ background:linear-gradient(148deg,rgba(17,43,72,.97),rgba(9,28,52,.98))!important;
+ color:#eaf4ff!important;border:1px solid rgba(107,177,222,.23)!important;
+ border-radius:18px!important;box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+.panel h2,.panel h3,.stat strong,.agenda-home-item strong{color:#f0f7ff!important}
+.stat small,.muted,label{color:#a9bfd5!important}
+.tile,.daily-student,.absence-workflow-quick-step,.agenda-home-item,.agenda-weekday,.agenda-day-chip{
+ background:linear-gradient(145deg,#142f50,#0d2543)!important;color:#eaf4ff!important;
+ border:1px solid rgba(108,179,225,.22)!important;border-radius:14px!important;
+}
+input,select,textarea{
+ background:#091d37!important;color:#edf7ff!important;
+ border:1px solid rgba(119,180,219,.34)!important;border-radius:11px!important;
+ box-shadow:inset 0 2px 7px rgba(0,0,0,.16);
+}
+input::placeholder,textarea::placeholder{color:#809ab5!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(37,184,235,.36)!important;border-color:#26b8e9!important}
+table{color:#e7f2fc!important}
+th{background:linear-gradient(120deg,#173b5e,#102d4c)!important;color:#ccecff!important}
+td{border-color:rgba(126,177,213,.16)!important;color:#e4effa}
+tr:nth-child(even){background:rgba(23,57,91,.24)}
+.tablewrap,.students-list-panel .tablewrap{border-color:rgba(112,177,219,.2)!important}
+.pill,.students-count,.backup-count-total,.absence-review-meta span{
+ background:#173957!important;color:#c9eaff!important;border:1px solid rgba(115,188,230,.22)
+}
+.students-list-head h2{color:#f4f9ff!important}
+.students-count{background:linear-gradient(135deg,#173c5e,#0e2a49)!important;color:#f4d58f!important;border-color:rgba(242,199,107,.3)!important}
+.students-table tbody tr{
+ background:linear-gradient(150deg,#e9f4ff 0%,#dcecf9 54%,#cfe3f3 100%)!important;
+ border:1px solid #8fb8d5!important;border-radius:19px!important;
+ box-shadow:0 9px 24px rgba(0,0,0,.25),inset 0 1px 0 #fff!important;
+}
+.students-table tbody td{color:#173b58!important;border-color:rgba(42,91,128,.14)!important}
+.students-table tbody td::before{color:#58758e!important}
+.students-table .student-primary-cell .student-name-value{
+ background:linear-gradient(115deg,#d8eafa,#f4f9ff 55%,#dcecf9)!important;
+ color:#103d60!important;border:1px solid #a6c8e1!important;
+ box-shadow:inset 0 1px 0 #fff,0 5px 15px rgba(25,75,112,.13)!important;
+}
+.students-table .student-value{
+ background:linear-gradient(135deg,#f7fbff,#e2eff9)!important;
+ color:#173f61!important;border-color:#c1d9eb!important;
+ box-shadow:inset 0 1px 0 #fff,0 2px 7px rgba(28,76,111,.08)!important;
+}
+.students-table .student-primary-cell .student-name{color:#103d60!important}
+.students-table .student-actions .btn{background:linear-gradient(135deg,#174d73,#0c3456)!important;color:#eaf7ff!important}
+.students-table .student-actions .btn.primary{background:linear-gradient(120deg,#0789bb,#38c5e8)!important;color:#042039!important}
+.students-table .student-actions .btn.danger{background:linear-gradient(135deg,#702d42,#a33d4c)!important;color:#fff!important}
+.followup-card,.rate-card{background:linear-gradient(145deg,#122d4b,#0b203b)!important}
+.protected-backup-latest,.protected-backup-item,.absence-review-card,.backup-count-table{
+ background:#102947!important;color:#eaf4ff!important;border-color:rgba(113,183,226,.22)!important
+}
+.backup-count-head{background:#193b5d!important;color:#d9efff!important}
+.backup-count-row[data-count-change="loss"]{background:#472b3a!important;color:#ffc4bd!important}
+.backup-count-row[data-count-change="gain"]{background:#123c3a!important;color:#a8f0d1!important}
+.backup-count-ok{background:#123c37!important;color:#a8f0d1!important}
+.absence-review-stat{background:#102b49!important;border-color:rgba(113,183,226,.22)!important}
+.absence-review-stat strong,.absence-review-card-head strong,.protected-backup-panel h3{color:#eaf6ff!important}
+.attendance-log>summary{color:#bfe9ff!important}
+.attendance-log>summary::before{background:#17456b!important;color:#dff6ff}
+footer{color:#8fa9c2!important}
+button:active,.btn:active,nav button:active{transform:translateY(1px);filter:brightness(1.12)}
+@media(prefers-reduced-motion:no-preference){
+ .panel,.stat,.tile,.students-table tbody tr{animation:mushrifiRise .38s ease both}
+ @keyframes mushrifiRise{from{opacity:.82;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
+@media print{
+ html,body{background:#fff!important;color:#111!important}
+ header,nav,.no-print,footer{display:none!important}
+ .panel,.stat,.students-table tbody tr{background:#fff!important;color:#111!important;box-shadow:none!important;border-color:#ddd!important}
+ th,td{background:#fff!important;color:#111!important;border-color:#ddd!important}
+}
+
 </style>
+<!-- MUSHRIFI BLUE NEON STAGE 58 -->
+<style id="mushrifi-blue-neon-stage58">
+:root{--bg:#031020;--ink:#f2f9ff;--muted:#a9c5dc;--line:rgba(70,194,255,.42);--navy:#062548;--blue:#0789d1;--cyan:#42e6ff;--gold:#f4ce78;--surface:#082746;--surface-soft:#0b3459;--card:#092d4f;color-scheme:dark}
+html{background:#030d1b!important;scroll-behavior:smooth}
+body{color:#f2f9ff!important;background:radial-gradient(ellipse at 12% 4%,rgba(0,164,255,.24),transparent 32%),radial-gradient(ellipse at 88% 27%,rgba(31,93,255,.17),transparent 35%),radial-gradient(ellipse at 50% 100%,rgba(0,219,255,.1),transparent 44%),linear-gradient(145deg,#020916 0%,#061b35 48%,#031020 100%)!important}
+body::before{background-image:radial-gradient(circle,rgba(127,230,255,.56) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(255,255,255,.25) 0 1px,transparent 1.5px),repeating-linear-gradient(135deg,transparent 0 50px,rgba(62,193,255,.025) 51px 52px);background-size:137px 137px,211px 211px,auto;background-position:0 0,73px 39px,center;opacity:.62!important;mix-blend-mode:screen!important}
+header{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% -40%,rgba(53,208,255,.3),transparent 66%),linear-gradient(125deg,#020b18 0%,#07335e 54%,#04152b 100%)!important;color:#f7fcff!important;border-bottom:1px solid rgba(74,226,255,.85)!important;box-shadow:0 9px 30px rgba(0,0,0,.38),0 0 22px rgba(0,174,255,.2)!important}
+header::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#38dfff,#fff,#f4ce78,#38dfff,transparent);box-shadow:0 0 13px rgba(66,230,255,.65);pointer-events:none}
+header h1{color:#f8fcff!important;text-shadow:0 0 19px rgba(66,220,255,.38)}
+header .school-info{color:#e4f5ff!important}header .school-location{color:#b7ddf5!important}
+header p.credit,.credit{color:#ffdc91!important;-webkit-text-fill-color:#ffdc91!important;text-shadow:0 0 14px rgba(244,206,120,.38)!important}
+header .credit-rule{background:linear-gradient(90deg,transparent,#f4ce78,#fff2c6,#f4ce78,transparent)!important;box-shadow:0 0 11px rgba(244,206,120,.48)}
+header .credit-signature,.nav-author-signature{filter:drop-shadow(0 0 11px rgba(66,230,255,.38)) drop-shadow(0 6px 5px rgba(0,0,0,.38))}
+.page{color:#f2f9ff!important;color-scheme:dark}
+.page .home-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#75eaff!important;font-weight:900}
+.page .home-eyebrow::after{content:"SAPPHIRE • 2.6";direction:ltr;unicode-bidi:isolate;display:inline-block;padding:3px 8px;border-radius:30px;color:#d4faff;font-size:9px;letter-spacing:1px;border:1px solid rgba(66,230,255,.48);background:linear-gradient(120deg,rgba(0,145,205,.24),rgba(8,42,75,.65));box-shadow:0 0 12px rgba(0,188,255,.14)}
+.page :is(.panel,.stat,.tile,.followup-card,.rate-card,.daily-student,.upcoming-item,.absence-review-card,.agenda-event,.agenda-week-day,.agenda-month-day){color:#eff9ff!important;background:linear-gradient(145deg,rgba(10,48,83,.97),rgba(3,22,45,.985))!important;border-color:rgba(70,194,255,.42)!important;box-shadow:0 9px 24px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.075)!important}
+.page .panel{border-radius:18px!important}
+.page .panel h2,.page .panel h3{color:#dff8ff!important;text-shadow:0 0 13px rgba(48,199,255,.16)}
+.page .panel h2::after{background:linear-gradient(90deg,#f4ce78,#3bdfff,transparent)!important;box-shadow:0 0 10px rgba(66,230,255,.34)}
+.page .stat{position:relative;overflow:hidden}
+.page .stat::before{background:linear-gradient(180deg,#f4ce78,#45e7ff,#1689e9)!important;box-shadow:0 0 13px rgba(66,230,255,.66)}
+.page .stat small,.page .muted,.page .empty{color:#b5cfe1!important}
+.page .stat strong{color:#fff!important;text-shadow:0 0 15px rgba(42,197,255,.27)}
+.page .tile{border-radius:15px!important;background:linear-gradient(145deg,rgba(14,66,111,.98),rgba(4,28,56,.99))!important;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.page .tile b{color:#f7fcff!important}.page .tile:hover{transform:translateY(-2px);border-color:#56eaff!important;box-shadow:0 0 20px rgba(0,183,255,.25)!important}
+.page label{color:#c7e1f2!important}
+.page input:not([type=checkbox]):not([type=radio]),.page select,.page textarea{color:#f3faff!important;background:linear-gradient(145deg,#031b35,#082b4d)!important;border:1px solid rgba(86,190,239,.56)!important;border-radius:11px!important;box-shadow:inset 0 2px 7px rgba(0,0,0,.24)!important;color-scheme:dark}
+.page input::placeholder,.page textarea::placeholder{color:#88abc4!important;opacity:1}
+.page input:focus,.page select:focus,.page textarea:focus{outline:none!important;border-color:#55eaff!important;box-shadow:0 0 0 3px rgba(45,207,255,.15),0 0 15px rgba(0,174,255,.15)!important}
+.page select option{color:#eff9ff;background:#06213d}.page input[type=checkbox],.page input[type=radio]{accent-color:#39dcff}
+.page .btn,.page button.btn{color:#eaf8ff!important;background:linear-gradient(145deg,#104879,#062749)!important;border:1px solid rgba(78,193,244,.5)!important;border-radius:11px!important;box-shadow:0 4px 13px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.1)!important}
+.page .btn.primary{color:#03233d!important;background:linear-gradient(135deg,#6af1fa,#18b9e4 58%,#0784ce)!important;border-color:#95f7ff!important;box-shadow:0 0 0 1px rgba(77,228,255,.16),0 0 19px rgba(0,184,255,.28),inset 0 1px 0 rgba(255,255,255,.52)!important}
+.page .btn.danger{color:#fff!important;background:linear-gradient(135deg,#bf315b,#771a42)!important;border-color:rgba(255,135,169,.72)!important}
+#nav>button{color:#dff6ff!important;background:linear-gradient(145deg,rgba(10,56,95,.98),rgba(3,24,48,.99))!important;border:1px solid rgba(65,190,243,.39)!important}
+#nav>button.active{color:#fff!important;background:linear-gradient(135deg,#0c91d1,#07508d)!important;border-color:#63edff!important;box-shadow:0 0 0 1px rgba(83,230,255,.18),0 0 18px rgba(0,184,255,.38),inset 0 1px 0 rgba(255,255,255,.2)!important}
+.page table{color:#ecf8ff!important}.page table th{color:#baf3ff!important;background:linear-gradient(120deg,#0b3b66,#082848)!important;border-color:rgba(80,201,247,.35)!important}
+.page table td{color:#e7f5ff!important;border-color:rgba(86,175,218,.24)!important}
+.page .students-table tbody tr,.page .attendance-table tr{background:linear-gradient(145deg,rgba(8,47,82,.98),rgba(3,23,46,.99))!important}
+.page .students-table .student-name,.page .student-name{color:#a5f0ff!important;text-decoration:none!important;text-shadow:0 0 10px rgba(61,207,255,.2)}
+.page .students-table .student-name::before{color:#f4ce78!important;text-shadow:0 0 9px rgba(244,206,120,.46)}
+.page .students-table .student-actions .studentAction{color:#eaf8ff!important;background:#062747!important;border-color:rgba(69,190,244,.48)!important}
+.page .pill,.page .students-count,.page .student-followup-status-pill{color:#c8f5ff!important;background:rgba(5,101,151,.34)!important;border:1px solid rgba(65,205,255,.43)!important}
+.page .student-profile-hub,.page .student-profile-detail,.page .student-followup-panel,.page .student-timeline-panel{color:#eff9ff!important;background:linear-gradient(145deg,#0a365d,#041e3c)!important;border-color:rgba(72,201,247,.48)!important;box-shadow:0 10px 25px rgba(0,0,0,.25)!important}
+.page .student-profile-identity-grid>div,.page .student-profile-nav,.page .student-profile-detail[open]{color:#eff9ff!important;background:linear-gradient(145deg,#10436f,#082747)!important;border-color:rgba(80,205,249,.39)!important}
+.page .student-profile-identity-grid strong,.page .student-profile-detail>summary{color:#f3fbff!important}
+.page .student-profile-identity-grid small,.page .student-profile-hub-head p{color:#b8d4e7!important}
+.page .rate-track{background:rgba(150,198,223,.2)!important}.page .rate-track span{background:linear-gradient(90deg,#078bd2,#4ae8ff)!important;box-shadow:0 0 11px rgba(59,218,255,.35)}
+.page .status-ok{color:#65edc5!important}.page .status-warn{color:#ffdc86!important}.page .status-danger{color:#ff9aaf!important}
+@media(max-width:700px){.wrap{padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}#nav{background:linear-gradient(145deg,rgba(5,38,72,.98),rgba(2,15,34,.99))!important;border:1px solid rgba(74,222,255,.78)!important;box-shadow:0 0 24px rgba(0,174,255,.29),0 12px 34px rgba(0,0,0,.56)!important;backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px)}#nav>button.active{background:linear-gradient(145deg,#0b9bd9,#07528c)!important;box-shadow:0 0 16px rgba(35,203,255,.35)!important}.page .panel{border-radius:16px!important}.page .students-table tbody tr{background:linear-gradient(145deg,#0b426e,#041d3a)!important;border-color:rgba(73,203,249,.5)!important}}
+@media(max-width:390px){.page .home-eyebrow::after{font-size:8px;padding:2px 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{html,body{background:#fff!important;color:#111!important}body::before,body::after,header::after{display:none!important}header{background:#fff!important;color:#111!important;border:0!important;box-shadow:none!important}header h1,header p,header .school-info,header .school-location,header p.credit,.credit{color:#111!important;-webkit-text-fill-color:#111!important;text-shadow:none!important}.page,.page *{color:#111!important;text-shadow:none!important}.page :is(.panel,.stat,.tile,.followup-card,.rate-card,.daily-student,.upcoming-item,.absence-review-card,.agenda-event,.agenda-week-day,.agenda-month-day){background:#fff!important;border-color:#bbb!important;box-shadow:none!important}.page table th{background:#eee!important}.page input,.page select,.page textarea{background:#fff!important;color:#111!important;box-shadow:none!important}#nav{display:none!important}.page .home-eyebrow::after{display:none!important}}
+</style>
+<!-- /MUSHRIFI BLUE NEON STAGE 58 -->
+<!-- MUSHRIFI STUDENT DIRECTORY BLUE CARDS STAGE 59 -->
+<style id="mushrifi-student-directory-blue-stage59">
+/* The student list has older #students rules with higher specificity than generic .page styles. */
+#students .students-list-panel{color:#edf8ff!important;background:linear-gradient(145deg,#082b4c 0%,#041a34 100%)!important;border-color:rgba(70,202,255,.52)!important;box-shadow:0 12px 30px rgba(0,0,0,.28),0 0 18px rgba(0,164,255,.10)!important}
+#students .students-list-panel h2,#students .students-list-panel h3{color:#eafaff!important}
+#students .students-table tbody tr,#students .students-table tbody tr:nth-child(even){color:#eff9ff!important;background:linear-gradient(145deg,#0b3d69 0%,#052747 58%,#031b35 100%)!important;border:1px solid rgba(71,202,255,.56)!important;border-radius:19px!important;box-shadow:0 9px 24px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.09),0 0 13px rgba(0,160,255,.11)!important}
+#students .students-table tbody td{color:#edf8ff!important;background:transparent!important;border-bottom-color:rgba(120,200,235,.22)!important}
+#students .students-table tbody td::before,#students .students-table tbody td.student-primary-cell::before{color:#b9def1!important}
+#students .students-table .student-value{color:#f3faff!important;background:linear-gradient(135deg,#105080 0%,#0a3b69 55%,#082b50 100%)!important;border:1px solid rgba(89,207,255,.58)!important;border-radius:12px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.22),0 0 11px rgba(0,160,255,.09)!important}
+#students .students-table .student-value.branch-value,#students .students-table .student-value.date-value{color:#f5fbff!important}
+#students .students-table .student-primary-cell .student-name{color:#fff!important;background:transparent!important}
+#students .students-table .student-primary-cell .student-name-value{color:#fff!important;background:linear-gradient(115deg,#087fc1 0%,#07518e 56%,#062d58 100%)!important;border:1px solid #63eaff!important;border-radius:16px!important;text-shadow:0 2px 8px rgba(0,0,0,.25),0 0 14px rgba(72,220,255,.25)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 7px 20px rgba(0,0,0,.27),0 0 18px rgba(0,179,255,.19)!important}
+#students .students-table .student-name::before{color:#f6d37b!important;text-shadow:0 0 10px rgba(246,211,123,.65)!important}
+#students .students-table tbody td.student-actions-cell{border-top:1px solid rgba(98,206,246,.34)!important;border-bottom:0!important}
+#students .students-table .student-actions .btn{color:#effaff!important;background:linear-gradient(145deg,#104b78,#062a4d)!important;border:1px solid rgba(84,196,244,.60)!important;box-shadow:0 4px 13px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.10)!important}
+#students .students-table .student-actions .btn.primary{color:#032b45!important;background:linear-gradient(135deg,#7af3f4,#19bfe5 58%,#087fc4)!important;border-color:#9bfbff!important;box-shadow:0 0 16px rgba(0,195,255,.24),inset 0 1px 0 rgba(255,255,255,.5)!important}
+#students .students-table .student-actions .studentAction{color:#f3faff!important;background:linear-gradient(145deg,#062848,#03172f)!important;border:1px solid rgba(89,207,255,.62)!important}
+#students .students-table .student-actions .btn.danger{color:#fff!important;background:linear-gradient(135deg,#bd315b,#741d43)!important;border-color:rgba(255,133,166,.72)!important}
+@media(max-width:700px){
+ #students .students-list-panel{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+ #students .students-table tbody tr,#students .students-table tbody tr:nth-child(even){padding:12px!important;background:linear-gradient(145deg,#0b3d69 0%,#052747 58%,#031b35 100%)!important;border:1px solid rgba(71,202,255,.62)!important;box-shadow:0 10px 24px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.10),0 0 15px rgba(0,160,255,.12)!important}
+ #students .students-table tbody td:not(.student-primary-cell):not(.student-actions-cell){border-bottom-color:rgba(120,200,235,.22)!important}
+ #students .students-table tbody td.student-primary-cell::before,#students .students-table tbody td.student-actions-cell::before{color:#b9def1!important}
+}
+@media(prefers-reduced-motion:reduce){#students .students-table tbody tr{transition:none!important}}
+@media print{
+ #students .students-list-panel,#students .students-table tbody tr,#students .students-table .student-value,#students .students-table .student-primary-cell .student-name-value{color:#111!important;background:#fff!important;border-color:#bbb!important;box-shadow:none!important;text-shadow:none!important}
+ #students .students-table tbody td::before{color:#333!important}
+}
+</style>
+<!-- /MUSHRIFI STUDENT DIRECTORY BLUE CARDS STAGE 59 -->
+<!-- MUSHRIFI STUDENT PROFILE CINEMATIC CARD STAGE 60 -->
+<style id="mushrifi-student-profile-hero-stage60">
+#reportOutput .student-profile-hub{
+ display:flex!important;flex-direction:column!important;gap:12px!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;box-sizing:border-box!important;padding:17px!important;margin:0 0 16px!important;color:#effaff!important;
+ background:radial-gradient(ellipse at 12% 8%,rgba(0,170,255,.24),transparent 36%),radial-gradient(ellipse at 92% 86%,rgba(0,218,255,.13),transparent 34%),linear-gradient(145deg,#062d55 0%,#031d3b 54%,#020f25 100%)!important;
+ border:1px solid rgba(68,222,255,.88)!important;border-radius:26px!important;box-shadow:0 0 0 1px rgba(42,181,245,.14),0 14px 34px rgba(0,0,0,.42),0 0 25px rgba(0,181,255,.23),inset 0 1px 0 rgba(255,255,255,.17)!important
+}
+#reportOutput .student-profile-hub::before{content:"";position:absolute;inset:7px;z-index:-1;pointer-events:none;border:1px solid rgba(76,190,244,.22);border-radius:20px}
+#reportOutput .student-profile-hub::after{content:"";position:absolute;left:8%;right:8%;top:0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,#5beaff,#fff,#f5d27d,#5beaff,transparent);box-shadow:0 0 15px rgba(60,220,255,.56)}
+#reportOutput .student-profile-hub-head{order:3!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;margin:0!important;padding:0 0 12px!important;border-bottom:1px solid rgba(92,202,246,.34)!important}
+#reportOutput .student-profile-hub-head>div{min-width:0}
+#reportOutput .student-profile-hub-head .home-eyebrow{display:flex!important;align-items:center!important;gap:6px!important;margin:0 0 10px!important;color:#ffe39a!important;font-size:16px!important;font-weight:900!important;line-height:1.5!important;letter-spacing:0!important;text-shadow:0 0 12px rgba(246,207,113,.35)!important}
+#reportOutput .student-profile-hub-head .home-eyebrow::before{content:"⭐ بطاقة التلميذ";font-size:16px!important}
+#reportOutput .student-profile-hub-head .home-eyebrow::after{content:none!important;display:none!important}
+#reportOutput .student-profile-hub-head{padding:13px!important;margin:0!important;background:radial-gradient(ellipse at 50% 0%,rgba(248,204,101,.16),transparent 65%),linear-gradient(145deg,#083c70,#041b3a)!important;border:1px solid rgba(244,204,103,.88)!important;border-radius:21px!important;box-shadow:0 0 17px rgba(240,191,73,.14),inset 0 1px 0 rgba(255,255,255,.12)!important}
+#reportOutput .student-profile-hub-head>.pill{display:none!important}
+#reportOutput .student-profile-hub-head h2{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;padding:14px 16px!important;color:#fff!important;font-size:clamp(22px,5vw,31px)!important;font-weight:900!important;line-height:1.55!important;text-align:center!important;overflow-wrap:anywhere!important;background:linear-gradient(115deg,#087fc1 0%,#07528f 48%,#032a55 100%)!important;border:1px solid #6beaff!important;border-radius:22px!important;text-shadow:0 2px 9px rgba(0,0,0,.35),0 0 17px rgba(84,223,255,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 7px 20px rgba(0,0,0,.25),0 0 20px rgba(0,175,255,.20)!important}
+#reportOutput .student-profile-hub-head h2::after{content:"📖";flex:0 0 auto;font-size:clamp(23px,5vw,34px);filter:drop-shadow(0 0 7px rgba(255,205,89,.55))}
+#reportOutput .student-profile-hub-head p{margin:8px 0 0!important;padding:7px 12px!important;color:#c9efff!important;font-size:13px!important;font-weight:800!important;background:linear-gradient(135deg,rgba(4,60,103,.8),rgba(3,32,62,.9))!important;border:1px solid rgba(78,202,248,.34)!important;border-radius:12px!important}
+#reportOutput .student-profile-hub-head>.pill{align-self:start!important;white-space:nowrap!important;color:#dffaff!important;background:linear-gradient(145deg,#0a5787,#062a4d)!important;border:1px solid rgba(87,222,255,.65)!important}
+#reportOutput .student-profile-identity-grid{order:1!important;display:grid!important;grid-template-columns:1fr!important;gap:0!important;margin:0!important;padding:2px 0!important;overflow:hidden!important;background:linear-gradient(145deg,rgba(5,41,75,.66),rgba(2,20,42,.72))!important;border:1px solid rgba(88,196,239,.32)!important;border-radius:18px!important}
+#reportOutput .student-profile-identity-grid>div{display:grid!important;grid-template-columns:minmax(98px,34%) minmax(0,1fr)!important;align-items:center!important;gap:10px!important;min-width:0!important;margin:0!important;padding:10px 12px!important;color:#effaff!important;background:transparent!important;border:0!important;border-bottom:1px solid rgba(119,194,224,.23)!important;border-radius:0!important;box-shadow:none!important}
+#reportOutput .student-profile-identity-grid>div:last-child{border-bottom:0!important}
+#reportOutput .student-profile-identity-grid>div>small{display:flex!important;align-items:center!important;gap:6px!important;min-width:0!important;color:#d6efff!important;font-size:13px!important;font-weight:900!important;line-height:1.5!important}
+#reportOutput .student-profile-identity-grid>div>small::before{display:inline-flex;align-items:center;justify-content:center;flex:0 0 23px;width:23px;height:23px;font-size:15px;line-height:1;border-radius:50%;background:linear-gradient(145deg,#0d659b,#062746);border:1px solid rgba(89,221,255,.62);box-shadow:0 0 10px rgba(0,169,255,.19)}
+#reportOutput .student-profile-identity-grid>div:nth-child(1)>small::before{content:"👤"}
+#reportOutput .student-profile-identity-grid>div:nth-child(2)>small::before{content:"🪪"}
+#reportOutput .student-profile-identity-grid>div:nth-child(3)>small::before{content:"🎓"}
+#reportOutput .student-profile-identity-grid>div:nth-child(4)>small::before{content:"👨"}
+#reportOutput .student-profile-identity-grid>div:nth-child(5)>small::before{content:"☎"}
+#reportOutput .student-profile-identity-grid>div:nth-child(6)>small::before{content:"📍"}
+#reportOutput .student-profile-identity-grid>div:nth-child(7)>small::before{content:"📅"}
+#reportOutput .student-profile-identity-grid>div>strong{display:flex!important;align-items:center!important;justify-content:flex-start!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:8px 12px!important;color:#f7fcff!important;font-size:16px!important;font-weight:900!important;line-height:1.55!important;overflow-wrap:anywhere!important;white-space:pre-wrap!important;background:linear-gradient(135deg,#10548a 0%,#0a3d70 55%,#062b52 100%)!important;border:1px solid rgba(94,210,255,.70)!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 13px rgba(0,0,0,.22),0 0 12px rgba(0,165,255,.12)!important}
+#reportOutput .student-profile-identity-grid>div>strong[dir="ltr"]{direction:ltr!important;unicode-bidi:isolate!important;font-variant-numeric:tabular-nums!important}
+#reportOutput .student-profile-actions{order:2!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:0!important;padding:13px!important;background:linear-gradient(145deg,rgba(4,44,79,.92),rgba(2,20,42,.98))!important;border:1px solid rgba(74,207,250,.49)!important;border-radius:18px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.23)!important}
+#reportOutput .student-profile-actions::before{content:"⚙ العمليات";grid-column:1/-1;display:block;color:#e9faff;font-size:16px;font-weight:900;text-align:right;padding:0 3px 8px;border-bottom:1px solid rgba(104,199,238,.25)}
+#reportOutput .student-profile-actions>.btn{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-width:0!important;min-height:49px!important;margin:0!important;padding:9px 8px!important;color:#effaff!important;font-size:13px!important;font-weight:900!important;line-height:1.5!important;text-align:center!important;white-space:normal!important;background:linear-gradient(145deg,#104879,#062747)!important;border:1px solid rgba(87,195,239,.59)!important;border-radius:14px!important;box-shadow:0 5px 13px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)!important}
+#reportOutput .student-profile-actions>[data-profile-action="absence"]{color:#042d37!important;background:linear-gradient(135deg,#64f0dc,#11bda9)!important;border-color:#8bffec!important}
+#reportOutput .student-profile-actions>[data-profile-action="late"]{background:linear-gradient(135deg,#0c6596,#07345d)!important}
+#reportOutput .student-profile-actions>[data-profile-action="violation"]{background:linear-gradient(135deg,#9a3157,#5b183b)!important;border-color:rgba(255,137,171,.67)!important}
+#reportOutput .student-profile-actions>[data-profile-action="summons"]{background:linear-gradient(135deg,#523d9b,#2d225f)!important;border-color:rgba(185,164,255,.65)!important}
+#reportOutput .student-profile-actions>[data-profile-action="edit"]{background:linear-gradient(145deg,#071d39,#020f25)!important;border-color:rgba(72,190,238,.58)!important}
+#reportOutput .student-profile-actions>[data-profile-action="whatsapp"]{color:#042e24!important;background:linear-gradient(135deg,#61efb1,#0ab875)!important;border-color:#98ffd1!important}
+#reportOutput .student-profile-actions>[data-profile-action="print"]{color:#332407!important;background:linear-gradient(135deg,#ffe79b,#d8a936)!important;border-color:#fff0bd!important}
+#reportOutput .student-profile-actions>.btn:disabled{opacity:.52!important;filter:saturate(.55)!important}
+#reportOutput .student-profile-private-flags{order:4!important;margin:0!important;padding:12px!important;color:#effaff!important;background:linear-gradient(145deg,#0a365c,#041e3c)!important;border:1px solid rgba(77,198,242,.42)!important;border-radius:16px!important}
+#reportOutput .student-profile-private-flags-head strong{color:#effaff!important}
+#reportOutput .student-profile-private-flags-head small{color:#a9cde0!important}
+#reportOutput .student-profile-private-flag{color:#dff7ff!important;background:linear-gradient(145deg,#10466e,#082a4a)!important;border-color:rgba(83,203,246,.48)!important}
+#reportOutput .student-profile-kpis{order:5!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:0!important}
+#reportOutput .student-profile-kpis>.stat{position:relative!important;min-width:0!important;padding:12px!important;overflow:hidden!important;color:#f1faff!important;background:linear-gradient(145deg,#0b4779,#052747)!important;border:1px solid rgba(75,196,247,.54)!important;border-radius:15px!important;box-shadow:0 6px 17px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.10)!important}
+#reportOutput .student-profile-kpis>.stat::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#f4ce78,#45e7ff,#1689e9)!important;box-shadow:0 0 10px rgba(67,218,255,.6)}
+#reportOutput .student-profile-kpis>.stat small{color:#c8edff!important;font-weight:800!important}
+#reportOutput .student-profile-kpis>.stat strong{color:#fff!important;font-size:25px!important;text-shadow:0 0 13px rgba(53,207,255,.28)!important}
+#reportOutput .student-profile-kpis>.stat span{color:#b5d9ec!important}
+#reportOutput #studentProfileActionStatus{order:6!important;color:#b9dced!important}
+#reportOutput .student-profile-toolbar{order:7!important;display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:0!important}
+#reportOutput .student-profile-toolbar .btn{color:#eaf8ff!important;background:linear-gradient(145deg,#0d4776,#052747)!important;border:1px solid rgba(83,202,246,.5)!important;border-radius:12px!important}
+@media(max-width:520px){
+ #reportOutput .student-profile-hub{padding:13px!important;border-radius:22px!important}
+ #reportOutput .student-profile-hub-head{grid-template-columns:minmax(0,1fr) auto!important;gap:7px!important}
+ #reportOutput .student-profile-hub-head h2{padding:12px 10px!important;font-size:clamp(20px,5.4vw,27px)!important;border-radius:18px!important}
+ #reportOutput .student-profile-identity-grid>div{grid-template-columns:minmax(88px,32%) minmax(0,1fr)!important;gap:7px!important;padding:8px 9px!important}
+ #reportOutput .student-profile-identity-grid>div>small{font-size:12px!important;gap:4px!important}
+ #reportOutput .student-profile-identity-grid>div>small::before{flex-basis:21px;width:21px;height:21px;font-size:13px}
+ #reportOutput .student-profile-identity-grid>div>strong{min-height:42px!important;padding:7px 9px!important;font-size:14px!important;border-radius:12px!important}
+ #reportOutput .student-profile-kpis{gap:7px!important}
+ #reportOutput .student-profile-kpis>.stat{padding:10px!important}
+ #reportOutput .student-profile-actions{gap:7px!important;padding:10px!important}
+ #reportOutput .student-profile-actions>.btn{min-height:46px!important;padding:8px 6px!important;font-size:12px!important}
+}
+@media(max-width:360px){#reportOutput .student-profile-identity-grid>div{grid-template-columns:minmax(80px,31%) minmax(0,1fr)!important}#reportOutput .student-profile-hub-head>.pill{font-size:9px!important}}
+@media(prefers-reduced-motion:reduce){#reportOutput .student-profile-hub,#reportOutput .student-profile-actions>.btn{transition:none!important;animation:none!important}}
+@media print{
+ #reportOutput .student-profile-hub,#reportOutput .student-profile-identity-grid,#reportOutput .student-profile-identity-grid>div,#reportOutput .student-profile-identity-grid>div>strong,#reportOutput .student-profile-kpis>.stat,#reportOutput .student-profile-actions,#reportOutput .student-profile-actions>.btn{color:#111!important;background:#fff!important;border-color:#bbb!important;box-shadow:none!important;text-shadow:none!important}
+ #reportOutput .student-profile-hub-head .home-eyebrow{color:#111!important;text-shadow:none!important}
+ #reportOutput .student-profile-identity-grid>div>small{color:#333!important}
+}
+</style>
+<!-- /MUSHRIFI STUDENT PROFILE CINEMATIC CARD STAGE 60 -->
 </head>
 <body>
 <header><div><h1 class="app-title">مُشرفي <img class="header-signature" src="./signature.svg" alt="التوقيع" aria-label="توقيع صغير"></h1><p>نظام تسيير الحياة المدرسية · ثانوية الشيخ بوعمامة</p><p>بوسكن – ولاية المدية</p><p class="credit">إعداد وتطوير: Abdouche Hacene</p>
