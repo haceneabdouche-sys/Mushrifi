@@ -29,3 +29,6 @@ const polish = readStyle('mushrifi-2.6-sapphire-screen-polish');
 assert.ok(polish.includes('#licenseAdvisory:not(.hidden)'), 'The Stage 66 polish must only style the visible license warning.');
 assert.ok(polish.includes('.page-back-button'), 'The contextual return control must receive the same visual system.');
 console.log('Mushrifi Stage 61 command-deck composition checks passed.');
+
+// Stage 66: run screenshot-specific layout and untouched-control assertions.
+require('./screenshot-ui-polish-stage66.test.cjs');
