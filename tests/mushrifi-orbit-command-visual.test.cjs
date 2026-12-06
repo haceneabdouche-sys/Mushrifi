@@ -52,3 +52,6 @@ assert.ok(html.includes('prefers-reduced-motion:reduce'),'reduced-motion prefere
 assert.ok(html.includes('@media print{.mushrifi-orbit{display:none!important}'),'the decorative orbit is excluded from printed reports');
 console.log('PASS: Orbit live-model parity, read-only behavior, Sapphire student profile, accessibility and print regression.');
 
+
+// Verify the screenshot polish against the locked Debug 8 baseline.
+require('./v8-reference-screen-polish.test.cjs');
