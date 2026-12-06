@@ -141,6 +141,8 @@ jobs:
         run: node tests/home-progressive-disclosure-stage66.test.cjs
       - name: Run Stage 67 priority-first yesterday absence queue tests
         run: node tests/home-priority-queue-stage67.test.cjs
+      - name: Run Stage 68 lazy absence-stage analysis tests
+        run: node tests/home-absence-stage-lazy-stage68.test.cjs
       - name: Run science-fiction command deck visual regression tests
         run: node tests/scifi-command-deck.test.cjs
       - name: Run Stage 43 fire-orange and Matrix-green visual regression tests
@@ -347,9 +349,9 @@ jobs:
         run: node tests/debug-package-isolation.test.cjs
       - name: Run Stage 65 preview signing identity regression test
         run: node tests/debug-signing-stage65-preview.test.cjs
-      - name: Build isolated Stage 67 preview APK
+      - name: Build isolated Stage 68 preview APK
         run: gradle --no-daemon -p android assembleDebug
-      - name: Verify Stage 67 preview APK signature and package identity
+      - name: Verify Stage 68 preview APK signature and package identity
         shell: bash
         run: |
           set -euo pipefail
@@ -380,14 +382,14 @@ jobs:
             echo "::error::Unexpected preview APK package ID: ${PACKAGE:-missing}"
             exit 1
           fi
-          echo "Verified Stage 67 preview APK package and SHA-256 signer: $PACKAGE / $ACTUAL_SHA256"
-      - name: Name isolated Stage 67 preview APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Mushrifi-2.6-stage67-preview.apk
-      - name: Upload isolated Stage 67 preview APK
+          echo "Verified Stage 68 preview APK package and SHA-256 signer: $PACKAGE / $ACTUAL_SHA256"
+      - name: Name isolated Stage 68 preview APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Mushrifi-2.6-stage68-preview.apk
+      - name: Upload isolated Stage 68 preview APK
         uses: actions/upload-artifact@v4
         with:
-          name: mushrifi-stage67-preview-isolated
-          path: Mushrifi-2.6-stage67-preview.apk
+          name: mushrifi-stage68-preview-isolated
+          path: Mushrifi-2.6-stage68-preview.apk
           if-no-files-found: error
           retention-days: 30
 
