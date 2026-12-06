@@ -52,3 +52,6 @@ assert.ok(html.includes('prefers-reduced-motion:reduce'),'reduced-motion prefere
 assert.ok(html.includes('@media print{.mushrifi-orbit{display:none!important}'),'the decorative orbit is excluded from printed reports');
 console.log('PASS: Orbit live-model parity, read-only behavior, Sapphire student profile, accessibility and print regression.');
 
+
+// Stage 66: guard screenshot-level layout and untouched data/licensing controls.
+require('./screenshot-ui-polish-stage66.test.cjs');
