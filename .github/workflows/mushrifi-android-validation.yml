@@ -26,6 +26,8 @@ jobs:
           cache-disabled: true
       - name: Check application and storage regressions
         run: node --test tests/*.test.cjs
+      - name: Compile Android before signing gate
+        run: gradle --no-daemon -p android -PmushrifiValidationBuild=true :app:compileDebugJavaWithJavac :app:mergeDebugAssets
       - name: Restore approved debug signing material
         uses: actions/cache/restore@v4
         with:
