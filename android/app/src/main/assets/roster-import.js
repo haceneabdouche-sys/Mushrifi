@@ -22,6 +22,7 @@ function norm(v){return String(v==null?'':v).normalize('NFKC').replace(/[\u0640\
 function normId(v){return norm(v).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[\s.-]/g,'');}
 function normalizeBirthDate(value){const v=String(value==null?'':value).trim();if(!v)return '';if(/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return v;const m=v.match(/^(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](\\d{4})$/);if(!m)return v;const day=Number(m[1]),month=Number(m[2]),year=Number(m[3]);const d=new Date(Date.UTC(year,month-1,day));if(d.getUTCFullYear()!==year||d.getUTCMonth()!==month-1||d.getUTCDate()!==day)return v;return String(year).padStart(4,'0')+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0');}\nfunction parseRows(rows){
  if(!Array.isArray(rows)||rows.length<2)throw new Error('ورقة العمل لا تحتوي على صف عناوين وسجل واحد على الأقل.');
+ if(!Array.isArray(rows[0])||rows[0].every(v=>norm(v)===''))throw new Error('صف عناوين الأعمدة غير صالح أو فارغ.');
  const headers=rows[0].map(norm),map={};
  for(const key of Object.keys(fields)){map[key]=headers.findIndex(h=>fields[key].some(a=>h===norm(a)));}
  const required=['identityNumber','last','first','schoolYear','branch','section'];
