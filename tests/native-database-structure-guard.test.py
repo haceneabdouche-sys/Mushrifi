@@ -7,8 +7,9 @@ guard_end = source.find("db.students=Array.isArray(db.students)?db.students:[];"
 assert guard_start >= 0 and guard_end > guard_start, "Missing native database integrity guard"
 guard = source[guard_start:guard_end]
 assert "isAndroidApp&&nativeJson" in guard, "Guard must only apply to existing Android database"
+assert "['students','attendance','documents','violations'].some(key=>!Array.isArray(db[key]))" in guard, "Missing required section array validation"
 for key in required:
-    assert f"!Array.isArray(db[{key!r}])" in guard, f"Missing array validation: {key}"
+    assert key in guard, f"Missing array validation key: {key}"
 assert "throw new Error" in guard, "Invalid database must halt startup"
 assert "لم يتم حفظ أي تغيير" in guard, "User warning must state no data was saved"
 assert "Array.isArray(db.settings)" in guard, "Settings object must be validated"
