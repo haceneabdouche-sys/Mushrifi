@@ -11,6 +11,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      MUSHRIFI_KEYSTORE_BASE64: ${{ secrets.MUSHRIFI_KEYSTORE_BASE64 }}
+      MUSHRIFI_KEYSTORE_PASSWORD: ${{ secrets.MUSHRIFI_KEYSTORE_PASSWORD }}
+      MUSHRIFI_KEY_ALIAS: ${{ secrets.MUSHRIFI_KEY_ALIAS }}
+      MUSHRIFI_KEY_PASSWORD: ${{ secrets.MUSHRIFI_KEY_PASSWORD }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -129,7 +134,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Prepare original release signing key
-        if: ${{ secrets.MUSHRIFI_KEYSTORE_BASE64 != '' && secrets.MUSHRIFI_KEYSTORE_PASSWORD != '' && secrets.MUSHRIFI_KEY_ALIAS != '' && secrets.MUSHRIFI_KEY_PASSWORD != '' }}
+        if: ${{ env.MUSHRIFI_KEYSTORE_BASE64 != '' && env.MUSHRIFI_KEYSTORE_PASSWORD != '' && env.MUSHRIFI_KEY_ALIAS != '' && env.MUSHRIFI_KEY_PASSWORD != '' }}
         env:
           KEYSTORE_BASE64: ${{ secrets.MUSHRIFI_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.MUSHRIFI_KEYSTORE_PASSWORD }}
