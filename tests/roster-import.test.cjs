@@ -23,6 +23,8 @@ const missing=roster.parseRows([headers,rows[1].map((v,i)=>i===0?'':v)]);
 assert.equal(missing.validRows,0);
 assert.equal(missing.issues[0].kind,'missing');
 assert.equal(roster.normalizeIdentity(' ٠٠١٢-٣٤ '),'001234');
+assert.throws(()=>roster.parseRows([['','',''],rows[1]]),/عناوين الأعمدة غير صالح/);
+assert.throws(()=>roster.parseRows([['رقم التعريف'],['x']]),/أعمدة إلزامية مفقودة/);
 // Student count is data-driven: verify small and larger workbooks without a fixed limit.
 for (const count of [1, 37, 1200]) {
  const variableRows=[headers];
