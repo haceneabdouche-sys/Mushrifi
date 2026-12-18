@@ -196,6 +196,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface public boolean canModifyData() { return LicenseManager.canWrite(MainActivity.this); }
         @JavascriptInterface public boolean saveDatabase(String json) {
             if (json == null || !LicenseManager.canWrite(MainActivity.this)) return false;
+            try {
+                // Mushrifi stores one JSON object; reject malformed or non-object input before encryption.
+                new org.json.JSONObject(json);
+            } catch (org.json.JSONException e) {
+                android.util.Log.w("MushrifiDB", "Rejected malformed database JSON", e);
+                return false;
+            }
             return localDb.write(json);
         }
         @JavascriptInterface public String getDatabaseError() { return localDb.getLastError(); }
