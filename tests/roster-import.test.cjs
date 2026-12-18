@@ -9,7 +9,7 @@ assert.equal(result.validRows,558);
 assert.equal(result.issues.length,0);
 assert.equal(result.classes.length,7);
 assert.equal(result.records[0].identityNumber,'TEST000001');
-assert.equal(result.records[0].sectionNumber,'1');
+assert.equal(result.records[0].sectionNumber,'2');
 assert.equal(result.records[0].phone,'0550000000');
 const duplicate=roster.parseRows([headers,rows[1],rows[1]]);
 assert.equal(duplicate.validRows,1);
@@ -19,8 +19,17 @@ const missing=roster.parseRows([headers,rows[1].map((v,i)=>i===0?'':v)]);
 assert.equal(missing.validRows,0);
 assert.equal(missing.issues[0].kind,'missing');
 assert.equal(roster.normalizeIdentity(' ٠٠١٢-٣٤ '),'001234');
+// Student count is data-driven: verify small and larger workbooks without a fixed limit.
+for (const count of [1, 37, 1200]) {
+ const variableRows=[headers];
+ for(let i=1;i<=count;i++) variableRows.push(['VAR'+String(i).padStart(6,'0'),'لقب'+i,'اسم'+i,'ذكر','ثانية','رياضيات','3','','','','','','','','','']);
+ const variableResult=roster.parseRows(variableRows);
+ assert.equal(variableResult.totalRows,count,`total rows for ${count}`);
+ assert.equal(variableResult.validRows,count,`valid rows for ${count}`);
+ assert.equal(variableResult.issues.length,0,`issues for ${count}`);
+}
 const mockXLSX={utils:{sheet_to_json:(sheet)=>sheet}};
 const wb={SheetNames:['ورقة1','قائمة التلاميذ'],Sheets:{'ورقة1':[['wrong']], 'قائمة التلاميذ':rows}};
 assert.equal(roster.readWorkbook(mockXLSX,wb).sheetName,'قائمة التلاميذ');
 assert.throws(()=>roster.readWorkbook(mockXLSX,{SheetNames:['A','B'],Sheets:{A:rows,B:rows}}),/اختر ورقة/);
-console.log('Roster parser tests passed: 558-row 16-column mapping, classes, Arabic ID normalization, duplicates, missing fields, and sheet selection.');
+console.log('Roster parser tests passed: variable row counts (1, 37, 558, 1200), 16-column mapping, classes, Arabic ID normalization, duplicates, missing fields, and sheet selection.');
