@@ -153,7 +153,7 @@ jobs:
           APK=android/app/build/outputs/apk/release/app-release.apk
           BUILD_TOOLS="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee /tmp/mushrifi-signature.txt
-          grep -qi '8f:9e:44:04:3f:ab:e2:35:5c:14:93:92:cd:0b:20:b8:75:a6:1d:99:85:9c:01:59:c3:1f:c d:61:1c:27:f5:5' /tmp/mushrifi-signature.txt
+          grep -qi '8f:9e:44:04:3f:ab:e2:35:5c:14:93:92:cd:0b:20:b8:75:a6:1d:99:85:9c:01:59:c3:1f:cd:d6:11:c2:7f:55' /tmp/mushrifi-signature.txt
       - name: Upload signed release APK
         if: ${{ secrets.MUSHRIFI_KEYSTORE_BASE64 != '' && secrets.MUSHRIFI_KEYSTORE_PASSWORD != '' && secrets.MUSHRIFI_KEY_ALIAS != '' && secrets.MUSHRIFI_KEY_PASSWORD != '' }}
         uses: actions/upload-artifact@v4
