@@ -290,6 +290,11 @@ if(isAndroidApp&&nativeJson&&['students','attendance','documents','violations'].
   document.body.innerHTML='<main dir="rtl" style="font-family:Tahoma;padding:24px;line-height:2"><h2>قاعدة البيانات غير مكتملة</h2><p>وجد التطبيق أن أحد أقسام البيانات الأساسية مفقود أو غير صالح. لم يتم فتح البيانات على هيئة قوائم فارغة ولم يتم حفظ أي تغيير. لا تحذف التطبيق؛ احتفظ بنسخة احتياطية إن وجدت، واطلب فحص ملف البيانات.</p></main>';
   throw new Error('Mushrifi native database is missing a required data array');
 }
+// Validate existing native records before any UI code can normalize, edit, or save them.
+if(isAndroidApp&&nativeJson&&['students','attendance','documents','violations'].some(key=>!db[key].every(record=>record&&typeof record==='object'&&!Array.isArray(record)))){
+  document.body.innerHTML='<main dir="rtl" style="font-family:Tahoma;padding:24px;line-height:2"><h2>سجلات قاعدة البيانات غير صالحة</h2><p>تحتوي قاعدة البيانات على سجل فارغ أو غير صالح داخل أحد الأقسام. لم يتم فتحها أو حفظ أي تعديل حتى لا تتضرر بياناتك. لا تحذف التطبيق؛ احتفظ بنسخة احتياطية إن وجدت واطلب فحص قاعدة البيانات.</p></main>';
+  throw new Error('Mushrifi native database contains an invalid record');
+}
 if(isAndroidApp&&nativeJson&&(!db.settings||typeof db.settings!=='object'||Array.isArray(db.settings))){
   document.body.innerHTML='<main dir="rtl" style="font-family:Tahoma;padding:24px;line-height:2"><h2>إعدادات قاعدة البيانات غير صالحة</h2><p>لم يتم استبدال الإعدادات المفقودة بإعدادات فارغة، ولم يتم حفظ أي تغيير. لا تحذف التطبيق؛ احتفظ بنسخة احتياطية إن وجدت.</p></main>';
   throw new Error('Mushrifi native database settings are missing or invalid');
