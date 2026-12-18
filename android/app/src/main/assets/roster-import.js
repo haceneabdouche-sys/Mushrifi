@@ -20,7 +20,7 @@ const fields={
 };
 function norm(v){return String(v==null?'':v).normalize('NFKC').replace(/[\u0640\u064B-\u065F\u0670]/g,'').replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/\s+/g,' ').trim().toLocaleLowerCase('ar');}
 function normId(v){return norm(v).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[\s.-]/g,'');}
-function parseRows(rows){
+function normalizeBirthDate(value){const v=String(value==null?'':value).trim();if(!v)return '';if(/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return v;const m=v.match(/^(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](\\d{4})$/);if(!m)return v;const day=Number(m[1]),month=Number(m[2]),year=Number(m[3]);const d=new Date(Date.UTC(year,month-1,day));if(d.getUTCFullYear()!==year||d.getUTCMonth()!==month-1||d.getUTCDate()!==day)return v;return String(year).padStart(4,'0')+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0');}\nfunction parseRows(rows){
  if(!Array.isArray(rows)||rows.length<2)throw new Error('ورقة العمل لا تحتوي على صف عناوين وسجل واحد على الأقل.');
  const headers=rows[0].map(norm),map={};
  for(const key of Object.keys(fields)){map[key]=headers.findIndex(h=>fields[key].some(a=>h===norm(a)));}
@@ -31,7 +31,7 @@ function parseRows(rows){
  rows.slice(1).forEach((cells,index)=>{
   if(!Array.isArray(cells)||cells.every(v=>String(v==null?'':v).trim()==='')){blank++;return;}
   const rec={};Object.keys(map).forEach(k=>rec[k]=map[k]<0?'':String(cells[map[k]]==null?'':cells[map[k]]).trim());
-  rec.sectionNumber=rec.section;rec.class=rec.section;
+  rec.sectionNumber=rec.section;rec.class=rec.section;rec.birthDate=normalizeBirthDate(rec.birthDate);
   const row=index+2, id=normId(rec.identityNumber);
   const absent=['identityNumber','last','first','schoolYear','branch','section'].filter(k=>!rec[k]);
   if(absent.length){issues.push({row,kind:'missing',fields:absent});return;}
@@ -50,5 +50,5 @@ function readWorkbook(XLSX,workbook,sheetName){
  const rows=XLSX.utils.sheet_to_json(workbook.Sheets[name],{header:1,raw:false,defval:''});
  return Object.assign({sheetName:name},parseRows(rows));
 }
-return {normalizeHeader:norm,normalizeIdentity:normId,parseRows,readWorkbook,fieldAliases:fields};
+return {normalizeHeader:norm,normalizeIdentity:normId,normalizeBirthDate,parseRows,readWorkbook,fieldAliases:fields};
 });
