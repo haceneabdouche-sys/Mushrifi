@@ -94,6 +94,8 @@ jobs:
         run: python tests/native-database-json-validation.test.py
       - name: Run native database structure integrity regression test
         run: python tests/native-database-structure-guard.test.py
+      - name: Run native database record validation regression test
+        run: python tests/native-database-record-validation.test.py
       - name: Package complete Android project
         run: |
           zip -r Mushrifi-Complete-Source.zip . \
