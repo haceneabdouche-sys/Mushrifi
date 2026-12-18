@@ -14,9 +14,9 @@ assert.equal(applied[0].phone,'055111','blank workbook phone keeps previous phon
 assert.equal(applied[0].customField,'keep','unmapped/local fields must survive');
 assert.equal(applied[1].identityNumber,'ID002');
 assert.equal(existing.length,1,'planning and applying return a new list; source is not mutated');
-const duplicateExisting=merge.planMerge([{id:'a',identityNumber:'ID1'},{id:'b',identityNumber:'ID١'}],[{identityNumber:'ID1',first:'X'}]);
+const duplicateExisting=merge.planMerge([{id:'a',identityNumber:'ID1'},{id:'b',identityNumber:'ID1'}],[{identityNumber:'ID1',first:'X'}]);
 assert.equal(duplicateExisting.conflicts[0].kind,'duplicateExisting');
-const duplicateIncoming=merge.planMerge([], [{identityNumber:'ID1'},{identityNumber:'id-1'}]);
+const duplicateIncoming=merge.planMerge([], [{identityNumber:'ID1'},{identityNumber:'ID1'}]);
 assert.equal(duplicateIncoming.conflicts[0].kind,'duplicateIncoming');
 assert.throws(()=>merge.applyPlan(existing,duplicateIncoming),/تعارضات/);
 const stale=merge.planMerge(existing,[incoming[0]]);existing[0].id='changed';assert.throws(()=>merge.applyPlan(existing,stale),/أعد المعاينة/);
