@@ -141,7 +141,12 @@ public class MainActivity extends Activity {
     }
     private static String decryptData(String stored) throws Exception {
         if (stored == null || !stored.startsWith("enc:")) return stored;
-        byte[] packed = Base64.decode(stored.substring(4), Base64.NO_WRAP); byte[] iv = java.util.Arrays.copyOfRange(packed,0,12); byte[] ciphertext = java.util.Arrays.copyOfRange(packed,12,packed.length);
+        byte[] packed = Base64.decode(stored.substring(4), Base64.NO_WRAP);
+        // AES-GCM requires a 12-byte IV and at least a 16-byte authentication tag.
+        // Reject truncated records before slicing so corruption is handled as a read error.
+        if (packed.length < 28) throw new IOException("سجل قاعدة البيانات المشفر أقصر من الحد الأدنى الصحيح");
+        byte[] iv = java.util.Arrays.copyOfRange(packed,0,12);
+        byte[] ciphertext = java.util.Arrays.copyOfRange(packed,12,packed.length);
         Cipher c = Cipher.getInstance("AES/GCM/NoPadding"); c.init(Cipher.DECRYPT_MODE, dataKey(), new GCMParameterSpec(128,iv));
         return new String(c.doFinal(ciphertext), java.nio.charset.StandardCharsets.UTF_8);
     }
