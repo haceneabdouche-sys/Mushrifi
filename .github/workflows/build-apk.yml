@@ -11,11 +11,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      MUSHRIFI_KEYSTORE_BASE64: ${{ secrets.MUSHRIFI_KEYSTORE_BASE64 }}
-      MUSHRIFI_KEYSTORE_PASSWORD: ${{ secrets.MUSHRIFI_KEYSTORE_PASSWORD }}
-      MUSHRIFI_KEY_ALIAS: ${{ secrets.MUSHRIFI_KEY_ALIAS }}
-      MUSHRIFI_KEY_PASSWORD: ${{ secrets.MUSHRIFI_KEY_PASSWORD }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -129,41 +124,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: mushrifi-apk-debug
+          name: mushrifi-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 30
-      - name: Prepare original release signing key
-        if: ${{ env.MUSHRIFI_KEYSTORE_BASE64 != '' && env.MUSHRIFI_KEYSTORE_PASSWORD != '' && env.MUSHRIFI_KEY_ALIAS != '' && env.MUSHRIFI_KEY_PASSWORD != '' }}
-        env:
-          KEYSTORE_BASE64: ${{ secrets.MUSHRIFI_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.MUSHRIFI_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.MUSHRIFI_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.MUSHRIFI_KEY_PASSWORD }}
-        run: |
-          umask 077
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/mushrifi-release.p12"
-          echo "MUSHRIFI_KEYSTORE_PATH=$RUNNER_TEMP/mushrifi-release.p12" >> "$GITHUB_ENV"
-          echo "MUSHRIFI_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
-          echo "MUSHRIFI_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
-          echo "MUSHRIFI_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
-      - name: Build signed release APK
-        if: ${{ secrets.MUSHRIFI_KEYSTORE_BASE64 != '' && secrets.MUSHRIFI_KEYSTORE_PASSWORD != '' && secrets.MUSHRIFI_KEY_ALIAS != '' && secrets.MUSHRIFI_KEY_PASSWORD != '' }}
-        run: gradle --no-daemon -p android assembleRelease
-      - name: Verify original 205 signing certificate
-        if: ${{ secrets.MUSHRIFI_KEYSTORE_BASE64 != '' && secrets.MUSHRIFI_KEYSTORE_PASSWORD != '' && secrets.MUSHRIFI_KEY_ALIAS != '' && secrets.MUSHRIFI_KEY_PASSWORD != '' }}
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.MUSHRIFI_KEYSTORE_PASSWORD }}
-        run: |
-          APK=android/app/build/outputs/apk/release/app-release.apk
-          BUILD_TOOLS="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
-          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" | tee /tmp/mushrifi-signature.txt
-          grep -qi '8f:9e:44:04:3f:ab:e2:35:5c:14:93:92:cd:0b:20:b8:75:a6:1d:99:85:9c:01:59:c3:1f:cd:d6:11:c2:7f:55' /tmp/mushrifi-signature.txt
-      - name: Upload signed release APK
-        if: ${{ secrets.MUSHRIFI_KEYSTORE_BASE64 != '' && secrets.MUSHRIFI_KEYSTORE_PASSWORD != '' && secrets.MUSHRIFI_KEY_ALIAS != '' && secrets.MUSHRIFI_KEY_PASSWORD != '' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: mushrifi-apk-release-206
-          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
