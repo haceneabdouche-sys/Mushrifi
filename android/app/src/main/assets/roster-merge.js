@@ -1,4 +1,4 @@
-(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.MushrifiRosterMerge=factory(root.MushrifiRoster);})(typeof globalThis!=='undefined'?globalThis:this,function(roster){
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./roster-import.js'));else root.MushrifiRosterMerge=factory(root.MushrifiRoster);})(typeof globalThis!=='undefined'?globalThis:this,function(roster){
 'use strict';
 const normalizeId=roster&&roster.normalizeIdentity?roster.normalizeIdentity:function(v){return String(v==null?'':v).normalize('NFKC').trim().toLocaleLowerCase('ar').replace(/[\\s.-]/g,'');};
 const profileMap={first:'first',last:'last',schoolYear:'schoolYear',branch:'branch',sectionNumber:'sectionNumber',class:'class',attribute:'status',birthDate:'birthDate',guardian:'guardian',phone:'phone',gender:'gender',schoolingSystem:'schoolingSystem',birthPlace:'birthPlace',nationality:'nationality',address:'address',notes:'notes'};
