@@ -46,7 +46,7 @@ Target: the maintained Android/WebView source on `development/205-modernization`
 - Existing database with students is not forced through onboarding.
 - First-run prompt appears only after successful activation and only when roster/setup is absent.
 - Workbook sheet selection and Arabic header normalization.
-- Correct mapping of all 16 columns in the supplied synthetic 558-row test workbook.
+- Correct mapping of all 16 columns in synthetic workbooks with different row counts (including small and larger cases; 558 is only one fixture, never a fixed limit).
 - Duplicate IDs and missing required fields are previewed as errors; no partial writes occur.
 - Date strings and Excel serial dates are handled explicitly and consistently.
 - Import adds new records and updates ID-matched records without changing internal IDs.
@@ -58,7 +58,7 @@ Target: the maintained Android/WebView source on `development/205-modernization`
 - Old backup restore and new backup round-trip preserve additive settings.
 - Debug APK builds and the full existing CI suite passes.
 
-## Implementation order
+## Current code foundation (branch progress)\n- `roster-import.js`: pure staged worksheet parser and Arabic header/identity normalization; no database mutation.\n- `roster-merge.js`: pure ID-only merge planner and staged apply helper; preserves matched internal IDs and local/unmapped fields, ignores blank optional imports, reports duplicate-ID conflicts, and checks that the preview is not stale.\n- Regression tests cover variable row counts, mapping, duplicates, missing required fields, sheet selection, merge preservation, and conflict handling.\n- The parser and merge planner are not yet connected to the app UI or database save transaction; do not treat workbook import as user-ready until integration and CI/device validation are complete.\n\n## Implementation order
 1. Add a local, pinned SheetJS build with its exact license notice and verify offline asset loading.
 2. Extract workbook parsing, header mapping, row validation, and preview model into a testable module.
 3. Add a staged import preview/apply flow without changing existing CSV behavior until parity tests pass.
