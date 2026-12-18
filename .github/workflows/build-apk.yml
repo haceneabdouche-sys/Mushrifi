@@ -84,6 +84,8 @@ jobs:
         run: node tests/academic-branches.test.cjs
       - name: Run staged roster import parser regression tests
         run: node tests/roster-import.test.cjs
+      - name: Run staged roster merge regression tests
+        run: node tests/roster-merge.test.cjs
       - name: Run license read-only and backup safety regression tests
         run: node tests/license-readonly.test.cjs
       - name: Run WebView security configuration regression test
