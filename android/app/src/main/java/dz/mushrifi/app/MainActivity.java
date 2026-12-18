@@ -456,6 +456,22 @@ public class MainActivity extends Activity {
         }
     }
 
+    @Override protected void onDestroy() {
+        // Release WebView and pending chooser callbacks when the Activity is destroyed.
+        if (fileCallback != null) {
+            fileCallback.onReceiveValue(null);
+            fileCallback = null;
+        }
+        if (web != null) {
+            web.stopLoading();
+            web.removeJavascriptInterface("AndroidBridge");
+            web.destroy();
+            web = null;
+        }
+        licenseExecutor.shutdownNow();
+        super.onDestroy();
+    }
+
     @Override protected void onStop() { super.onStop(); }
 
     private void handleAppBack() {
