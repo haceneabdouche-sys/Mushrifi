@@ -285,6 +285,15 @@ if(!db||typeof db!=='object'||Array.isArray(db)){
   document.body.innerHTML='<main dir="rtl" style="font-family:Tahoma;padding:24px;line-height:2"><h2>تعذر قراءة بيانات مُشرفي</h2><p>بنية قاعدة البيانات غير صالحة. لم يتم استبدال البيانات بقاعدة فارغة. احتفظ بملف النسخة الاحتياطية إن وجد ولا تحذف التطبيق.</p></main>';
   throw new Error('Mushrifi database root is not a valid object');
 }
+// Do not silently replace missing sections in an existing Android database with empty arrays.
+if(isAndroidApp&&nativeJson&&['students','attendance','documents','violations'].some(key=>!Array.isArray(db[key]))){
+  document.body.innerHTML='<main dir="rtl" style="font-family:Tahoma;padding:24px;line-height:2"><h2>قاعدة البيانات غير مكتملة</h2><p>وجد التطبيق أن أحد أقسام البيانات الأساسية مفقود أو غير صالح. لم يتم فتح البيانات على هيئة قوائم فارغة ولم يتم حفظ أي تغيير. لا تحذف التطبيق؛ احتفظ بنسخة احتياطية إن وجدت، واطلب فحص ملف البيانات.</p></main>';
+  throw new Error('Mushrifi native database is missing a required data array');
+}
+if(isAndroidApp&&nativeJson&&(!db.settings||typeof db.settings!=='object'||Array.isArray(db.settings))){
+  document.body.innerHTML='<main dir="rtl" style="font-family:Tahoma;padding:24px;line-height:2"><h2>إعدادات قاعدة البيانات غير صالحة</h2><p>لم يتم استبدال الإعدادات المفقودة بإعدادات فارغة، ولم يتم حفظ أي تغيير. لا تحذف التطبيق؛ احتفظ بنسخة احتياطية إن وجدت.</p></main>';
+  throw new Error('Mushrifi native database settings are missing or invalid');
+}
 db.students=Array.isArray(db.students)?db.students:[];
 db.attendance=Array.isArray(db.attendance)?db.attendance:[];
 db.documents=Array.isArray(db.documents)?db.documents:[];
