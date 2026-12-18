@@ -88,6 +88,8 @@ jobs:
         run: python tests/webview-security.test.py
       - name: Run database corruption guard regression test
         run: python tests/database-corruption-guard.test.py
+      - name: Run backup and restore safety regression test
+        run: python tests/backup-restore-safety.test.py
       - name: Package complete Android project
         run: |
           zip -r Mushrifi-Complete-Source.zip . \
