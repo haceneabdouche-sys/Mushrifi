@@ -31,3 +31,9 @@ Bring the maintained source project up to the verified feature set of the 205 te
 - The specification defines additive `db.settings` state, old-installation behavior, safe ID-based update matching, no-delete import policy, preservation of operational history, staged rollback, and regression/release gates.
 - Current app still has CSV import only; XLS/XLSX, preview/apply, first-run routing, and assigned-section filtering are not yet implemented.
 - Next coding unit: vendor the official SheetJS CE 0.20.3 full browser build locally with Apache-2.0 notice, then implement and test workbook parsing/preview independently before wiring the UI.
+
+
+## Roster import parser foundation (2026-12-18)
+- Added `android/app/src/main/assets/roster-import.js`: isolated, non-mutating workbook sheet reader and staged row parser with Arabic header aliases, required-field validation, normalized identity duplicate detection, and academic section enumeration.
+- Added `tests/roster-import.test.cjs` for the synthetic 558-row / 16-column template, seven-section extraction, duplicate and missing-field handling, Arabic digit normalization, and worksheet selection.
+- CI now runs the parser regression test. This is a parser foundation only; the official SheetJS 0.20.3 runtime asset, import preview/apply UI, first-run routing, and section filters remain pending.
