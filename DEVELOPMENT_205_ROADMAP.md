@@ -24,3 +24,10 @@ Bring the maintained source project up to the verified feature set of the 205 te
 - Backup export/import round-trip passes on a test device and existing data remains intact.
 - No production license or release claims until worker configuration and signing are verified.
 - Final install/update compatibility is tested against the actual 205 APK certificate and package metadata.
+
+
+## School-wide onboarding and roster import (2026-12-18)
+- Added `SCHOOL_ROSTER_ONBOARDING_SPEC.md` describing the agreed first-run activation → workbook import/preview → assigned-section selection → normal app workflow.
+- The specification defines additive `db.settings` state, old-installation behavior, safe ID-based update matching, no-delete import policy, preservation of operational history, staged rollback, and regression/release gates.
+- Current app still has CSV import only; XLS/XLSX, preview/apply, first-run routing, and assigned-section filtering are not yet implemented.
+- Next coding unit: vendor the official SheetJS CE 0.20.3 full browser build locally with Apache-2.0 notice, then implement and test workbook parsing/preview independently before wiring the UI.
