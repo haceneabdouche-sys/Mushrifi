@@ -281,6 +281,10 @@ const nativeJson=isAndroidApp?AndroidBridge.loadDatabase():null;
 if(nativeJson==='!MUSHRIFI_DB_ERROR!'){document.body.innerHTML='<main dir="rtl" style="font-family:Tahoma;padding:24px;line-height:2"><h2>تعذر فتح قاعدة بيانات مُشرفي</h2><p>لم يتم عرض قائمة فارغة حتى لا تُستبدل بياناتك. لا تحذف التطبيق. احتفظ بنسخة احتياطية إن كانت لديك، ثم تواصل مع الدعم.</p></main>';throw new Error('Mushrifi encrypted database could not be read');}
 const legacyJson=localStorage.getItem(DBKEY);
 let db=JSON.parse(nativeJson||legacyJson||EMPTY_DB);
+if(!db||typeof db!=='object'||Array.isArray(db)){
+  document.body.innerHTML='<main dir="rtl" style="font-family:Tahoma;padding:24px;line-height:2"><h2>تعذر قراءة بيانات مُشرفي</h2><p>بنية قاعدة البيانات غير صالحة. لم يتم استبدال البيانات بقاعدة فارغة. احتفظ بملف النسخة الاحتياطية إن وجد ولا تحذف التطبيق.</p></main>';
+  throw new Error('Mushrifi database root is not a valid object');
+}
 db.students=Array.isArray(db.students)?db.students:[];
 db.attendance=Array.isArray(db.attendance)?db.attendance:[];
 db.documents=Array.isArray(db.documents)?db.documents:[];
