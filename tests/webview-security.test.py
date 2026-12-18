@@ -11,3 +11,8 @@ missing = [item for item in required if item not in source]
 if missing:
     raise SystemExit("WebView security regression: missing " + ", ".join(missing))
 print("WebView local-file and mixed-content hardening checks passed.")
+
+manifest = Path("android/app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
+if 'android:usesCleartextTraffic="false"' not in manifest:
+    raise SystemExit("Network security regression: cleartext traffic must remain disabled")
+print("Android manifest cleartext-traffic check passed.")
