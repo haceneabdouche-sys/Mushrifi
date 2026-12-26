@@ -242,7 +242,7 @@ async function createChallenge(env     , body                         )         
 // A fresh, valid challenge and the original device-key proof are required
 // before a used code can return its existing signed license. Never extend dates.
 async function existingActivation(env     , codeHash        , thumbprint        , identityHash               , now        )                    {
-  const row = await env.DB.prepare("SELECT * FROM licenses WHERE activation_code_hash = ? AND status = 'active' AND device_thumbprint = ? AND (expires_at IS NULL OR expires_at > ?)").bind(codeHash, thumbprint, now).first            ();
+  const row = await env.DB.prepare("SELECT * FROM licenses WHERE activation_code_hash = ? AND status = 'active' AND device_thumbprint = ? AND device_identity_hash IS ? AND (expires_at IS NULL OR expires_at > ?)").bind(codeHash, thumbprint, identityHash, now).first            ();
   if (!row || !deviceIdentityMatches(row.device_identity_hash, identityHash)) return fail("رمز التفعيل غير صحيح أو سبق استعماله", 409);
   const token = await signLicense(env, row, now);
   return json({ ok: true, license: token, nextCheckAt: now + 30 * DAY, graceDays: 7 });
