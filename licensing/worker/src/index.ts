@@ -239,6 +239,15 @@ async function createChallenge(env: Env, body: Record<string, unknown>): Promise
   }
 }
 
+// A fresh, valid challenge and the original device-key proof are required
+// before a used code can return its existing signed license. Never extend dates.
+async function existingActivation(env: Env, codeHash: string, thumbprint: string, identityHash: string | null, now: number): Promise<Response> {
+  const row = await env.DB.prepare("SELECT * FROM licenses WHERE activation_code_hash = ? AND status = 'active' AND device_thumbprint = ? AND (expires_at IS NULL OR expires_at > ?)").bind(codeHash, thumbprint, now).first<LicenseRow>();
+  if (!row || !deviceIdentityMatches(row.device_identity_hash, identityHash)) return fail("رمز التفعيل غير صحيح أو سبق استعماله", 409);
+  const token = await signLicense(env, row, now);
+  return json({ ok: true, license: token, nextCheckAt: now + 30 * DAY, graceDays: 7 });
+}
+
 async function activate(env: Env, body: Record<string, unknown>): Promise<Response> {
   if (!validCode(body.activationCode) || typeof body.nonce !== "string" || typeof body.signature !== "string") {
     return fail("بيانات التفعيل غير مكتملة");
@@ -258,23 +267,45 @@ async function activate(env: Env, body: Record<string, unknown>): Promise<Respon
     const candidate = await env.DB.prepare(
       "SELECT * FROM licenses WHERE activation_code_hash = ? AND status = 'issued' AND device_thumbprint IS NULL"
     ).bind(codeHash).first<LicenseRow>();
-    if (!candidate) return fail("رمز التفعيل غير صحيح أو سبق استعماله", 409);
-    const startsAt = candidate.starts_at ?? now;
+    if (!candidate) return existingActivation(env, codeHash, thumbprint, identityHash, now);
+    // Issued rows store the original requested duration as the difference
+    // between their two dates, not an active validity window. Rebase that
+    // duration exactly once, at the first successful device activation.
+    const startsAt = now;
+    // Prevent a second free trial by the same app-scoped Android identity or
+    // existing device key, even after expiry/reinstall. Existing paid licenses
+    // are never replaced by a trial. Check before mutating any current license.
+    const trial = candidate.license_type === "trial";
+    if (trial && !identityHash) return fail("تعذر التحقق من هوية الهاتف للتجربة المجانية", 400);
+    const noTrialConflict = "NOT EXISTS (SELECT 1 FROM licenses prior WHERE prior.id <> ? AND (prior.device_thumbprint = ? OR (? IS NOT NULL AND prior.device_identity_hash = ?)) AND ((prior.license_type = 'trial' AND prior.activated_at IS NOT NULL) OR (prior.status = 'active' AND prior.license_type <> 'trial' AND (prior.expires_at IS NULL OR prior.expires_at > ?))))";
+    const trialArgs = [candidate.id, thumbprint, identityHash, identityHash, now];
+    if (trial) {
+      const allowed = await env.DB.prepare("SELECT " + noTrialConflict + " AS allowed").bind(...trialArgs).first<{allowed:number}>();
+      if (!allowed?.allowed) return fail("سبق الاستفادة من التجربة المجانية أو يوجد ترخيص مدفوع سار لهذا الهاتف", 403);
+    }
+    let expiresAt: number | null = null;
+    if (candidate.license_type !== "perpetual") {
+      const durationMs = candidate.starts_at !== null && candidate.expires_at !== null
+        ? candidate.expires_at - candidate.starts_at : NaN;
+      if (!Number.isSafeInteger(durationMs) || durationMs < DAY || durationMs > 3650 * DAY)
+        return fail("مدة الرمز غير صالحة؛ راجع مسؤول التطبيق", 409);
+      expiresAt = now + durationMs;
+    }
     // If this phone already has an active license, retire that record before
     // activating the newly issued code. The unique index permits only one
     // active license per device; expired history remains intact.
     await env.DB.batch([
       env.DB.prepare(
-        "UPDATE licenses SET status = 'expired', updated_at = ? WHERE status = 'active' AND (device_thumbprint = ? OR (? IS NOT NULL AND device_identity_hash = ?)) AND EXISTS (SELECT 1 FROM licenses WHERE id = ? AND status = 'issued' AND device_thumbprint IS NULL)"
-      ).bind(now, thumbprint, identityHash, identityHash, candidate.id),
+        "UPDATE licenses SET status = 'expired', updated_at = ? WHERE status = 'active' AND (device_thumbprint = ? OR (? IS NOT NULL AND device_identity_hash = ?)) AND EXISTS (SELECT 1 FROM licenses WHERE id = ? AND status = 'issued' AND device_thumbprint IS NULL)" + (trial ? " AND " + noTrialConflict : "")
+      ).bind(now, thumbprint, identityHash, identityHash, candidate.id, ...(trial ? trialArgs : [])),
       env.DB.prepare(
-        "UPDATE licenses SET status = 'active', device_public_key_json = ?, device_thumbprint = ?, device_identity_hash = ?, activated_at = ?, starts_at = ?, last_validated_at = ?, updated_at = ? WHERE id = ? AND status = 'issued' AND device_thumbprint IS NULL"
-      ).bind(JSON.stringify(jwk), thumbprint, identityHash, now, startsAt, now, now, candidate.id)
+        "UPDATE licenses SET status = 'active', device_public_key_json = ?, device_thumbprint = ?, device_identity_hash = ?, activated_at = ?, starts_at = ?, expires_at = ?, last_validated_at = ?, updated_at = ? WHERE id = ? AND status = 'issued' AND device_thumbprint IS NULL" + (trial ? " AND " + noTrialConflict : "")
+      ).bind(JSON.stringify(jwk), thumbprint, identityHash, now, startsAt, expiresAt, now, now, candidate.id, ...(trial ? trialArgs : []))
     ]);
     const updated = await env.DB.prepare(
       "SELECT * FROM licenses WHERE id = ? AND status = 'active' AND device_thumbprint = ?"
     ).bind(candidate.id, thumbprint).first<LicenseRow>();
-    if (!updated) return fail("رمز التفعيل غير صالح أو سبق استعماله؛ لم يتم تغيير الترخيص السابق", 409);
+    if (!updated) return existingActivation(env, codeHash, thumbprint, identityHash, now);
     const token = await signLicense(env, updated, now);
     return json({ ok: true, license: token, nextCheckAt: now + 30 * DAY, graceDays: 7 });
   } catch (error) {
@@ -340,7 +371,7 @@ async function adminRoute(request: Request, env: Env, path: string): Promise<Res
     const body = await readBody(request);
     const type = body.licenseType;
     if (type !== "annual" && type !== "perpetual" && type !== "trial") return fail("نوع الترخيص غير معتمد");
-    const duration = type === "perpetual" ? null : Number(body.durationDays ?? (type === "trial" ? 30 : 365));
+    const duration = type === "perpetual" ? null : Number(body.durationDays ?? (type === "trial" ? 14 : 365));
     if (duration !== null && (!Number.isInteger(duration) || duration < 1 || duration > 3650)) return fail("مدة الترخيص غير صحيحة");
     const code = randomCode();
     const hash = await sha256Hex(code);
@@ -349,14 +380,20 @@ async function adminRoute(request: Request, env: Env, path: string): Promise<Res
     await env.DB.prepare(
       "INSERT INTO licenses (id, activation_code_hash, status, license_type, starts_at, expires_at, created_at, updated_at) VALUES (?, ?, 'issued', ?, ?, ?, ?, ?)"
     ).bind(id, hash, type, now, expiresAt, now, now).run();
-    return json({ ok: true, licenseId: id, activationCode: code, licenseType: type, expiresAt, warning: "يظهر رمز التفعيل مرة واحدة فقط؛ احفظه بأمان." }, 201);
+    return json({ ok: true, licenseId: id, activationCode: code, licenseType: type, status: "issued", startsAt: null, expiresAt: null, durationDays: duration, warning: "يظهر رمز التفعيل مرة واحدة فقط؛ تبدأ المدة عند أول تفعيل ناجح." }, 201);
   }
 
   if (request.method === "GET" && path === "/v1/admin/licenses") {
     const rows = await env.DB.prepare(
       "SELECT id, status, license_type, starts_at, expires_at, activated_at, last_validated_at, device_thumbprint, created_at FROM licenses ORDER BY created_at DESC LIMIT 500"
     ).all();
-    return json({ ok: true, licenses: rows.results || [] });
+    return json({ ok: true, licenses: (rows.results || []).map(row => {
+      if (row.status !== "issued") return row;
+      const durationDays = row.license_type === "perpetual" ? null :
+        typeof row.starts_at === "number" && typeof row.expires_at === "number"
+          ? (row.expires_at - row.starts_at) / DAY : null;
+      return { ...row, starts_at: null, expires_at: null, duration_days: durationDays };
+    }) });
   }
 
   const match = path.match(/^\/v1\/admin\/licenses\/([0-9a-f-]+)\/(suspend|renew)$/i);
